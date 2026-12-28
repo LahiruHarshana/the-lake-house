@@ -1,0 +1,59 @@
+.invitation {
+  background: var(--lh-background, #F4F3EE);
+  padding-top: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.panel {
+  position: relative;
+  min-height: clamp(32rem, 62vw, 48rem);
+  border-radius: var(--lh-radius-media, 32px);
+  overflow: hidden;
+  background: var(--lh-forest, #1F3D2E);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.mediaWrap {
+  position: absolute;
+  inset: 0;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    circle at center,
+    rgba(11, 17, 14, 0.45) 0%,
+    rgba(15, 30, 23, 0.65) 100%
+  );
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3rem) clamp(6rem, 12vw, 9rem);
+  max-width: 54rem;
+}
+
+.body {
+  margin: 1.35rem auto 0;
+  max-width: 34rem;
+  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.15rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}

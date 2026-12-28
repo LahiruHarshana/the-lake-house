@@ -1,0 +1,18 @@
+import { notFound } from "next/navigation";
+import { AdminHeading } from "@/components/admin/admin-heading";
+import { EnquiryDetailPanel } from "@/components/admin/enquiry-detail-panel";
+import { getEnquiry } from "@/server/services/enquiry-admin-service";
+
+type Params = { params: Promise<{ id: string }> };
+
+export default async function EnquiryDetailPage({ params }: Params) {
+  const { id } = await params;
+  const enquiry = await getEnquiry(id);
+  if (!enquiry) notFound();
+  return (
+    <div>
+      <AdminHeading eyebrow="Guest relations" title={enquiry.reference || "Enquiry"} description={`${enquiry.type.replaceAll("_", " ").toLowerCase()} · ${enquiry.email}`} />
+      <EnquiryDetailPanel enquiry={enquiry} />
+    </div>
+  );
+}

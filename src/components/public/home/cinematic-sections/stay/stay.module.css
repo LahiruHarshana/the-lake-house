@@ -1,0 +1,417 @@
+.stay {
+  background: var(--lh-background, #F4F3EE);
+  padding-block: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.forestCard {
+  border-radius: var(--lh-radius-media, 32px);
+  background: var(--lh-forest, #1F3D2E);
+  color: var(--lh-white, #FFFFFF);
+  padding: clamp(1.5rem, 4vw, 4rem);
+}
+
+/* Desktop Sticky Stage */
+.desktopTrack {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .desktopTrack {
+    display: block;
+    position: relative;
+  }
+}
+
+.stickyStage {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 92px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: end;
+  gap: 2rem;
+  padding-bottom: clamp(1.25rem, 2.2vw, 2rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.headerRight {
+  max-width: 30rem;
+}
+
+.headerLead {
+  margin: 0;
+  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.progressWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.progressCount {
+  font-family: var(--font-public-display), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--lh-lime, #C8F169);
+  white-space: nowrap;
+}
+
+.progressTrack {
+  width: 5.5rem;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.progressFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--lh-lime, #C8F169);
+  transform-origin: left center;
+  transform: scaleX(0.06);
+}
+
+.splitLayout {
+  display: grid;
+  grid-template-columns: 5.5fr 6.5fr;
+  align-items: center;
+  gap: clamp(1.75rem, 3.5vw, 3.5rem);
+}
+
+.mediaCol {
+  position: relative;
+}
+
+.mediaFrame {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  max-height: calc(100dvh - 17.5rem);
+  width: 100%;
+  border-radius: var(--lh-radius-card, 26px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  background: var(--lh-forest-dark, #0F1E17);
+  box-shadow: 0 24px 48px rgba(11, 17, 14, 0.28);
+}
+
+.photoLayer {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+.photoLayerStaticActive {
+  clip-path: inset(0% 0% 0% 0%) !important;
+  z-index: 10 !important;
+}
+
+.photoInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.photoShade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 44%;
+  z-index: 12;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(15, 30, 23, 0.78), transparent);
+}
+
+.photoFooter {
+  position: absolute;
+  left: 1.15rem;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 14;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.moodNote {
+  margin: 0;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Interactive Numbered Room List */
+.listCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.roomRow {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.85rem 1.15rem;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  transition:
+    background-color 280ms ease,
+    border-color 280ms ease,
+    padding 280ms ease;
+}
+
+.roomRow:not(.roomRowActive) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0;
+}
+
+.roomRowActive {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(200, 241, 105, 0.28);
+  padding: 1.2rem 1.35rem;
+}
+
+.roomRowHeader {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.roomSelectBtn {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0.25rem 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.roomNum {
+  font-family: var(--font-public-display), sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.45);
+  transition: color 220ms ease;
+}
+
+.roomRowActive .roomNum {
+  color: var(--lh-lime, #C8F169);
+}
+
+.roomTitle {
+  font-family: var(--font-public-display), sans-serif;
+  font-size: clamp(1.2rem, 1rem + 0.75vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 220ms ease, transform 220ms ease;
+}
+
+.roomRowActive .roomTitle {
+  color: var(--lh-white, #FFFFFF);
+}
+
+.roomArrowSmall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.55);
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+}
+
+.roomRowActive .roomArrowSmall {
+  background: var(--lh-lime, #C8F169);
+  border-color: var(--lh-lime, #C8F169);
+  color: var(--lh-forest-dark, #0F1E17);
+}
+
+.roomExpand {
+  display: grid;
+  transition: grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+}
+
+.roomExpandOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.roomExpandClosed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.roomExpandInner {
+  overflow: hidden;
+  padding-left: 3.1rem;
+}
+
+.roomSummary {
+  margin: 0.65rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 36rem;
+}
+
+.roomBottomBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.roomTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.roomTags span {
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.roomTextLink {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--lh-lime, #C8F169);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 180ms ease;
+}
+
+.roomTextLink:hover {
+  opacity: 0.82;
+}
+
+.roomLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--lh-lime, #C8F169);
+  text-decoration: none;
+}
+
+.roomLinkArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--lh-lime, #C8F169);
+  color: var(--lh-forest-dark, #0F1E17);
+  transition: transform 200ms ease;
+}
+
+.roomLink:hover .roomLinkArrow {
+  transform: translate(2px, -2px);
+}
+
+/* Mobile Carousel */
+.mobileSection {
+  display: block;
+}
+
+@media (min-width: 1024px) {
+  .mobileSection {
+    display: none;
+  }
+}
+
+.mobileHeader {
+  padding-bottom: 1.5rem;
+}
+
+.mobileRail {
+  display: flex;
+  gap: 0.85rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobileCard {
+  flex: 0 0 84vw;
+  max-width: 24rem;
+  scroll-snap-align: start;
+  border-radius: var(--lh-radius-card, 24px);
+  background: var(--lh-forest-dark, #0F1E17);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileCardMedia {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+}
+
+.mobileCardBody {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.mobileCardTitle {
+  margin: 0;
+  font-family: var(--font-public-display), sans-serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--lh-white, #FFFFFF);
+}
+
+.emptyState {
+  padding-block: 3rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.originNote {
+  margin: 1.75rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roomExpand,
+  .roomLinkArrow,
+  .roomNum,
+  .roomTitle {
+    transition: none;
+  }
+}

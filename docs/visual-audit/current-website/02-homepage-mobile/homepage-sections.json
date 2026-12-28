@@ -1,0 +1,98 @@
+[
+  {
+    "index": 0,
+    "id": "cinematic-hero",
+    "tag": "section",
+    "heading": "Where nature meets stillness.",
+    "top": 0,
+    "height": 1874
+  },
+  {
+    "index": 1,
+    "id": "welcome",
+    "tag": "section",
+    "heading": "A quieter side of Sri Lanka.",
+    "top": 1874,
+    "height": 1440
+  },
+  {
+    "index": 2,
+    "id": "stay",
+    "tag": "section",
+    "heading": "Beautiful spaces. Peaceful moments.",
+    "top": 3314,
+    "height": 1042
+  },
+  {
+    "index": 3,
+    "id": null,
+    "tag": "section",
+    "heading": "Immerse yourself in tranquillity.",
+    "top": 4356,
+    "height": 765
+  },
+  {
+    "index": 4,
+    "id": null,
+    "tag": "section",
+    "heading": "Inspired by nature.",
+    "top": 5121,
+    "height": 909
+  },
+  {
+    "index": 5,
+    "id": null,
+    "tag": "section",
+    "heading": "Discover more, at your own pace.",
+    "top": 6030,
+    "height": 1952
+  },
+  {
+    "index": 6,
+    "id": null,
+    "tag": "section",
+    "heading": "Moments to savour.",
+    "top": 7982,
+    "height": 877
+  },
+  {
+    "index": 7,
+    "id": null,
+    "tag": "section",
+    "heading": "Thoughtfully considered spaces.",
+    "top": 8860,
+    "height": 1678
+  },
+  {
+    "index": 8,
+    "id": null,
+    "tag": "section",
+    "heading": "Discover The Lake House.",
+    "top": 10537,
+    "height": 1620
+  },
+  {
+    "index": 9,
+    "id": null,
+    "tag": "section",
+    "heading": "Connected to nature. Away from the ordinary.",
+    "top": 12157,
+    "height": 956
+  },
+  {
+    "index": 10,
+    "id": null,
+    "tag": "section",
+    "heading": "Your lakeside escape awaits.",
+    "top": 13113,
+    "height": 549
+  },
+  {
+    "index": 11,
+    "id": null,
+    "tag": "footer",
+    "heading": "footer",
+    "top": 13662,
+    "height": 1242
+  }
+]

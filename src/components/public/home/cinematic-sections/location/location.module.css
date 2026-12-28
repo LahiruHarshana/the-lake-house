@@ -1,0 +1,125 @@
+.location {
+  background: var(--lh-background, #F4F3EE);
+  padding-block: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.panel {
+  position: relative;
+  min-height: clamp(26rem, 52vw, 42rem);
+  border-radius: var(--lh-radius-media, 32px);
+  overflow: hidden;
+  background: var(--lh-forest-dark, #0F1E17);
+  display: flex;
+  align-items: flex-end;
+}
+
+.mediaWrap {
+  position: absolute;
+  inset: -4%;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(11, 17, 14, 0.85) 0%,
+    rgba(15, 30, 23, 0.45) 55%,
+    rgba(15, 30, 23, 0.2) 100%
+  );
+  pointer-events: none;
+}
+
+.contentGrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 2rem;
+  width: 100%;
+  padding: clamp(1.5rem, 4.5vw, 4.25rem);
+}
+
+@media (min-width: 1024px) {
+  .contentGrid {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
+}
+
+.nearbyRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.nearbyChip {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.8125rem;
+}
+
+.card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  justify-self: stretch;
+}
+
+@media (min-width: 1024px) {
+  .card {
+    justify-self: end;
+    width: min(24rem, 100%);
+  }
+}
+
+.address {
+  margin: 0.85rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.cardDivider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  margin: 1.15rem 0;
+}
+
+.mapLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--lh-white, #FFFFFF);
+  text-decoration: none;
+}
+
+.mapArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--lh-lime, #C8F169);
+  color: var(--lh-forest-dark, #0F1E17);
+  transition: transform 220ms ease;
+}
+
+.mapLink:hover .mapArrow {
+  transform: translate(2.5px, -2.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapArrow {
+    transition: none;
+  }
+
+  .mapLink:hover .mapArrow {
+    transform: none;
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "target": "home",
+    "width": 1440,
+    "metrics": {
+      "cls": 0,
+      "scroll": 14957,
+      "footerY": 14311.8125,
+      "busy": 0,
+      "galleryTiles": 0,
+      "tablists": 0
+    }
+  },
+  {
+    "target": "home",
+    "width": 393,
+    "metrics": {
+      "cls": 0,
+      "scroll": 14087,
+      "footerY": 12838.015625,
+      "busy": 0,
+      "galleryTiles": 0,
+      "tablists": 0
+    }
+  },
+  {
+    "target": "rooms",
+    "width": 1440,
+    "metrics": {
+      "cls": 0,
+      "scroll": 2225,
+      "footerY": 1580,
+      "busy": 0,
+      "galleryTiles": 0,
+      "tablists": 0
+    }
+  },
+  {
+    "target": "rooms",
+    "width": 393,
+    "metrics": {
+      "cls": 0,
+      "scroll": 2829,
+      "footerY": 1580,
+      "busy": 0,
+      "galleryTiles": 0,
+      "tablists": 0
+    }
+  },
+  {
+    "target": "gallery",
+    "width": 1440,
+    "metrics": {
+      "cls": 0,
+      "scroll": 6340,
+      "footerY": 5695.328125,
+      "busy": 0,
+      "galleryTiles": 16,
+      "tablists": 1
+    }
+  },
+  {
+    "target": "gallery",
+    "width": 393,
+    "metrics": {
+      "cls": 0,
+      "scroll": 7109,
+      "footerY": 5860.390625,
+      "busy": 0,
+      "galleryTiles": 16,
+      "tablists": 1
+    }
+  }
+]

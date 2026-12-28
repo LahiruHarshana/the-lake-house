@@ -1,0 +1,71 @@
+{
+  "original": {
+    "file": "public/video/DJI_20261207111754_0155_D_stabilized.mp4",
+    "bytes": 1105340326,
+    "duration": 74.82475,
+    "bitRate": 118179113,
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "codec": "hevc",
+    "width": 3840,
+    "height": 2160,
+    "frameRate": "60000/1001",
+    "avgFrameRate": "60000/1001",
+    "pixFmt": "yuv420p10le"
+  },
+  "desktopWebm": {
+    "file": "public/video/lake-house-hero.webm",
+    "bytes": 44656097,
+    "duration": 74.833,
+    "bitRate": 4773947,
+    "format": "matroska,webm",
+    "codec": "vp9",
+    "width": 1920,
+    "height": 1080,
+    "frameRate": "30/1",
+    "avgFrameRate": "30/1",
+    "pixFmt": "yuv420p"
+  },
+  "desktopMp4": {
+    "file": "public/video/lake-house-hero-fallback.mp4",
+    "bytes": 60286034,
+    "duration": 74.833333,
+    "bitRate": 6444832,
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "codec": "h264",
+    "width": 1920,
+    "height": 1080,
+    "frameRate": "30/1",
+    "avgFrameRate": "30/1",
+    "pixFmt": "yuv420p"
+  },
+  "mobileWebm": {
+    "file": "public/video/lake-house-hero-mobile.webm",
+    "bytes": 21904714,
+    "duration": 74.833,
+    "bitRate": 2341717,
+    "format": "matroska,webm",
+    "codec": "vp9",
+    "width": 1280,
+    "height": 720,
+    "frameRate": "30/1",
+    "avgFrameRate": "30/1",
+    "pixFmt": "yuv420p"
+  },
+  "mobileMp4": {
+    "file": "public/video/lake-house-hero-mobile.mp4",
+    "bytes": 23351213,
+    "duration": 74.833333,
+    "bitRate": 2496343,
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "codec": "h264",
+    "width": 1280,
+    "height": 720,
+    "frameRate": "30/1",
+    "avgFrameRate": "30/1",
+    "pixFmt": "yuv420p"
+  },
+  "poster": {
+    "file": "public/images/lake-house-hero-poster.webp",
+    "bytes": 72836
+  }
+}

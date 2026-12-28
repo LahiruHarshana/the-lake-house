@@ -1,0 +1,4384 @@
+{
+  "capturedAt": "2026-12-23T17:07:57.878Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "videoAssets": {
+    "original": {
+      "file": "public/video/DJI_20261207111754_0155_D_stabilized.mp4",
+      "bytes": 1105340326,
+      "duration": 74.82475,
+      "bitRate": 118179113,
+      "format": "mov,mp4,m4a,3gp,3g2,mj2",
+      "codec": "hevc",
+      "width": 3840,
+      "height": 2160,
+      "frameRate": "60000/1001",
+      "avgFrameRate": "60000/1001",
+      "pixFmt": "yuv420p10le"
+    },
+    "desktopWebm": {
+      "file": "public/video/lake-house-hero.webm",
+      "bytes": 44656097,
+      "duration": 74.833,
+      "bitRate": 4773947,
+      "format": "matroska,webm",
+      "codec": "vp9",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "avgFrameRate": "30/1",
+      "pixFmt": "yuv420p"
+    },
+    "desktopMp4": {
+      "file": "public/video/lake-house-hero-fallback.mp4",
+      "bytes": 60286034,
+      "duration": 74.833333,
+      "bitRate": 6444832,
+      "format": "mov,mp4,m4a,3gp,3g2,mj2",
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "avgFrameRate": "30/1",
+      "pixFmt": "yuv420p"
+    },
+    "mobileWebm": {
+      "file": "public/video/lake-house-hero-mobile.webm",
+      "bytes": 21904714,
+      "duration": 74.833,
+      "bitRate": 2341717,
+      "format": "matroska,webm",
+      "codec": "vp9",
+      "width": 1280,
+      "height": 720,
+      "frameRate": "30/1",
+      "avgFrameRate": "30/1",
+      "pixFmt": "yuv420p"
+    },
+    "mobileMp4": {
+      "file": "public/video/lake-house-hero-mobile.mp4",
+      "bytes": 23351213,
+      "duration": 74.833333,
+      "bitRate": 2496343,
+      "format": "mov,mp4,m4a,3gp,3g2,mj2",
+      "codec": "h264",
+      "width": 1280,
+      "height": 720,
+      "frameRate": "30/1",
+      "avgFrameRate": "30/1",
+      "pixFmt": "yuv420p"
+    },
+    "poster": {
+      "file": "public/images/lake-house-hero-poster.webp",
+      "bytes": 72836
+    }
+  },
+  "desktopFrames": [
+    {
+      "percent": 0,
+      "time": 0,
+      "file": "08-video-frames/desktop/desktop-000.png"
+    },
+    {
+      "percent": 10,
+      "time": 7.4833,
+      "file": "08-video-frames/desktop/desktop-010.png"
+    },
+    {
+      "percent": 20,
+      "time": 14.9666,
+      "file": "08-video-frames/desktop/desktop-020.png"
+    },
+    {
+      "percent": 30,
+      "time": 22.4499,
+      "file": "08-video-frames/desktop/desktop-030.png"
+    },
+    {
+      "percent": 40,
+      "time": 29.9332,
+      "file": "08-video-frames/desktop/desktop-040.png"
+    },
+    {
+      "percent": 50,
+      "time": 37.4165,
+      "file": "08-video-frames/desktop/desktop-050.png"
+    },
+    {
+      "percent": 60,
+      "time": 44.8998,
+      "file": "08-video-frames/desktop/desktop-060.png"
+    },
+    {
+      "percent": 70,
+      "time": 52.3831,
+      "file": "08-video-frames/desktop/desktop-070.png"
+    },
+    {
+      "percent": 80,
+      "time": 59.8664,
+      "file": "08-video-frames/desktop/desktop-080.png"
+    },
+    {
+      "percent": 90,
+      "time": 67.3497,
+      "file": "08-video-frames/desktop/desktop-090.png"
+    },
+    {
+      "percent": 99,
+      "time": 74.08467,
+      "file": "08-video-frames/desktop/desktop-099.png"
+    }
+  ],
+  "mobileFrames": [
+    {
+      "percent": 0,
+      "time": 0,
+      "file": "08-video-frames/mobile/mobile-000.png"
+    },
+    {
+      "percent": 10,
+      "time": 7.4833,
+      "file": "08-video-frames/mobile/mobile-010.png"
+    },
+    {
+      "percent": 20,
+      "time": 14.9666,
+      "file": "08-video-frames/mobile/mobile-020.png"
+    },
+    {
+      "percent": 30,
+      "time": 22.4499,
+      "file": "08-video-frames/mobile/mobile-030.png"
+    },
+    {
+      "percent": 40,
+      "time": 29.9332,
+      "file": "08-video-frames/mobile/mobile-040.png"
+    },
+    {
+      "percent": 50,
+      "time": 37.4165,
+      "file": "08-video-frames/mobile/mobile-050.png"
+    },
+    {
+      "percent": 60,
+      "time": 44.8998,
+      "file": "08-video-frames/mobile/mobile-060.png"
+    },
+    {
+      "percent": 70,
+      "time": 52.3831,
+      "file": "08-video-frames/mobile/mobile-070.png"
+    },
+    {
+      "percent": 80,
+      "time": 59.8664,
+      "file": "08-video-frames/mobile/mobile-080.png"
+    },
+    {
+      "percent": 90,
+      "time": 67.3497,
+      "file": "08-video-frames/mobile/mobile-090.png"
+    },
+    {
+      "percent": 99,
+      "time": 74.08467,
+      "file": "08-video-frames/mobile/mobile-099.png"
+    }
+  ],
+  "hero": {
+    "desktop": [
+      {
+        "file": "hero-desktop-000.png",
+        "requestedProgress": 0,
+        "actualProgress": 0,
+        "windowScrollY": 0,
+        "videoCurrentTime": 0,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 1,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 1
+          },
+          {
+            "name": "progress-bar",
+            "width": "0%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": 0,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 1,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 1
+        }
+      },
+      {
+        "file": "hero-desktop-005.png",
+        "requestedProgress": 0.05,
+        "actualProgress": 0.05,
+        "windowScrollY": 99,
+        "videoCurrentTime": 3.74165,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 1,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 1
+          },
+          {
+            "name": "progress-bar",
+            "width": "5%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -99,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 1,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 1
+        }
+      },
+      {
+        "file": "hero-desktop-010.png",
+        "requestedProgress": 0.1,
+        "actualProgress": 0.1,
+        "windowScrollY": 198,
+        "videoCurrentTime": 7.4833,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 1,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0.375
+          },
+          {
+            "name": "progress-bar",
+            "width": "10%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -198,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 1,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0.375
+        }
+      },
+      {
+        "file": "hero-desktop-015.png",
+        "requestedProgress": 0.15,
+        "actualProgress": 0.15,
+        "windowScrollY": 297,
+        "videoCurrentTime": 11.22495,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 1,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "15%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -297,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 1,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-020.png",
+        "requestedProgress": 0.2,
+        "actualProgress": 0.2,
+        "windowScrollY": 396,
+        "videoCurrentTime": 14.9666,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 1,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "20%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -396,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 1,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-025.png",
+        "requestedProgress": 0.25,
+        "actualProgress": 0.25,
+        "windowScrollY": 495,
+        "videoCurrentTime": 18.70825,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 0.7,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "25%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -495,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0.7,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-030.png",
+        "requestedProgress": 0.3,
+        "actualProgress": 0.3,
+        "windowScrollY": 594,
+        "videoCurrentTime": 22.4499,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 0.2,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          },
+          {
+            "id": "discovery",
+            "opacity": 0.2,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "30%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -594,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0.2,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0.2,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-035.png",
+        "requestedProgress": 0.35,
+        "actualProgress": 0.35,
+        "windowScrollY": 693,
+        "videoCurrentTime": 26.19155,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 0.7,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "35%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -693,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0.7,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-040.png",
+        "requestedProgress": 0.4,
+        "actualProgress": 0.4,
+        "windowScrollY": 792,
+        "videoCurrentTime": 29.9332,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 1,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "40%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -792,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 1,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-045.png",
+        "requestedProgress": 0.45,
+        "actualProgress": 0.45,
+        "windowScrollY": 891,
+        "videoCurrentTime": 33.67485,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 1,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "45%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -891,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 1,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-050.png",
+        "requestedProgress": 0.5,
+        "actualProgress": 0.5,
+        "windowScrollY": 990,
+        "videoCurrentTime": 37.4165,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 1,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "50%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -990,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 1,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-055.png",
+        "requestedProgress": 0.55,
+        "actualProgress": 0.55,
+        "windowScrollY": 1089,
+        "videoCurrentTime": 41.15815,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 1,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "55%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -1089,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 1,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-060.png",
+        "requestedProgress": 0.6,
+        "actualProgress": 0.6,
+        "windowScrollY": 1188,
+        "videoCurrentTime": 44.8998,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 0.667,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "60%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -1188,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0.667,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-065.png",
+        "requestedProgress": 0.65,
+        "actualProgress": 0.65,
+        "windowScrollY": 1287,
+        "videoCurrentTime": 48.64145,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 0.25,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          },
+          {
+            "id": "invitation",
+            "opacity": 0.083,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "65%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -1287,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0.25,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0.083,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-070.png",
+        "requestedProgress": 0.7,
+        "actualProgress": 0.7,
+        "windowScrollY": 1386,
+        "videoCurrentTime": 52.3831,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 0.5,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "70%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -1386,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0.5,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-075.png",
+        "requestedProgress": 0.75,
+        "actualProgress": 0.75,
+        "windowScrollY": 1485,
+        "videoCurrentTime": 56.12475,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 0.917,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "75%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -1485,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0.917,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-080.png",
+        "requestedProgress": 0.8,
+        "actualProgress": 0.8,
+        "windowScrollY": 1584,
+        "videoCurrentTime": 59.8664,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 1,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "80%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -1584,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 1,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-085.png",
+        "requestedProgress": 0.85,
+        "actualProgress": 0.85,
+        "windowScrollY": 1683,
+        "videoCurrentTime": 63.60805,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 1,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "85%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -1683,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 1,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-090.png",
+        "requestedProgress": 0.9,
+        "actualProgress": 0.9,
+        "windowScrollY": 1782,
+        "videoCurrentTime": 67.3497,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 1,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "90%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -1782,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 1,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-095.png",
+        "requestedProgress": 0.95,
+        "actualProgress": 0.95,
+        "windowScrollY": 1881,
+        "videoCurrentTime": 71.091349,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 1,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "95%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -1881,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 1,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-desktop-100.png",
+        "requestedProgress": 1,
+        "actualProgress": 1,
+        "windowScrollY": 1980,
+        "videoCurrentTime": 74.792999,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 1,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "100%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -1980,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 1,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      }
+    ],
+    "mobile": [
+      {
+        "file": "hero-mobile-000.png",
+        "requestedProgress": 0,
+        "actualProgress": 0,
+        "windowScrollY": 0,
+        "videoCurrentTime": 0,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 1,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 1
+          },
+          {
+            "name": "progress-bar",
+            "width": "0%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": 0,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 1,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 1
+        }
+      },
+      {
+        "file": "hero-mobile-005.png",
+        "requestedProgress": 0.05,
+        "actualProgress": 0.049902152641878667,
+        "windowScrollY": 51,
+        "videoCurrentTime": 3.734327,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 1,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 1
+          },
+          {
+            "name": "progress-bar",
+            "width": "4.99%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -51,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 1,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 1
+        }
+      },
+      {
+        "file": "hero-mobile-010.png",
+        "requestedProgress": 0.1,
+        "actualProgress": 0.09980430528375733,
+        "windowScrollY": 102,
+        "videoCurrentTime": 7.468655,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 1,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0.37968
+          },
+          {
+            "name": "progress-bar",
+            "width": "9.98%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -102,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 1,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0.37968
+        }
+      },
+      {
+        "file": "hero-mobile-015.png",
+        "requestedProgress": 0.15,
+        "actualProgress": 0.149706457925636,
+        "windowScrollY": 153,
+        "videoCurrentTime": 11.202983,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 1,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0.00161672
+          },
+          {
+            "name": "progress-bar",
+            "width": "14.97%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -153,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 1,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0.00161672
+        }
+      },
+      {
+        "file": "hero-mobile-020.png",
+        "requestedProgress": 0.2,
+        "actualProgress": 0.19960861056751467,
+        "windowScrollY": 204,
+        "videoCurrentTime": 14.937311,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 1,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "19.96%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -204,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 1,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-025.png",
+        "requestedProgress": 0.25,
+        "actualProgress": 0.25048923679060664,
+        "windowScrollY": 256,
+        "videoCurrentTime": 18.744861,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 0.695,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "25.05%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -256,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0.695,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-030.png",
+        "requestedProgress": 0.3,
+        "actualProgress": 0.30039138943248533,
+        "windowScrollY": 307,
+        "videoCurrentTime": 22.479188,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 0.196,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          },
+          {
+            "id": "discovery",
+            "opacity": 0.204,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "30.04%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -307,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0.196,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0.204,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-035.png",
+        "requestedProgress": 0.35,
+        "actualProgress": 0.350293542074364,
+        "windowScrollY": 358,
+        "videoCurrentTime": 26.213516,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 0.703,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "35.03%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -358,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0.703,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-040.png",
+        "requestedProgress": 0.4,
+        "actualProgress": 0.40019569471624267,
+        "windowScrollY": 409,
+        "videoCurrentTime": 29.947844,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 1,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "40.02%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -409,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 1,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-045.png",
+        "requestedProgress": 0.45,
+        "actualProgress": 0.4500978473581213,
+        "windowScrollY": 460,
+        "videoCurrentTime": 33.682172,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 1,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "45.01%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -460,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 1,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-050.png",
+        "requestedProgress": 0.5,
+        "actualProgress": 0.5,
+        "windowScrollY": 511,
+        "videoCurrentTime": 37.4165,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 1,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "50%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -511,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 1,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-055.png",
+        "requestedProgress": 0.55,
+        "actualProgress": 0.5499021526418787,
+        "windowScrollY": 562,
+        "videoCurrentTime": 41.150827,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 1,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "54.99%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -562,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 1,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-060.png",
+        "requestedProgress": 0.6,
+        "actualProgress": 0.5998043052837574,
+        "windowScrollY": 613,
+        "videoCurrentTime": 44.885155,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 0.668,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "59.98%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -613,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0.668,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-065.png",
+        "requestedProgress": 0.65,
+        "actualProgress": 0.649706457925636,
+        "windowScrollY": 664,
+        "videoCurrentTime": 48.619483,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 0.252,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          },
+          {
+            "id": "invitation",
+            "opacity": 0.081,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "64.97%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -664,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0.252,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0.081,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-070.png",
+        "requestedProgress": 0.7,
+        "actualProgress": 0.6996086105675147,
+        "windowScrollY": 715,
+        "videoCurrentTime": 52.353811,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 0.497,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "69.96%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -715,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0.497,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-075.png",
+        "requestedProgress": 0.75,
+        "actualProgress": 0.7504892367906066,
+        "windowScrollY": 767,
+        "videoCurrentTime": 56.161361,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 0.921,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "75.05%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -767,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0.921,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-080.png",
+        "requestedProgress": 0.8,
+        "actualProgress": 0.8003913894324853,
+        "windowScrollY": 818,
+        "videoCurrentTime": 59.895688,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 1,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "80.04%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -818,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 1,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-085.png",
+        "requestedProgress": 0.85,
+        "actualProgress": 0.850293542074364,
+        "windowScrollY": 869,
+        "videoCurrentTime": 63.630016,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 1,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "85.03%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -869,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 1,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-090.png",
+        "requestedProgress": 0.9,
+        "actualProgress": 0.9001956947162426,
+        "windowScrollY": 920,
+        "videoCurrentTime": 67.364344,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 1,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "90.02%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -920,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 1,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-095.png",
+        "requestedProgress": 0.95,
+        "actualProgress": 0.9500978473581213,
+        "windowScrollY": 971,
+        "videoCurrentTime": 71.098672,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 1,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "95.01%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -971,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 1,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "hero-mobile-100.png",
+        "requestedProgress": 1,
+        "actualProgress": 1,
+        "windowScrollY": 1022,
+        "videoCurrentTime": 74.792999,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 1,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "100%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -1022,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 1,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      }
+    ],
+    "reverseDesktop": [
+      {
+        "file": "desktop-reverse-100.png",
+        "requestedProgress": 1,
+        "actualProgress": 1,
+        "windowScrollY": 1980,
+        "videoCurrentTime": 74.792999,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 1,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "100%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -1980,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 1,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "desktop-reverse-075.png",
+        "requestedProgress": 0.75,
+        "actualProgress": 0.75,
+        "windowScrollY": 1485,
+        "videoCurrentTime": 56.12475,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 0.917,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "75%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -1485,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0.917,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "desktop-reverse-050.png",
+        "requestedProgress": 0.5,
+        "actualProgress": 0.5,
+        "windowScrollY": 990,
+        "videoCurrentTime": 37.4165,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 1,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "50%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -990,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 1,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "desktop-reverse-025.png",
+        "requestedProgress": 0.25,
+        "actualProgress": 0.25,
+        "windowScrollY": 495,
+        "videoCurrentTime": 18.70825,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 0.7,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "25%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -495,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0.7,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "desktop-reverse-000.png",
+        "requestedProgress": 0,
+        "actualProgress": 0,
+        "windowScrollY": 0,
+        "videoCurrentTime": 0,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 1,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 1
+          },
+          {
+            "name": "progress-bar",
+            "width": "0%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": 0,
+          "sectionHeight": 2880,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 1,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 1
+        }
+      }
+    ],
+    "reverseMobile": [
+      {
+        "file": "mobile-reverse-100.png",
+        "requestedProgress": 1,
+        "actualProgress": 1,
+        "windowScrollY": 1022,
+        "videoCurrentTime": 74.792999,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 1,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "100%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -1022,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 1,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "mobile-reverse-075.png",
+        "requestedProgress": 0.75,
+        "actualProgress": 0.7504892367906066,
+        "windowScrollY": 767,
+        "videoCurrentTime": 56.161361,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "invitation",
+            "opacity": 0.921,
+            "heading": "Your escape begins here",
+            "visibleText": [
+              "Your escape begins here",
+              "Stay somewhere extraordinary.",
+              "Find your own moment of stillness at The Lake House Koggala.",
+              "Book Your Stay",
+              "Discover Our Rooms"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "75.05%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -767,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0.921,
+              "heading": "Your escape begins here",
+              "visibleText": [
+                "Your escape begins here",
+                "Stay somewhere extraordinary.",
+                "Find your own moment of stillness at The Lake House Koggala.",
+                "Book Your Stay",
+                "Discover Our Rooms"
+              ]
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "mobile-reverse-050.png",
+        "requestedProgress": 0.5,
+        "actualProgress": 0.5,
+        "windowScrollY": 511,
+        "videoCurrentTime": 37.4165,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "discovery",
+            "opacity": 1,
+            "heading": "A private lakeside retreat",
+            "visibleText": [
+              "A private lakeside retreat",
+              "A place to slow down.",
+              "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "50%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -511,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0,
+              "heading": "The Lake House Koggala",
+              "visibleText": []
+            },
+            {
+              "id": "discovery",
+              "opacity": 1,
+              "heading": "A private lakeside retreat",
+              "visibleText": [
+                "A private lakeside retreat",
+                "A place to slow down.",
+                "Wake to tranquil surroundings, reconnect with nature, and experience a quieter side of southern Sri Lanka."
+              ]
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "mobile-reverse-025.png",
+        "requestedProgress": 0.25,
+        "actualProgress": 0.25048923679060664,
+        "windowScrollY": 256,
+        "videoCurrentTime": 18.744861,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 0.695,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0
+          },
+          {
+            "name": "progress-bar",
+            "width": "25.05%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": -256,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 0.695,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0
+        }
+      },
+      {
+        "file": "mobile-reverse-000.png",
+        "requestedProgress": 0,
+        "actualProgress": 0,
+        "windowScrollY": 0,
+        "videoCurrentTime": 0,
+        "videoDuration": 74.833,
+        "activeVideoSource": "/video/lake-house-hero-mobile.webm",
+        "videoReadyState": 4,
+        "videoSeeking": false,
+        "visibleTextElements": [
+          {
+            "id": "arrival",
+            "opacity": 1,
+            "heading": "The Lake House Koggala",
+            "visibleText": [
+              "The Lake House Koggala",
+              "Where nature meets stillness.",
+              "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+              "Explore The Lake House",
+              "Book Your Stay"
+            ]
+          }
+        ],
+        "visibleOverlayElements": [
+          {
+            "name": "scroll-indicator",
+            "opacity": 0.990668
+          },
+          {
+            "name": "progress-bar",
+            "width": "0%"
+          },
+          {
+            "name": "motion-toggle",
+            "label": "Reduce motion"
+          }
+        ],
+        "stickyPinnedBehaviour": {
+          "sectionTop": 0,
+          "sectionHeight": 1874,
+          "stagePosition": "sticky",
+          "stageTop": 0,
+          "pinned": true
+        },
+        "headerClass": "fixed inset-x-0 top-0 z-40 h-20 transition-colors duration-300 header-over-media",
+        "animationState": {
+          "stories": [
+            {
+              "id": "arrival",
+              "opacity": 1,
+              "heading": "The Lake House Koggala",
+              "visibleText": [
+                "The Lake House Koggala",
+                "Where nature meets stillness.",
+                "Discover the quiet beauty of Koggala Lake, where every moment invites you to slow down.",
+                "Explore The Lake House",
+                "Book Your Stay"
+              ]
+            },
+            {
+              "id": "discovery",
+              "opacity": 0,
+              "heading": "A private lakeside retreat",
+              "visibleText": []
+            },
+            {
+              "id": "invitation",
+              "opacity": 0,
+              "heading": "Your escape begins here",
+              "visibleText": []
+            }
+          ],
+          "indicatorOpacity": 0.990668
+        }
+      }
+    ]
+  },
+  "homepageSections": [
+    {
+      "index": 0,
+      "id": "cinematic-hero",
+      "tag": "section",
+      "heading": "Where nature meets stillness.",
+      "top": 0,
+      "height": 2880
+    },
+    {
+      "index": 1,
+      "id": "welcome",
+      "tag": "section",
+      "heading": "A quieter side of Sri Lanka.",
+      "top": 2880,
+      "height": 1133
+    },
+    {
+      "index": 2,
+      "id": "stay",
+      "tag": "section",
+      "heading": "Beautiful spaces. Peaceful moments.",
+      "top": 4013,
+      "height": 969
+    },
+    {
+      "index": 3,
+      "id": null,
+      "tag": "section",
+      "heading": "Immerse yourself in tranquillity.",
+      "top": 4981,
+      "height": 720
+    },
+    {
+      "index": 4,
+      "id": null,
+      "tag": "section",
+      "heading": "Inspired by nature.",
+      "top": 5701,
+      "height": 640
+    },
+    {
+      "index": 5,
+      "id": null,
+      "tag": "section",
+      "heading": "Discover more, at your own pace.",
+      "top": 6341,
+      "height": 1320
+    },
+    {
+      "index": 6,
+      "id": null,
+      "tag": "section",
+      "heading": "Moments to savour.",
+      "top": 7662,
+      "height": 640
+    },
+    {
+      "index": 7,
+      "id": null,
+      "tag": "section",
+      "heading": "Thoughtfully considered spaces.",
+      "top": 8302,
+      "height": 898
+    },
+    {
+      "index": 8,
+      "id": null,
+      "tag": "section",
+      "heading": "Discover The Lake House.",
+      "top": 9199,
+      "height": 1275
+    },
+    {
+      "index": 9,
+      "id": null,
+      "tag": "section",
+      "heading": "Connected to nature. Away from the ordinary.",
+      "top": 10474,
+      "height": 520
+    },
+    {
+      "index": 10,
+      "id": null,
+      "tag": "section",
+      "heading": "Your lakeside escape awaits.",
+      "top": 10994,
+      "height": 536
+    },
+    {
+      "index": 11,
+      "id": null,
+      "tag": "footer",
+      "heading": "footer",
+      "top": 11530,
+      "height": 472
+    }
+  ],
+  "roomSlugs": [
+    "lake-view-room-indoor-shower",
+    "lake-view-room-outdoor-shower",
+    "courtyard-room-indoor-shower",
+    "courtyard-room-outdoor-shower",
+    "twin-room"
+  ],
+  "designSystem": {
+    "cssVariables": {
+      "ivory": "#faf9f6",
+      "forest": "#182e27",
+      "forestDeep": "#10241d",
+      "sand": "#a59a86",
+      "charcoal": "#151515",
+      "muted": "#6c716c",
+      "line": "#e5e4df",
+      "danger": "#8c3a32",
+      "display": "clamp(3.1rem, 7vw, 6.4rem)",
+      "headline": "clamp(2rem, 3.6vw, 3.35rem)",
+      "title": "clamp(1.45rem, 2vw, 1.9rem)"
+    },
+    "body": {
+      "fontFamily": "\"DM Sans\", \"DM Sans Fallback\", sans-serif",
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "color": "rgb(21, 21, 21)",
+      "background": "rgb(250, 249, 246)"
+    },
+    "header": {
+      "fontFamily": "\"DM Sans\", \"DM Sans Fallback\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "letterSpacing": "normal",
+      "color": "rgb(21, 21, 21)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "maxWidth": "none",
+      "padding": "0px",
+      "borderRadius": "0px"
+    },
+    "headerHeight": 80,
+    "heroHeading": {
+      "fontFamily": "\"Cormorant Garamond\", \"Cormorant Garamond Fallback\", Georgia, serif",
+      "fontSize": "84.96px",
+      "fontWeight": "500",
+      "lineHeight": "83.2608px",
+      "letterSpacing": "-2.5488px",
+      "color": "rgb(248, 246, 239)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "maxWidth": "567.363px",
+      "padding": "0px",
+      "borderRadius": "0px"
+    },
+    "welcomeHeading": {
+      "fontFamily": "Manrope, \"Manrope Fallback\", sans-serif",
+      "fontSize": "51.84px",
+      "fontWeight": "500",
+      "lineHeight": "55.9872px",
+      "letterSpacing": "-2.3328px",
+      "color": "rgb(21, 21, 21)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "maxWidth": "none",
+      "padding": "0px",
+      "borderRadius": "0px"
+    },
+    "bodyCopy": {
+      "fontFamily": "Manrope, \"Manrope Fallback\", sans-serif",
+      "fontSize": "12.48px",
+      "fontWeight": "400",
+      "lineHeight": "18.72px",
+      "letterSpacing": "1.9968px",
+      "color": "rgb(165, 154, 134)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "maxWidth": "none",
+      "padding": "0px",
+      "borderRadius": "0px"
+    },
+    "button": {
+      "fontFamily": "\"DM Sans\", \"DM Sans Fallback\", sans-serif",
+      "fontSize": "15.2px",
+      "fontWeight": "400",
+      "lineHeight": "15.2px",
+      "letterSpacing": "normal",
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgb(24, 46, 39)",
+      "maxWidth": "none",
+      "padding": "11.2px 19.2px",
+      "borderRadius": "999px"
+    },
+    "section": {
+      "fontFamily": "\"DM Sans\", \"DM Sans Fallback\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "letterSpacing": "normal",
+      "color": "rgb(21, 21, 21)",
+      "backgroundColor": "rgb(250, 249, 246)",
+      "maxWidth": "none",
+      "padding": "40px 0px 16px",
+      "borderRadius": "0px"
+    },
+    "container": {
+      "fontFamily": "\"DM Sans\", \"DM Sans Fallback\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "letterSpacing": "normal",
+      "color": "rgb(21, 21, 21)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "maxWidth": "1440px",
+      "padding": "0px 24px",
+      "borderRadius": "0px"
+    },
+    "card": {
+      "fontFamily": "\"DM Sans\", \"DM Sans Fallback\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "letterSpacing": "normal",
+      "color": "rgb(21, 21, 21)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "maxWidth": "384px",
+      "padding": "24px",
+      "borderRadius": "27.2px"
+    },
+    "imageAspect": {
+      "width": 1424,
+      "height": 520,
+      "ratio": 2.7384615384615385
+    },
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  }
+}

@@ -1,0 +1,24 @@
+.amenities {
+  background: var(--lh-background, #F4F3EE);
+  padding-block: clamp(2.5rem, 6vw, 6rem);
+}
+
+.header {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .header {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
+}
+
+.lead {
+  margin: 0;
+  max-width: 28rem;
+  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--lh-text-muted, #56645C);
+}

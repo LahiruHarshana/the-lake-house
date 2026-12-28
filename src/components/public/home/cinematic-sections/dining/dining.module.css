@@ -1,0 +1,69 @@
+.dining {
+  background: var(--lh-background, #F4F3EE);
+  padding-block: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.forestCard {
+  border-radius: var(--lh-radius-media, 32px);
+  background: var(--lh-forest-dark, #0F1E17);
+  color: var(--lh-white, #FFFFFF);
+  padding: clamp(1.5rem, 4vw, 4rem);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 6fr 6fr;
+  }
+}
+
+.mediaCol {
+  position: relative;
+}
+
+.mediaMask {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border-radius: var(--lh-radius-card, 24px);
+  overflow: hidden;
+  background: var(--lh-forest, #1F3D2E);
+}
+
+.mediaInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.mediaBadgeWrap {
+  position: absolute;
+  left: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 2;
+}
+
+.copyCol {
+  max-width: 36rem;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  margin-block: 1.75rem;
+}
+
+.bodyReveal {
+  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+}
+
+.actions {
+  margin-top: 2rem;
+}

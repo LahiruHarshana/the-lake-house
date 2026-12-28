@@ -1,0 +1,36 @@
+.story {
+  background: var(--lh-background, #F4F3EE);
+  padding-block: clamp(2.5rem, 6vw, 6.5rem);
+}
+
+.divider {
+  height: 1px;
+  background: var(--lh-border, #DDE0D5);
+  margin-bottom: clamp(2rem, 5vw, 4.5rem);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 4rem);
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 4fr 8fr;
+    align-items: start;
+  }
+}
+
+.leftCol {
+  max-width: 24rem;
+}
+
+.rightCol {
+  max-width: 58rem;
+}
+
+.revealText {
+  font-size: clamp(1.5rem, 1.15rem + 1.55vw, 2.75rem);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}

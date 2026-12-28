@@ -1,0 +1,394 @@
+.footerShell {
+  width: 100%;
+  padding-inline: clamp(10px, 1.3vw, 24px);
+  padding-bottom: calc(clamp(10px, 1.3vw, 24px) + env(safe-area-inset-bottom, 0px));
+  background: var(--lh-background, #F4F3EE);
+}
+
+.footerScene {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--lh-max-w, 1640px);
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: clamp(20px, 2.3vw, 36px);
+  background: #10291F;
+  padding: clamp(12px, 1.8vw, 32px);
+}
+
+.backgroundMedia {
+  position: absolute;
+  inset: -4% 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.backgroundMedia img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.backgroundOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 70% at 75% 15%, rgba(118, 161, 78, 0.12), transparent 75%),
+    linear-gradient(180deg, rgba(8, 25, 16, 0.24) 0%, rgba(8, 25, 16, 0.34) 45%, rgba(8, 25, 16, 0.46) 100%);
+}
+
+/* Part A: Upper Closing Invitation */
+.invitation {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 900px;
+  margin-inline: auto;
+  padding: clamp(3.5rem, 8vw, 8.25rem) clamp(0.75rem, 2vw, 2rem) clamp(3.5rem, 7.5vw, 7.25rem);
+}
+
+.invitationBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 34px;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-public-body), sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.limeDot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--lh-lime, #C8F169);
+  flex-shrink: 0;
+}
+
+.invitationHeading {
+  margin: 1.5rem 0 0;
+  font-family: var(--font-public-display), sans-serif;
+  font-variation-settings: "opsz" 32;
+  font-size: clamp(2.35rem, 6.2vw, 5.75rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: var(--lh-white, #FFFFFF);
+  text-wrap: balance;
+}
+
+.invitationItalic {
+  font-family: var(--font-public-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  padding-inline-end: 0.06em;
+}
+
+.invitationBody {
+  margin: 1.25rem auto 0;
+  max-width: 34rem;
+  font-family: var(--font-public-body), sans-serif;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.15rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.invitationActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 52px;
+  padding: 0.35rem 0.35rem 0.35rem 1.4rem;
+  border-radius: 999px;
+  background: var(--lh-lime, #C8F169);
+  color: var(--lh-forest-dark, #0F1E17);
+  font-family: var(--font-public-body), sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 220ms ease;
+}
+
+.primaryCta:hover {
+  background: var(--lh-lime-hover, #D8FA8C);
+}
+
+.primaryCtaArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: var(--lh-forest-dark, #0F1E17);
+  color: var(--lh-white, #FFFFFF);
+  transition: transform 220ms ease;
+}
+
+.primaryCta:hover .primaryCtaArrow {
+  transform: translate(2.5px, -2.5px);
+}
+
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--lh-white, #FFFFFF);
+  font-family: var(--font-public-body), sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.secondaryCta:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+/* Part B: Complete Floating Frosted-Glass Footer Panel */
+.glassPanel {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, rgba(58, 79, 61, 0.52) 0%, rgba(29, 48, 37, 0.58) 100%);
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 32px rgba(5, 20, 12, 0.08);
+  border-radius: clamp(16px, 1.8vw, 28px);
+  padding: clamp(20px, 2.3vw, 40px) clamp(18px, 2.5vw, 44px) 0;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .glassPanel {
+    backdrop-filter: blur(24px) saturate(115%);
+    -webkit-backdrop-filter: blur(24px) saturate(115%);
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glassPanel {
+    background: rgba(20, 38, 28, 0.9);
+  }
+}
+
+/* Copyright & Legal Row */
+.legalRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.copyright {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.legalDivider {
+  display: none;
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  transform-origin: left center;
+}
+
+@media (min-width: 768px) {
+  .legalDivider {
+    display: block;
+  }
+}
+
+.legalRight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+}
+
+.legalRight a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  transition: color 220ms ease;
+}
+
+.legalRight a:hover {
+  color: var(--lh-lime, #C8F169);
+}
+
+.rights {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* 4-Column Navigation Grid */
+.navigationGrid {
+  display: grid;
+  gap: clamp(1.75rem, 3vw, 3.25rem);
+  margin-top: clamp(2rem, 4vw, 3.75rem);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .navigationGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .navigationGrid {
+    grid-template-columns:
+      minmax(0, 2.1fr)
+      minmax(0, 0.85fr)
+      minmax(0, 1.35fr)
+      minmax(0, 0.9fr);
+  }
+}
+
+.introCol {
+  max-width: 22rem;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .introCol {
+    grid-column: 1 / -1;
+    max-width: 30rem;
+  }
+}
+
+.introStatement {
+  margin: 0;
+  font-family: var(--font-public-display), sans-serif;
+  font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  color: var(--lh-white, #FFFFFF);
+}
+
+.introLocation {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.colHeading {
+  margin: 0;
+  font-family: var(--font-public-body), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.linkList {
+  display: grid;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+}
+
+.linkList a {
+  display: inline-block;
+  font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.02rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  transition: color 220ms ease;
+}
+
+.linkList a:hover {
+  color: var(--lh-lime, #C8F169);
+}
+
+/* Signature Oversized Wordmark */
+.wordmarkWrap {
+  margin-top: clamp(2.25rem, 4vw, 3.75rem);
+  margin-bottom: clamp(-4px, -0.3vw, 0px);
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+.wordmarkSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wordmarkText {
+  font-family: var(--font-public-display), sans-serif;
+  font-variation-settings: "opsz" 32;
+  font-weight: 500;
+  letter-spacing: -0.048em;
+  fill: rgba(255, 255, 255, 0.94);
+}
+
+.srOnly {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryCta,
+  .primaryCtaArrow,
+  .secondaryCta,
+  .legalRight a,
+  .linkList a {
+    transition: none;
+  }
+
+  .primaryCta:hover .primaryCtaArrow {
+    transform: none;
+  }
+}

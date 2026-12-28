@@ -1,26 +1,391 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #faf9f6;
+  --white: #ffffff;
+  --forest: #182e27;
+  --forest-deep: #10241d;
+  --sand: #a59a86;
+  --charcoal: #151515;
+  --muted: #6c716c;
+  --line: #e5e4df;
+  --danger: #8c3a32;
+  --display: clamp(3.1rem, 7vw, 6.4rem);
+  --headline: clamp(2rem, 3.6vw, 3.35rem);
+  --title: clamp(1.45rem, 2vw, 1.9rem);
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.public-creative {
+  /* Openbrief Public Design Tokens */
+  --lh-background: #F4F3EE;
+  --lh-surface: #FFFFFF;
+  --lh-surface-soft: #E8EAE1;
+  --lh-surface-sage: #EDF1EA;
+
+  --lh-forest: #1F3D2E;
+  --lh-forest-dark: #0F1E17;
+  --lh-ink: #0B110E;
+
+  --lh-lime: #C8F169;
+  --lh-lime-hover: #D8FA8C;
+
+  --lh-text: #0F1E17;
+  --lh-text-muted: #56645C;
+  --lh-text-secondary: #A2ABA4;
+
+  --lh-border: #DDE0D5;
+  --lh-border-light: #DCE5D5;
+
+  --lh-white: #FFFFFF;
+
+  /* Compatibility aliases for existing layout-stability rules */
+  --lh-lake: #1F3D2E;
+  --lh-sage: #56645C;
+  --lh-ivory: #F4F3EE;
+  --lh-sand: #DDE0D5;
+  --lh-charcoal: #0B110E;
+  --lh-header-fg: #0F1E17;
+  --lh-header-muted: rgba(15, 30, 23, 0.72);
+
+  /* Openbrief Type Scale */
+  --lh-h1: clamp(2.75rem, 1.5rem + 4.5vw, 5.5rem);
+  --lh-h2: clamp(2.125rem, 1.4rem + 2.4vw, 3.5rem);
+  --lh-h3: clamp(1.625rem, 1.2rem + 1.5vw, 2.625rem);
+  --lh-card-h: 1.625rem;
+  --lh-body-lg: clamp(1rem, 0.94rem + 0.25vw, 1.1875rem);
+  --lh-label: 0.75rem;
+
+  /* Openbrief Spacing & Radii */
+  --lh-gutter: clamp(10px, 1.6vw, 24px);
+  --lh-max-w: 1640px;
+  --lh-radius-media: clamp(20px, 2vw, 36px);
+  --lh-radius-card: clamp(18px, 1.8vw, 30px);
+  --lh-section-space: clamp(3rem, 7vw, 8.5rem);
+
+  --lh-hero-title: var(--lh-h1);
+  --lh-rooms-main-min: 1580px;
+  --lh-gallery-main-min: 5200px;
+  --lh-home-below-min: 6400px;
+  /* Settled mobile homepage trace (hero + streamed below-hero); shell plateau before stream ≈7.3k — use settled to avoid swap shift */
+  --lh-home-main-min: 12700px;
+
+  background-color: var(--lh-background);
+  color: var(--lh-text);
+  font-family: var(--font-public-body), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.public-creative h1,
+.public-creative h2,
+.public-creative h3,
+.public-creative h4 {
+  font-family: var(--font-public-display), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variation-settings: "opsz" 32;
+  font-weight: 500;
+}
+
+.public-creative ::selection {
+  background: var(--lh-lime);
+  color: var(--lh-forest-dark);
+}
+
+/* Route-group main shells — selector must match first HTML byte (see STATIC_SHELL_FIX.md). */
+@media (max-width: 1023px) {
+  .public-creative main#content[data-lhk-route="rooms"] {
+    min-height: var(--lh-rooms-main-min);
+  }
+  .public-creative main#content[data-lhk-route="gallery"] {
+    min-height: var(--lh-gallery-main-min);
+  }
+  .public-creative main#content[data-lhk-route="home"] {
+    min-height: var(--lh-home-main-min);
   }
 }
 
+@media (min-width: 1024px) {
+  .public-creative main#content[data-lhk-route="rooms"] {
+    min-height: var(--lh-rooms-main-min);
+  }
+  .public-creative main#content[data-lhk-route="gallery"] {
+    min-height: var(--lh-gallery-main-min);
+  }
+  .public-creative main#content[data-lhk-route="home"] {
+    min-height: 9200px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .public-creative {
+    --lh-rooms-main-min: 1320px;
+    --lh-gallery-main-min: 2800px;
+    --lh-home-below-min: 7200px;
+  }
+}
+
+[data-rooms-stable-shell],
+[data-gallery-stable-shell],
+[data-home-below-stable] {
+  min-height: inherit;
+}
+
+@media (min-width: 1024px) {
+  .public-creative {
+    --lh-hero-title: clamp(76px, 7.8vw, 132px);
+  }
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-sand: var(--sand);
+  --color-charcoal: var(--charcoal);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-dm-sans);
+  --font-heading: var(--font-manrope);
+  --font-editorial: var(--font-cormorant);
+}
+
+.admin {
+  --ivory: #f6f7f4;
+  --white: #ffffff;
+  --forest: #1f3d34;
+  --forest-deep: #12241e;
+  --sand: #8d8474;
+  --charcoal: #1c1f1d;
+  --muted: #5e665f;
+  --line: #e3e6e1;
+  --danger: #9a3b32;
+  --admin-sidebar: #12241e;
+  --admin-sidebar-text: #e7eee9;
+  color-scheme: light;
+}
+
+.admin.dark {
+  --ivory: #101614;
+  --white: #18211d;
+  --forest: #d7e4dc;
+  --forest-deep: #07110e;
+  --sand: #b7ad9b;
+  --charcoal: #f3f6f4;
+  --muted: #a8b2ab;
+  --line: #2c3833;
+  --danger: #f0a8a1;
+  --admin-sidebar: #0c1613;
+  --admin-sidebar-text: #e7eee9;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font-dm-sans), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-manrope), sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: #d9e2dc;
+}
+
+.eyebrow {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+
+.display {
+  font-size: var(--display);
+  line-height: 0.92;
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+
+.display em {
+  font-family: var(--font-cormorant), serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.headline {
+  font-size: var(--headline);
+  line-height: 1.08;
+}
+
+.prose-measure {
+  max-width: 42rem;
+}
+
+.nav-pill {
+  background: #182e27;
+  box-shadow: 0 10px 30px rgba(24, 46, 39, 0.18);
+}
+
+.nav-pill a {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.nav-pill a:hover {
+  color: #ffffff;
+}
+
+.nav-pill a[aria-current="page"] {
+  color: #151515;
+}
+
+.header-scrolled {
+  background: rgba(250, 249, 246, 0.9);
+  border-bottom: 1px solid rgba(229, 228, 223, 0.8);
+  backdrop-filter: blur(18px);
+}
+
+.header-over-media {
+  background: transparent;
+  border-bottom: 0;
+}
+
+#main-content,
+main#content {
+  overflow-x: clip;
+}
+
+/* Keep the footer below the first viewport while the parent loading main is shown. */
+.public-creative main#content {
+  min-height: 100dvh;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-forest {
+  background: var(--forest);
+  color: white;
+}
+
+.btn-forest:hover {
+  background: var(--forest-deep);
+}
+
+.btn-line {
+  border: 1px solid var(--charcoal);
+  background: transparent;
+}
+
+.btn-light {
+  background: white;
+  color: var(--charcoal);
+}
+
+.header-book {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .header-book {
+    display: inline-flex;
+  }
+}
+
+.media-card {
+  overflow: hidden;
+  border-radius: 1.6rem;
+  background: #eceae4;
+}
+
+.media-card img {
+  transition: transform 700ms ease;
+}
+
+.media-card:hover img {
+  transform: scale(1.035);
+}
+
+.public-section {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-section * {
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn,
+  .media-card img {
+    transition: none;
+  }
+
+  .btn:hover,
+  .media-card:hover img {
+    transform: none;
+  }
 }

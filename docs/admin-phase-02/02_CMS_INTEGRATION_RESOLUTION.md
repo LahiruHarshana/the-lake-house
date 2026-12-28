@@ -1,0 +1,10 @@
+# Admin Phase 02 — CMS Integration Resolution
+
+| Area | Before Phase 02 | After Phase 02 | Source Evidence |
+|---|---|---|---|
+| **Dining** (`/dining`, `/`) | `DISCONNECTED` — ignored `DiningModel` | `VERIFIED IN SOURCE` — reads `getPublishedDiningState()`, respects unpublish (`totalCount > 0 && !dining`), revalidates `/dining` & `/` | `src/server/services/dining-admin-service.ts`, `src/app/(public)/(site)/dining/page.tsx`, `src/components/public/home/cinematic-sections/dining/dining-section.tsx` |
+| **Amenities** (`/`, `/rooms`) | `DISCONNECTED` — read static `amenities` | `VERIFIED IN SOURCE` — reads `listPublicAmenitiesState()` (`PUBLISHED`, `active: true`, `scope: PROPERTY \| BOTH`) | `src/server/services/amenity-service.ts`, `src/components/public/home/cinematic-sections/amenities/amenities-section.tsx`, `src/app/(public)/(rooms)/rooms/page.tsx` |
+| **Site Settings** (`SiteFooter`, `/contact`) | `DISCONNECTED` — ignored `SiteSettingsModel` | `VERIFIED IN SOURCE` — `getPublicSiteSettings()` returns sanitized `PublicSiteSettingsDto` (`info@thelakehousekoggala.com` default, `footerBackgroundMediaId`, `footerHeading`, etc.) | `src/lib/public-site-settings.ts`, `src/server/services/settings-service.ts`, `src/components/public/footer/site-footer.tsx`, `src/app/(public)/(site)/contact/page.tsx` |
+| **Footer Navigation** | `PARTIAL` — read `HEADER` nav | `VERIFIED IN SOURCE` — `getPublicFooterNavigation()` filters `FOOTER` / `BOTH` items | `src/server/services/navigation-admin-service.ts`, `src/app/(public)/layout.tsx` |
+| **Unpublish Fallback Safety** | `PARTIAL` — static lists resurrected | `VERIFIED IN SOURCE` — `totalCount > 0` prevents fallback resurrection for Rooms, Experiences, Gallery, Dining | `content-service.ts`, `experience-admin-service.ts`, `gallery-admin-service.ts` |
+| **Media Alt Text** | `PARTIAL` — read `altText` (`undefined`) | `VERIFIED IN SOURCE` — reads `MediaAsset.alt` with safe fallback | `public-room-media.ts`, `experience-admin-service.ts` |

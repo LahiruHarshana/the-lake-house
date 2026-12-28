@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# the-lake-house
 
-## Getting Started
+Public website and staff desk for **The Lake House Koggala** on Koggala Lake, Habaraduwa. One Next.js application. Phase 01 is the foundation: the guest shell, the homepage, MongoDB models, Cloudinary signing, and staff sign-in.
 
-First, run the development server:
+Property facts come from the current site at [thelakehousekoggala.com](https://thelakehousekoggala.com/). Where that site is silent or contradicts itself, the new site leaves the claim out. See `docs/CONTENT_VERIFICATION.md`.
+
+## Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local
 pnpm dev
-# or
-bun dev
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm test:e2e
+pnpm build
+pnpm admin:init
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site renders without `MONGODB_URI`. Sign-in, stored enquiries, and live counts need the database and `AUTH_SECRET`. Signed uploads need the three Cloudinary variables. Details are in `docs/ENVIRONMENT_SETUP.md`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Layout
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/(public)` guest pages
+- `src/app/admin` staff desk
+- `src/app/api` HTTP routes
+- `src/server` database, models, services, sessions
+- `src/content/property.ts` verified copy used until the CMS is edited
+- `docs` architecture, audit, and the Phase 01 report
 
-## Learn More
+## Phase status
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Room editing, availability locking, payments, and email are not live. A booking form stores a request when the database is configured. It does not reserve a room. Disabled admin items name the phase that will build them.

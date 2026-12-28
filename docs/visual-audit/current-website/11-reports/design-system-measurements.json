@@ -1,0 +1,128 @@
+{
+  "cssVariables": {
+    "ivory": "#faf9f6",
+    "forest": "#182e27",
+    "forestDeep": "#10241d",
+    "sand": "#a59a86",
+    "charcoal": "#151515",
+    "muted": "#6c716c",
+    "line": "#e5e4df",
+    "danger": "#8c3a32",
+    "display": "clamp(3.1rem, 7vw, 6.4rem)",
+    "headline": "clamp(2rem, 3.6vw, 3.35rem)",
+    "title": "clamp(1.45rem, 2vw, 1.9rem)"
+  },
+  "body": {
+    "fontFamily": "\"DM Sans\", \"DM Sans Fallback\", sans-serif",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "color": "rgb(21, 21, 21)",
+    "background": "rgb(250, 249, 246)"
+  },
+  "header": {
+    "fontFamily": "\"DM Sans\", \"DM Sans Fallback\", sans-serif",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "color": "rgb(21, 21, 21)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "maxWidth": "none",
+    "padding": "0px",
+    "borderRadius": "0px"
+  },
+  "headerHeight": 80,
+  "heroHeading": {
+    "fontFamily": "\"Cormorant Garamond\", \"Cormorant Garamond Fallback\", Georgia, serif",
+    "fontSize": "84.96px",
+    "fontWeight": "500",
+    "lineHeight": "83.2608px",
+    "letterSpacing": "-2.5488px",
+    "color": "rgb(248, 246, 239)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "maxWidth": "567.363px",
+    "padding": "0px",
+    "borderRadius": "0px"
+  },
+  "welcomeHeading": {
+    "fontFamily": "Manrope, \"Manrope Fallback\", sans-serif",
+    "fontSize": "51.84px",
+    "fontWeight": "500",
+    "lineHeight": "55.9872px",
+    "letterSpacing": "-2.3328px",
+    "color": "rgb(21, 21, 21)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "maxWidth": "none",
+    "padding": "0px",
+    "borderRadius": "0px"
+  },
+  "bodyCopy": {
+    "fontFamily": "Manrope, \"Manrope Fallback\", sans-serif",
+    "fontSize": "12.48px",
+    "fontWeight": "400",
+    "lineHeight": "18.72px",
+    "letterSpacing": "1.9968px",
+    "color": "rgb(165, 154, 134)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "maxWidth": "none",
+    "padding": "0px",
+    "borderRadius": "0px"
+  },
+  "button": {
+    "fontFamily": "\"DM Sans\", \"DM Sans Fallback\", sans-serif",
+    "fontSize": "15.2px",
+    "fontWeight": "400",
+    "lineHeight": "15.2px",
+    "letterSpacing": "normal",
+    "color": "rgb(255, 255, 255)",
+    "backgroundColor": "rgb(24, 46, 39)",
+    "maxWidth": "none",
+    "padding": "11.2px 19.2px",
+    "borderRadius": "999px"
+  },
+  "section": {
+    "fontFamily": "\"DM Sans\", \"DM Sans Fallback\", sans-serif",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "color": "rgb(21, 21, 21)",
+    "backgroundColor": "rgb(250, 249, 246)",
+    "maxWidth": "none",
+    "padding": "40px 0px 16px",
+    "borderRadius": "0px"
+  },
+  "container": {
+    "fontFamily": "\"DM Sans\", \"DM Sans Fallback\", sans-serif",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "color": "rgb(21, 21, 21)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "maxWidth": "1440px",
+    "padding": "0px 24px",
+    "borderRadius": "0px"
+  },
+  "card": {
+    "fontFamily": "\"DM Sans\", \"DM Sans Fallback\", sans-serif",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "color": "rgb(21, 21, 21)",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "maxWidth": "384px",
+    "padding": "24px",
+    "borderRadius": "27.2px"
+  },
+  "imageAspect": {
+    "width": 1424,
+    "height": 520,
+    "ratio": 2.7384615384615385
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  }
+}

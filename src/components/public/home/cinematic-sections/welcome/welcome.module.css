@@ -1,0 +1,81 @@
+.welcome {
+  background: var(--lh-background, #F4F3EE);
+  padding-block: clamp(1.5rem, 3.5vw, 3rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.splitGrid {
+  display: grid;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+@media (min-width: 1024px) {
+  .splitGrid {
+    grid-template-columns: 52fr 48fr;
+    align-items: stretch;
+  }
+}
+
+.leftPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  border-radius: var(--lh-radius-media, 32px);
+  background: var(--lh-surface-soft, #E8EAE1);
+  padding: clamp(1.5rem, 4.2vw, 4.25rem);
+}
+
+.leftTop {
+  max-width: 36rem;
+}
+
+.lead {
+  margin: 1.35rem 0 0;
+  font-family: var(--font-public-body), sans-serif;
+  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.1875rem);
+  line-height: 1.55;
+  color: var(--lh-text-muted, #56645C);
+}
+
+.actions {
+  margin-top: 2rem;
+}
+
+.metricsWrap {
+  margin-top: auto;
+}
+
+.rightPanel {
+  position: relative;
+  min-height: clamp(22rem, 52vw, 42rem);
+}
+
+@media (min-width: 1024px) {
+  .rightPanel {
+    min-height: 38rem;
+  }
+}
+
+.mediaMask {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  border-radius: var(--lh-radius-media, 32px);
+  overflow: hidden;
+  background: var(--lh-surface-soft, #E8EAE1);
+}
+
+.mediaInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+}
+
+.mediaCaption {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 2;
+}

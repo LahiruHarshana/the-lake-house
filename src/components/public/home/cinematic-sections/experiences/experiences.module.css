@@ -1,0 +1,192 @@
+.experiences {
+  background: var(--lh-background, #F4F3EE);
+  padding-block: clamp(2.5rem, 6vw, 6rem);
+}
+
+.header {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 1024px) {
+  .header {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
+}
+
+.headerRight {
+  max-width: 30rem;
+}
+
+.lead {
+  margin: 0;
+  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--lh-text-muted, #56645C);
+}
+
+.cardGrid {
+  display: grid;
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+}
+
+@media (min-width: 768px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .cardGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(21rem, 32vw, 28rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--lh-radius-card, 26px);
+  transition: transform 260ms ease, border-color 260ms ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.cardSoft {
+  background: var(--lh-surface-soft, #E8EAE1);
+  color: var(--lh-forest-dark, #0F1E17);
+}
+
+.cardForest {
+  background: var(--lh-forest, #1F3D2E);
+  color: var(--lh-white, #FFFFFF);
+}
+
+.cardDark {
+  background: var(--lh-forest-dark, #0F1E17);
+  color: var(--lh-white, #FFFFFF);
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.iconCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.cardSoft .iconCircle {
+  background: var(--lh-surface, #FFFFFF);
+  color: var(--lh-forest-dark, #0F1E17);
+}
+
+.cardForest .iconCircle,
+.cardDark .iconCircle {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--lh-lime, #C8F169);
+}
+
+.card:hover .iconCircle {
+  background: var(--lh-lime, #C8F169);
+  color: var(--lh-forest-dark, #0F1E17);
+}
+
+.cardNumber {
+  font-family: var(--font-public-display), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0.65;
+}
+
+.cardBody {
+  margin-top: auto;
+  padding-top: 2.5rem;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-public-display), sans-serif;
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.65rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.cardText {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  opacity: 0.8;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.75rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid currentColor;
+  border-color: rgba(128, 138, 130, 0.24);
+}
+
+.cardTag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.cardArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 220ms ease;
+}
+
+.cardSoft .cardArrow {
+  background: var(--lh-forest-dark, #0F1E17);
+  color: var(--lh-white, #FFFFFF);
+}
+
+.cardForest .cardArrow,
+.cardDark .cardArrow {
+  background: var(--lh-lime, #C8F169);
+  color: var(--lh-forest-dark, #0F1E17);
+}
+
+.card:hover .cardArrow {
+  transform: translate(2.5px, -2.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .iconCircle,
+  .cardArrow {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:hover .cardArrow {
+    transform: none;
+  }
+}

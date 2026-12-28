@@ -1,0 +1,312 @@
+{
+  "capturedAt": "2026-12-23T18:18:02.660Z",
+  "baseUrl": "http://127.0.0.1:3002",
+  "desktop": [
+    {
+      "percent": 0,
+      "expected": 0,
+      "currentTime": 0,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 10,
+      "expected": 7.4833,
+      "currentTime": 7.4833,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 20,
+      "expected": 14.9666,
+      "currentTime": 14.9666,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 25,
+      "expected": 18.70825,
+      "currentTime": 18.70825,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 30,
+      "expected": 22.4499,
+      "currentTime": 22.4499,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 35,
+      "expected": 26.19155,
+      "currentTime": 26.19155,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 40,
+      "expected": 29.9332,
+      "currentTime": 29.9332,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 45,
+      "expected": 33.67485,
+      "currentTime": 33.67485,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 50,
+      "expected": 37.4165,
+      "currentTime": 37.4165,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 55,
+      "expected": 41.15815,
+      "currentTime": 41.15815,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 60,
+      "expected": 44.8998,
+      "currentTime": 44.8998,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 65,
+      "expected": 48.64145,
+      "currentTime": 48.64145,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 70,
+      "expected": 52.3831,
+      "currentTime": 52.3831,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 75,
+      "expected": 56.12475,
+      "currentTime": 56.12475,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 80,
+      "expected": 59.8664,
+      "currentTime": 59.8664,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 85,
+      "expected": 63.60805,
+      "currentTime": 63.60805,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 90,
+      "expected": 67.3497,
+      "currentTime": 67.3497,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 95,
+      "expected": 71.09134999999999,
+      "currentTime": 71.091349,
+      "delta": 9.999999974752427e-7,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 100,
+      "expected": 74.833,
+      "currentTime": 74.792999,
+      "delta": 9.999999974752427e-7,
+      "paused": true,
+      "autoplay": false
+    }
+  ],
+  "mobile": [
+    {
+      "percent": 0,
+      "expected": 0,
+      "currentTime": 0,
+      "delta": 0,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 10,
+      "expected": 7.4833,
+      "currentTime": 7.465474,
+      "delta": 0.017825999999999453,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 20,
+      "expected": 14.9666,
+      "currentTime": 14.930948,
+      "delta": 0.03565199999999891,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 25,
+      "expected": 18.70825,
+      "currentTime": 18.736877,
+      "delta": 0.02862700000000018,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 30,
+      "expected": 22.4499,
+      "currentTime": 22.469614,
+      "delta": 0.019714000000000453,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 35,
+      "expected": 26.19155,
+      "currentTime": 26.202351,
+      "delta": 0.010801000000000727,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 40,
+      "expected": 29.9332,
+      "currentTime": 29.935088,
+      "delta": 0.001888000000001,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 45,
+      "expected": 33.67485,
+      "currentTime": 33.667826,
+      "delta": 0.0070240000000012515,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 50,
+      "expected": 37.4165,
+      "currentTime": 37.400563,
+      "delta": 0.015937000000000978,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 55,
+      "expected": 41.15815,
+      "currentTime": 41.1333,
+      "delta": 0.024850000000000705,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 60,
+      "expected": 44.8998,
+      "currentTime": 44.866037,
+      "delta": 0.03376300000000043,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 65,
+      "expected": 48.64145,
+      "currentTime": 48.671965,
+      "delta": 0.03051500000000118,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 70,
+      "expected": 52.3831,
+      "currentTime": 52.404703,
+      "delta": 0.02160299999999893,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 75,
+      "expected": 56.12475,
+      "currentTime": 56.13744,
+      "delta": 0.012689999999999202,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 80,
+      "expected": 59.8664,
+      "currentTime": 59.870177,
+      "delta": 0.0037769999999994752,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 85,
+      "expected": 63.60805,
+      "currentTime": 63.602914,
+      "delta": 0.0051360000000002515,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 90,
+      "expected": 67.3497,
+      "currentTime": 67.335652,
+      "delta": 0.014048000000002503,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 95,
+      "expected": 71.09134999999999,
+      "currentTime": 71.068389,
+      "delta": 0.022960999999995124,
+      "paused": true,
+      "autoplay": false
+    },
+    {
+      "percent": 100,
+      "expected": 74.833,
+      "currentTime": 74.792999,
+      "delta": 9.999999974752427e-7,
+      "paused": true,
+      "autoplay": false
+    }
+  ]
+}

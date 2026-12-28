@@ -1,0 +1,86 @@
+openapi: 3.1.0
+info:
+  title: The Lake House Koggala API
+  version: 0.1.0
+  description: Phase 01 routes only.
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/health:
+    get:
+      summary: Service and integration status
+      responses:
+        "200":
+          description: Status without secrets
+  /api/auth/login:
+    post:
+      summary: Staff sign-in
+      responses:
+        "200":
+          description: Session cookie set
+        "401":
+          description: Rejected credentials
+        "429":
+          description: Rate limited
+        "503":
+          description: Auth is not configured
+  /api/auth/logout:
+    post:
+      summary: Revoke the current session
+      responses:
+        "200":
+          description: Signed out
+  /api/auth/session:
+    get:
+      summary: Current staff session
+      responses:
+        "200":
+          description: User or null
+  /api/v1/public/rooms:
+    get:
+      summary: Published rooms
+      responses:
+        "200":
+          description: Room list and origin
+  /api/v1/public/rooms/{slug}:
+    get:
+      summary: One published room
+      parameters:
+        - in: path
+          name: slug
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Room
+        "404":
+          description: Not published
+  /api/v1/public/enquiries:
+    post:
+      summary: Contact or booking request
+      responses:
+        "201":
+          description: Stored
+        "400":
+          description: Invalid
+        "503":
+          description: Database not configured
+  /api/v1/admin/dashboard:
+    get:
+      summary: Desk counts
+      responses:
+        "200":
+          description: Counts when the database is connected
+        "401":
+          description: No session
+  /api/v1/admin/media/sign:
+    post:
+      summary: Signed Cloudinary upload parameters
+      responses:
+        "200":
+          description: Signature and public fields. The API secret is not returned
+        "401":
+          description: Missing permission
+        "503":
+          description: Cloudinary not configured

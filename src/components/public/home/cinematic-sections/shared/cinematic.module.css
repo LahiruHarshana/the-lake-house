@@ -1,0 +1,81 @@
+.section {
+  --c-ivory: var(--lh-background, #F4F3EE);
+  --c-soft: var(--lh-surface-soft, #E8EAE1);
+  --c-forest: var(--lh-forest, #1F3D2E);
+  --c-forest-dark: var(--lh-forest-dark, #0F1E17);
+  --c-lime: var(--lh-lime, #C8F169);
+  --c-muted: var(--lh-text-muted, #56645C);
+  --c-border: var(--lh-border, #DDE0D5);
+  color: var(--lh-text, #0F1E17);
+  position: relative;
+}
+
+.shell {
+  margin-inline: auto;
+  max-width: var(--lh-max-w, 1640px);
+  padding-inline: var(--lh-gutter, clamp(10px, 1.6vw, 24px));
+}
+
+.sectionSpace {
+  padding-block: clamp(2.5rem, 6vw, 6rem);
+}
+
+.eyebrow {
+  color: var(--lh-text-muted, #56645C);
+  font-family: var(--font-public-body), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.heading {
+  font-family: var(--font-public-display), sans-serif;
+  font-variation-settings: "opsz" 32;
+  font-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  margin: 0;
+}
+
+.lead {
+  color: var(--lh-text-muted, #56645C);
+  font-family: var(--font-public-body), sans-serif;
+  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.1875rem);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 36rem;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+}
+
+.srOnly {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.rule {
+  background: var(--lh-border, #DDE0D5);
+  display: block;
+  height: 1px;
+  transform-origin: left center;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section * {
+    scroll-behavior: auto;
+  }
+}
