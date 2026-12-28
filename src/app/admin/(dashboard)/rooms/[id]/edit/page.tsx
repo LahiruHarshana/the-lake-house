@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { RoomTypeEditor } from "@/components/admin/room-type-editor";
@@ -7,6 +8,7 @@ import { getRoomTypeById } from "@/server/services/room-type-service";
 type Params = { params: Promise<{ id: string }> };
 
 export default async function EditRoomTypePage({ params }: Params) {
+  await connection();
   const { id } = await params;
   const [room, amenities] = await Promise.all([getRoomTypeById(id), listAmenities({}).catch(() => [])]);
   if (!room) notFound();

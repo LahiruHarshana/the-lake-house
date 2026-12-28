@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { getRoomTypeById } from "@/server/services/room-type-service";
@@ -5,6 +6,7 @@ import { getRoomTypeById } from "@/server/services/room-type-service";
 type Params = { params: Promise<{ id: string }> };
 
 export default async function RoomDraftPreviewPage({ params }: Params) {
+  await connection();
   const { id } = await params;
   const room = await getRoomTypeById(id);
   if (!room) notFound();

@@ -1,8 +1,10 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { listAdminOffers } from "@/server/services/offer-admin-service";
 
 export default async function AdminOffersPage() {
+  await connection();
   const offers = await listAdminOffers();
 
   return (

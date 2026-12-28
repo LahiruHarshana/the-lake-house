@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { BookingDetailActions } from "@/components/admin/booking-detail-actions";
@@ -15,6 +16,7 @@ import { getCurrentUser } from "@/server/services/auth-service";
 type Props = { params: Promise<{ id: string }> };
 
 export default async function BookingDetailPage({ params }: Props) {
+  await connection();
   if (!isDatabaseConfigured()) notFound();
   const { id } = await params;
   await connectToDatabase();

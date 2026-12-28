@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/admin-heading";
@@ -6,6 +7,7 @@ import { getGuestProfile } from "@/server/services/guest-admin-service";
 type Props = { params: Promise<{ id: string }> };
 
 export default async function GuestDetailPage({ params }: Props) {
+  await connection();
   const { id } = await params;
   const profile = await getGuestProfile(id);
   if (!profile) notFound();

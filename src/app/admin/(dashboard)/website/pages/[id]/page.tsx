@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { CmsPageEditor } from "@/components/admin/cms-page-editor";
@@ -6,6 +7,7 @@ import { getPageById } from "@/server/services/page-cms-service";
 type Params = { params: Promise<{ id: string }> };
 
 export default async function WebsitePageEditor({ params }: Params) {
+  await connection();
   const { id } = await params;
   const page = await getPageById(id);
   if (!page) notFound();

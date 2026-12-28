@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { RateAdminPanel } from "@/components/admin/rate-admin-panel";
 import { isDatabaseConfigured } from "@/config/env";
@@ -6,6 +7,7 @@ import { RoomTypeModel } from "@/server/models/hospitality";
 import { listRateOverrides, listRatePlans, listSeasonalRates } from "@/server/services/rate-admin-service";
 
 export default async function RatesPage() {
+  await connection();
   if (!isDatabaseConfigured()) {
     return (
       <RatesEmpty />

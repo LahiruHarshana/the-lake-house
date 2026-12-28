@@ -1,9 +1,11 @@
+import { connection } from "next/server";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { MediaLibraryPanel } from "@/components/admin/media-library-panel";
 import { isCloudinaryConfigured, isDatabaseConfigured } from "@/config/env";
 import { listMediaAssets } from "@/server/services/media-asset-service";
 
 export default async function MediaLibraryPage() {
+  await connection();
   const initialAssets =
     isDatabaseConfigured()
       ? await listMediaAssets({ page: 1, limit: 48 }).then((data) => data.items).catch(() => [])

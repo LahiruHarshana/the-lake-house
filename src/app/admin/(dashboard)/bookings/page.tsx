@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { StatusBadge } from "@/components/admin/status-badge";
@@ -7,6 +8,7 @@ import type { SupportedCurrency } from "@/lib/money";
 import { listBookings } from "@/server/services/booking-service";
 
 export default async function BookingsPage() {
+  await connection();
   const data = isDatabaseConfigured()
     ? await listBookings({ limit: 40 })
     : { items: [], total: 0, limit: 40, skip: 0 };

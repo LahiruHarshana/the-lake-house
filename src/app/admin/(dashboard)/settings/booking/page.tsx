@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { BookingSettingsPanel } from "@/components/admin/booking-settings-panel";
 import { isBookingEngineDeploymentEnabled, isDatabaseConfigured } from "@/config/env";
@@ -5,6 +6,7 @@ import { assessBookingReadiness } from "@/server/services/booking-readiness-serv
 import { getBookingSettings } from "@/server/services/booking-settings-service";
 
 export default async function BookingSettingsPage() {
+  await connection();
   const settings = isDatabaseConfigured() ? await getBookingSettings() : null;
   const readiness = isDatabaseConfigured() ? await assessBookingReadiness() : null;
   return (

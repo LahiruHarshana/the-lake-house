@@ -1,8 +1,10 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { listAdminBlogPosts } from "@/server/services/blog-admin-service";
 
 export default async function AdminBlogPage() {
+  await connection();
   const posts = await listAdminBlogPosts();
 
   return (

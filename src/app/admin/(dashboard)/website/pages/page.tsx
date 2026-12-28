@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { StatusBadge } from "@/components/admin/status-badge";
@@ -5,6 +6,7 @@ import { isDatabaseConfigured } from "@/config/env";
 import { listPages } from "@/server/services/page-cms-service";
 
 export default async function WebsitePagesPage() {
+  await connection();
   const pages = isDatabaseConfigured() ? await listPages() : [];
   return (
     <div>

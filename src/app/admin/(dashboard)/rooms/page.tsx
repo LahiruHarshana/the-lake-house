@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { StatusBadge } from "@/components/admin/status-badge";
@@ -5,6 +6,7 @@ import { isDatabaseConfigured } from "@/config/env";
 import { listRoomTypes } from "@/server/services/room-type-service";
 
 export default async function AdminRoomsPage() {
+  await connection();
   const data = isDatabaseConfigured()
     ? await listRoomTypes({ page: 1, limit: 50 })
     : { items: [], total: 0, page: 1, limit: 50 };

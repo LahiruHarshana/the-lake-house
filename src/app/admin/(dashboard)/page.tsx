@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { Suspense } from "react";
 import { OperationsDashboard } from "@/components/admin/operations-dashboard";
@@ -12,6 +13,7 @@ export default function DashboardPage() {
 }
 
 async function Dashboard() {
+  await connection();
   const snapshot = await getDashboardSnapshot();
   return (
     <div>

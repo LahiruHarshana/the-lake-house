@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { EnquiryDetailPanel } from "@/components/admin/enquiry-detail-panel";
@@ -6,6 +7,7 @@ import { getEnquiry } from "@/server/services/enquiry-admin-service";
 type Params = { params: Promise<{ id: string }> };
 
 export default async function EnquiryDetailPage({ params }: Params) {
+  await connection();
   const { id } = await params;
   const enquiry = await getEnquiry(id);
   if (!enquiry) notFound();

@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { AvailabilityBlocksPanel } from "@/components/admin/availability-blocks-panel";
 import { isDatabaseConfigured } from "@/config/env";
@@ -6,6 +7,7 @@ import { RoomModel, RoomTypeModel } from "@/server/models/hospitality";
 import { listAvailabilityBlocks } from "@/server/services/availability-block-service";
 
 export default async function AvailabilityBlocksPage() {
+  await connection();
   if (!isDatabaseConfigured()) {
     return <AdminHeading eyebrow="Reservations" title="Availability blocks" description="Database not configured." />;
   }

@@ -1,8 +1,10 @@
+import { connection } from "next/server";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { RoomTypeEditor } from "@/components/admin/room-type-editor";
 import { listAmenities } from "@/server/services/amenity-service";
 
 export default async function NewRoomTypePage() {
+  await connection();
   const amenities = await listAmenities({}).catch(() => []);
   return (
     <div>

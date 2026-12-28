@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { SiteSettingsPanel } from "@/components/admin/site-settings-panel";
 import { emailStatus } from "@/server/services/email-service";
@@ -6,6 +7,7 @@ import { getSiteSettings } from "@/server/services/settings-service";
 import { propertyProfile } from "@/content/property";
 
 export default async function SettingsPage() {
+  await connection();
   const integrations = integrationSnapshot();
   const smtp = emailStatus();
   const settings = isDatabaseConfigured() ? await getSiteSettings().catch(() => null) : null;

@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { PhysicalRoomPanel } from "@/components/admin/physical-room-panel";
 import { isDatabaseConfigured } from "@/config/env";
@@ -5,6 +6,7 @@ import { listPhysicalRooms } from "@/server/services/room-inventory-service";
 import { listRoomTypes } from "@/server/services/room-type-service";
 
 export default async function RoomInventoryPage() {
+  await connection();
   if (!isDatabaseConfigured()) {
     return (
       <div>

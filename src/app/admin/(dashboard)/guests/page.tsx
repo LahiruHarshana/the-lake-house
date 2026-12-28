@@ -1,9 +1,11 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { isDatabaseConfigured } from "@/config/env";
 import { listGuests } from "@/server/services/guest-admin-service";
 
 export default async function GuestsPage() {
+  await connection();
   const data = isDatabaseConfigured() ? await listGuests({ limit: 50 }) : { items: [] };
   return (
     <div>

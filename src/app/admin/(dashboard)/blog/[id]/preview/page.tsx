@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminHeading } from "@/components/admin/admin-heading";
@@ -8,6 +9,7 @@ import { resolveMediaAssetsMap } from "@/server/services/public-content-service"
 type Params = { params: Promise<{ id: string }> };
 
 export default async function PreviewBlogPostPage({ params }: Params) {
+  await connection();
   const { id } = await params;
   const post = await getAdminBlogPostById(id);
   if (!post) notFound();

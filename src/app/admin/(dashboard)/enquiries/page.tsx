@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { StatusBadge } from "@/components/admin/status-badge";
@@ -5,6 +6,7 @@ import { isDatabaseConfigured } from "@/config/env";
 import { listEnquiries } from "@/server/services/enquiry-admin-service";
 
 export default async function EnquiriesPage() {
+  await connection();
   const data = isDatabaseConfigured() ? await listEnquiries({ page: 1, limit: 30 }) : { items: [] };
   return (
     <div>
