@@ -23,6 +23,17 @@ export function SiteHeader({ items = defaultNavigation }: { items?: readonly Hea
   const titleId = useId();
   const scrollYRef = useRef(0);
   const { pause, resume } = useSmoothScroll();
+  const [scrolled, setScrolled] = useState(false);
+  const isHomeGlass = pathname === "/" && !scrolled;
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -64,7 +75,7 @@ export function SiteHeader({ items = defaultNavigation }: { items?: readonly Hea
   return (
     <>
       <header className={styles.header}>
-        <div className={styles.pill}>
+        <div className={styles.pill} data-glass={isHomeGlass ? "true" : undefined}>
           <Link href="/" className={styles.brand} aria-label="The Lake House Koggala, home">
             <Image src="/brand/mark.svg" alt="" width={40} height={20} className={styles.brandMark} />
             <span className={styles.brandName}>The Lake House</span>

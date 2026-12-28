@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { HomePageBelowHeroFallback } from "@/components/public/creative-05/home-below-hero-fallback";
-import { CinematicHero } from "@/components/public/home/cinematic-hero/CinematicHero";
+import { ParallaxHero } from "@/components/public/home/parallax-hero/ParallaxHero";
 import { HomePageBelowHero } from "@/components/public/home-page";
 import { propertyProfile } from "@/content/property";
 import { createPublicMetadata } from "@/lib/public-metadata";
@@ -15,13 +15,13 @@ export const metadata: Metadata = createPublicMetadata({
 
 async function HeroWithCms() {
   const heroContent = await getHeroCmsContent();
-  return <CinematicHero heroContent={heroContent} />;
+  return <ParallaxHero heroContent={heroContent} />;
 }
 
 export default function Page() {
   return (
     <>
-      <Suspense fallback={<CinematicHero />}>
+      <Suspense fallback={<ParallaxHero />}>
         <HeroWithCms />
       </Suspense>
       <Suspense fallback={<HomePageBelowHeroFallback />}>
