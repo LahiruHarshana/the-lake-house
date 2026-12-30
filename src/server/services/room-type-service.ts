@@ -13,6 +13,7 @@ import {
   marketingFromInput,
   migrateLegacyRoomDocument,
   publishedMarketingFromDoc,
+  serializePublishedRoomMarketing,
   type RoomMarketingContent,
 } from "@/server/services/room-type-content";
 import { revalidateTag } from "next/cache";
@@ -305,17 +306,5 @@ function serializeRoomTypeFull(item: RoomLean, physicalUnits: number) {
 export function serializePublishedRoomType(item: RoomLean) {
   const marketing = publishedMarketingFromDoc(item);
   if (!marketing) return null;
-  return {
-    slug: item.slug,
-    name: marketing.name,
-    summary: marketing.shortDescription,
-    description: marketing.description,
-    bedConfiguration: marketing.bedConfigurations[0] || "Not published",
-    bathroom: marketing.bathroom,
-    viewType: marketing.viewType,
-    facilities: marketing.features?.length ? marketing.features : [],
-    maxGuests: marketing.maxGuests,
-    featured: marketing.featured,
-    sortOrder: marketing.sortOrder,
-  };
+  return serializePublishedRoomMarketing(item.slug, marketing);
 }

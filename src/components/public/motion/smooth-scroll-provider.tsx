@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { ScrollToOptions } from "lenis";
 import { scheduleScrollTriggerRefresh } from "@/components/public/home/sections/creative-02/gsap";
 import { smoothScrollController } from "./smooth-scroll-controller";
@@ -10,11 +10,35 @@ import { SmoothScrollContext } from "./use-smooth-scroll";
 
 function SmoothScrollRouteEffects({ reducedMotion }: { reducedMotion: boolean }) {
   const pathname = usePathname();
+  const prevPathnameRef = useRef(pathname);
+  const isPopStateRef = useRef(false);
 
   useEffect(() => {
+    const onPopState = () => {
+      isPopStateRef.current = true;
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  useEffect(() => {
+    const pathnameChanged = prevPathnameRef.current !== pathname;
+    prevPathnameRef.current = pathname;
+
+    const isPopState = isPopStateRef.current;
+    isPopStateRef.current = false;
+
+    const shouldResetToTop = pathnameChanged && !isPopState && !window.location.hash;
+    if (shouldResetToTop) {
+      smoothScrollController.resetScroll();
+    }
+
     if (reducedMotion) return;
     smoothScrollController.clearMomentum();
     const frame = window.requestAnimationFrame(() => {
+      if (shouldResetToTop && window.scrollY > 0) {
+        smoothScrollController.resetScroll();
+      }
       smoothScrollController.resize();
       scheduleScrollTriggerRefresh();
     });
@@ -43,7 +67,12 @@ function SmoothScrollRouteEffects({ reducedMotion }: { reducedMotion: boolean })
         hash = href.slice(1);
       }
 
-      if (!hash) return;
+      if (!hash) {
+        if (href === pathname && !target.hasAttribute("download") && target.target !== "_blank") {
+          smoothScrollController.resetScroll();
+        }
+        return;
+      }
       const destination = document.querySelector<HTMLElement>(hash);
       if (!destination) return;
 

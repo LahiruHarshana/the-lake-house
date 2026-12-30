@@ -258,9 +258,9 @@ export function BookingRequestFlow() {
           </p>
           <p>Total accommodation: {formatMinorUnits(totalMinor, currency)}</p>
           <p className="text-muted">Payment is due at the property. Submission does not confirm a reservation.</p>
-          <label className="flex items-start gap-2">
-            <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
-            <span>I understand this is a booking request pending villa confirmation.</span>
+          <label className="flex items-start gap-2.5 text-sm">
+            <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0" checked={consent} onChange={(event) => setConsent(event.target.checked)} />
+            <span className="min-w-0 leading-relaxed">I understand this is a booking request pending villa confirmation.</span>
           </label>
           <div className="flex gap-3">
             <button type="button" className="btn btn-line" onClick={() => setStep("guest")}>

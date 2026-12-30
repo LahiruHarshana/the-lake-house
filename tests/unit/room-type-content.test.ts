@@ -6,6 +6,7 @@ import {
   marketingFromInput,
   migrateLegacyRoomDocument,
   publishedMarketingFromDoc,
+  serializePublishedRoomMarketing,
 } from "@/server/services/room-type-content";
 
 describe("room draft and published isolation", () => {
@@ -54,5 +55,46 @@ describe("room draft and published isolation", () => {
     expect(published.name).toBe("Garden Room");
     draft.name = "Changed";
     expect(published.name).toBe("Garden Room");
+  });
+
+  it("serializes published bed, bathroomCount, and visible nightly rate", () => {
+    const marketing = publishedMarketingFromDoc({
+      slug: "test-room-01",
+      publicationStatus: "PUBLISHED",
+      published: marketingFromInput({
+        name: "Test Room 01",
+        bedConfigurations: ["1 King bed"],
+        bathroom: "",
+        bathroomCount: 1,
+        baseRate: { amountMinor: 18000, currency: "LKR" },
+        priceVisible: true,
+      }),
+    });
+    expect(marketing).not.toBeNull();
+    const published = serializePublishedRoomMarketing("test-room-01", marketing!);
+    expect(published.bedConfiguration).toBe("1 King bed");
+    expect(published.bathroom).toBe("1 bathroom");
+    expect(published.rateLabel).toContain("180");
+    expect(published.rateLabel).toContain("/ night");
+  });
+
+  it("hides rateLabel when priceVisible is false", () => {
+    const marketing = publishedMarketingFromDoc({
+      slug: "test-room-02",
+      publicationStatus: "PUBLISHED",
+      published: marketingFromInput({
+        name: "Test Room 02",
+        bedConfigurations: [],
+        bathroom: "",
+        bathroomCount: null,
+        baseRate: { amountMinor: 18000, currency: "LKR" },
+        priceVisible: false,
+      }),
+    });
+    expect(marketing).not.toBeNull();
+    const published = serializePublishedRoomMarketing("test-room-02", marketing!);
+    expect(published.bedConfiguration).toBe("Not published");
+    expect(published.bathroom).toBe("Not published");
+    expect(published.rateLabel).toBeNull();
   });
 });

@@ -1,4 +1,5 @@
 import type { RoomTypeInput } from "@/features/rooms/schema";
+import { formatMinorUnits, SUPPORTED_CURRENCIES, type SupportedCurrency } from "@/lib/money";
 
 export type RoomGalleryItem = {
   id?: string;
@@ -207,4 +208,39 @@ export function migrateLegacyRoomDocument(doc: RoomTypeDocumentLike): { draft: R
     published = cloneMarketing(draft);
   }
   return { draft, published };
+}
+
+export function serializePublishedRoomMarketing(slug: string, marketing: RoomMarketingContent) {
+  const bedConfiguration = marketing.bedConfigurations.filter(Boolean).join(", ") || "Not published";
+  const bathroom =
+    marketing.bathroom.trim() ||
+    (marketing.bathroomCount != null && marketing.bathroomCount > 0
+      ? `${marketing.bathroomCount} ${marketing.bathroomCount === 1 ? "bathroom" : "bathrooms"}`
+      : "Not published");
+  const currency = SUPPORTED_CURRENCIES.includes(marketing.baseRate?.currency as SupportedCurrency)
+    ? (marketing.baseRate!.currency as SupportedCurrency)
+    : "LKR";
+  const rateLabel =
+    marketing.priceVisible &&
+    marketing.baseRate &&
+    typeof marketing.baseRate.amountMinor === "number" &&
+    Number.isInteger(marketing.baseRate.amountMinor) &&
+    marketing.baseRate.amountMinor > 0
+      ? `${formatMinorUnits(marketing.baseRate.amountMinor, currency)} / night`
+      : null;
+
+  return {
+    slug,
+    name: marketing.name,
+    summary: marketing.shortDescription,
+    description: marketing.description,
+    bedConfiguration,
+    bathroom,
+    rateLabel,
+    viewType: marketing.viewType,
+    facilities: marketing.features?.length ? marketing.features : [],
+    maxGuests: marketing.maxGuests,
+    featured: marketing.featured,
+    sortOrder: marketing.sortOrder,
+  };
 }

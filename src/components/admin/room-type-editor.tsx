@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { MediaPickerDialog } from "@/components/admin/media-picker-dialog";
 import { toMinorUnits } from "@/lib/money";
@@ -88,15 +88,14 @@ export function RoomTypeEditor({ room, amenities }: { room?: RoomDetail; ameniti
   const [rateDisplay, setRateDisplay] = useState(
     room?.baseRate ? String(room.baseRate.amountMinor / 100) : "",
   );
-
-  const bedLine = useMemo(() => form.bedConfigurations.join(", "), [form.bedConfigurations]);
+  const [bedLine, setBedLine] = useState(room?.bedConfigurations.join(", ") ?? "");
 
   function patch(partial: Partial<RoomDetail>) {
     setForm((current) => ({ ...current, ...partial }));
     setDirty(true);
   }
 
-  async function save() {
+  async function save(): Promise<boolean> {
     setBusy(true);
     const currency: RoomCurrency = ROOM_CURRENCIES.includes((form.baseRate?.currency ?? "LKR") as RoomCurrency)
       ? ((form.baseRate?.currency ?? "LKR") as RoomCurrency)
@@ -104,8 +103,13 @@ export function RoomTypeEditor({ room, amenities }: { room?: RoomDetail; ameniti
     const galleryItems = form.galleryItems.length
       ? form.galleryItems
       : form.galleryImageIds.map((mediaId, index) => ({ mediaId, caption: "", alt: "", sortOrder: index }));
+    const bedConfigurations = bedLine
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
     const payload = {
       ...form,
+      bedConfigurations,
       galleryItems,
       baseRate:
         rateDisplay.trim() === ""
@@ -126,22 +130,27 @@ export function RoomTypeEditor({ room, amenities }: { room?: RoomDetail; ameniti
     setBusy(false);
     if (!response.ok || !data?.ok) {
       toast.error(data?.error?.message ?? "Room could not be saved.");
-      return;
+      return false;
     }
     toast.success("Room saved.");
     setDirty(false);
     if (!form.id) {
       router.push(`/admin/rooms/${data.data.id}/edit`);
     } else {
-      setForm((current) => ({ ...current, revision: data.data.revision }));
+      setForm((current) => ({ ...current, bedConfigurations, revision: data.data.revision }));
       router.refresh();
     }
+    return true;
   }
 
   async function setStatus(status: "DRAFT" | "PUBLISHED" | "ARCHIVED") {
     if (!form.id) {
       toast.error("Save the room type before changing publication status.");
       return;
+    }
+    if (status === "PUBLISHED" && dirty) {
+      const saved = await save();
+      if (!saved) return;
     }
     const response = await fetch(`/api/v1/admin/rooms/${form.id}/status`, {
       method: "PATCH",
@@ -153,7 +162,12 @@ export function RoomTypeEditor({ room, amenities }: { room?: RoomDetail; ameniti
       toast.error(data?.error?.message ?? "Status could not be updated.");
       return;
     }
-    patch({ publicationStatus: status, revision: data.data.revision });
+    setForm((current) => ({
+      ...current,
+      publicationStatus: status,
+      hasUnpublishedChanges: false,
+      revision: data.data.revision,
+    }));
     toast.success(`Room is now ${status.toLowerCase()}.`);
     router.refresh();
   }
@@ -189,7 +203,14 @@ export function RoomTypeEditor({ room, amenities }: { room?: RoomDetail; ameniti
             <NullableNumber label="Maximum adults" value={form.maxAdults} onChange={(v) => patch({ maxAdults: v })} />
             <NullableNumber label="Maximum children" value={form.maxChildren} onChange={(v) => patch({ maxChildren: v })} />
             <NullableNumber label="Bedrooms" value={form.bedroomCount} onChange={(v) => patch({ bedroomCount: v })} />
-            <Field label="Bed configuration" value={bedLine} onChange={(v) => patch({ bedConfigurations: v.split(",").map((s) => s.trim()).filter(Boolean) })} />
+            <Field
+              label="Bed configuration"
+              value={bedLine}
+              onChange={(v) => {
+                setBedLine(v);
+                setDirty(true);
+              }}
+            />
             <Field label="Bathroom notes" value={form.bathroom} onChange={(v) => patch({ bathroom: v })} />
             <NullableNumber label="Bathroom count" value={form.bathroomCount} onChange={(v) => patch({ bathroomCount: v })} />
             <Field label="Room size" value={form.size} onChange={(v) => patch({ size: v })} />
@@ -204,7 +225,15 @@ export function RoomTypeEditor({ room, amenities }: { room?: RoomDetail; ameniti
           <MotionMediaTab form={form} patch={patch} setPicker={setPicker} />
         ) : null}
         {tab === "Pricing" ? (
-          <MotionPricing rateDisplay={rateDisplay} setRateDisplay={setRateDisplay} form={form} patch={patch} />
+          <MotionPricing
+            rateDisplay={rateDisplay}
+            setRateDisplay={(value) => {
+              setRateDisplay(value);
+              setDirty(true);
+            }}
+            form={form}
+            patch={patch}
+          />
         ) : null}
         {tab === "SEO" ? (
           <div className="grid gap-4">

@@ -97,7 +97,7 @@
   .public-creative main#content[data-lhk-route="gallery"] {
     min-height: var(--lh-gallery-main-min);
   }
-  .public-creative main#content[data-lhk-route="home"] {
+  .public-creative main#content[data-lhk-route="home"]:has([data-home-below-stable][aria-busy="true"]) {
     min-height: var(--lh-home-main-min);
   }
 }
@@ -109,7 +109,7 @@
   .public-creative main#content[data-lhk-route="gallery"] {
     min-height: var(--lh-gallery-main-min);
   }
-  .public-creative main#content[data-lhk-route="home"] {
+  .public-creative main#content[data-lhk-route="home"]:has([data-home-below-stable][aria-busy="true"]) {
     min-height: 9200px;
   }
 }
@@ -136,6 +136,7 @@
 
 @theme inline {
   --color-ivory: var(--ivory);
+  --color-white: var(--white);
   --color-forest: var(--forest);
   --color-forest-deep: var(--forest-deep);
   --color-sand: var(--sand);
@@ -323,11 +324,20 @@ main#content {
 
 .btn-forest {
   background: var(--forest);
-  color: white;
+  color: #ffffff;
 }
 
 .btn-forest:hover {
   background: var(--forest-deep);
+}
+
+.admin.dark .btn-forest {
+  background: var(--forest);
+  color: var(--forest-deep);
+}
+
+.admin.dark .btn-forest:hover {
+  background: #eaf1ed;
 }
 
 .btn-line {
@@ -336,7 +346,7 @@ main#content {
 }
 
 .btn-light {
-  background: white;
+  background: var(--white);
   color: var(--charcoal);
 }
 

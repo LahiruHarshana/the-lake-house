@@ -79,7 +79,7 @@ export default async function BookingPage() {
           </div>
 
           {/* Right: Enquiry / Booking Form Panel */}
-          <div className={`${styles.formPanel} rounded-[var(--lh-radius-media)] bg-[var(--lh-surface)] p-6 shadow-sm ring-1 ring-[var(--lh-border)] md:p-10`}>
+          <div className={`${styles.formPanel} min-w-0 rounded-[var(--lh-radius-media)] bg-[var(--lh-surface)] p-6 shadow-sm ring-1 ring-[var(--lh-border)] md:p-10`}>
             <SectionLabel number="01" dot className="text-[var(--lh-text-muted)]">
               {bookingEngineActive ? "Availability" : "Stay Request"}
             </SectionLabel>

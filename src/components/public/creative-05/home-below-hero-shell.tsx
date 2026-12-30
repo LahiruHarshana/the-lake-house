@@ -11,7 +11,7 @@ export function HomeBelowHeroShell({
   return (
     <div
       data-home-below-stable=""
-      style={{ minHeight: "var(--lh-home-below-min, 5200px)" }}
+      style={busy ? { minHeight: "var(--lh-home-below-min, 5200px)" } : undefined}
       aria-busy={busy || undefined}
       aria-label={busy ? "Loading homepage sections" : undefined}
     >

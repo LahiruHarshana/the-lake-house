@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isValidPhoneNumber, PHONE_VALIDATION_MESSAGE } from "@/lib/phone";
 
 const stayDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD dates.");
 
@@ -41,7 +42,12 @@ export const publicBookingRequestSchema = z
       .min(1),
     guestName: z.string().trim().min(2).max(160),
     guestEmail: z.email().max(180),
-    guestPhone: z.string().trim().min(6).max(40),
+    guestPhone: z
+      .string()
+      .trim()
+      .min(7, PHONE_VALIDATION_MESSAGE)
+      .max(40)
+      .refine(isValidPhoneNumber, { message: PHONE_VALIDATION_MESSAGE }),
     guestCountry: z.string().trim().max(80).optional().default(""),
     specialRequests: z.string().trim().max(4000).optional().default(""),
     quotationVersion: z.string().uuid(),

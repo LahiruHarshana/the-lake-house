@@ -32,7 +32,7 @@ export const listPublicRooms = cache(async (): Promise<{ rooms: PublishedRoom[];
         rooms.push({
           ...base,
           source: "official-website",
-          rateLabel: null,
+          rateLabel: base.rateLabel ?? null,
           origin: "database",
           cover: media.cover,
           gallery: media.gallery,

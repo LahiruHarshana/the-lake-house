@@ -101,6 +101,15 @@ class SmoothScrollController {
     this.scrollTriggerRef?.refresh();
   }
 
+  resetScroll(): void {
+    if (this.lenis) {
+      this.lenis.scrollTo(0, { immediate: true, force: true, offset: 0 });
+    }
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }
+
   scrollTo(target: string | number | HTMLElement, options?: ScrollToOptions): void {
     if (this.lenis) {
       this.lenis.scrollTo(target, {

@@ -203,47 +203,75 @@ export function EnquiryDetailPanel({ enquiry }: { enquiry: Enquiry }) {
           <p className="font-medium">Convert to booking</p>
           <p className="mt-2 text-muted">Guest details and stay dates will be copied from this enquiry.</p>
           {!convertOpen ? (
-            <button type="button" className="btn btn-primary mt-4" disabled={busy} onClick={() => void loadConvertData()}>
+            <button type="button" className="btn btn-forest mt-4" disabled={busy} onClick={() => void loadConvertData()}>
               Start conversion
             </button>
           ) : (
-            <div className="mt-4 space-y-3">
-              <select
-                className="w-full rounded-xl border border-line px-3 py-2"
-                value={roomTypeId}
-                onChange={(e) => {
-                  setRoomTypeId(e.target.value);
-                  void loadAssignable(e.target.value);
-                }}
-              >
-                {roomTypes.map((row) => (
-                  <option key={row.roomTypeId} value={row.roomTypeId}>
-                    {row.name} · {row.availableUnits} available
+            <div className="mt-4 space-y-4">
+              <label className="grid gap-2">
+                <span>
+                  Room type <span className="text-danger">*</span>
+                </span>
+                <select
+                  className="w-full rounded-xl border border-line bg-white px-3 py-2"
+                  value={roomTypeId}
+                  disabled={roomTypes.length === 0}
+                  onChange={(e) => {
+                    const nextId = e.target.value;
+                    setRoomTypeId(nextId);
+                    setPhysicalRoomIds([]);
+                    if (nextId) {
+                      void loadAssignable(nextId);
+                    } else {
+                      setAssignable([]);
+                      setQuote(null);
+                    }
+                  }}
+                >
+                  <option value="">
+                    {roomTypes.length === 0 ? "No available room types for these dates" : "Select a room type"}
                   </option>
-                ))}
-              </select>
+                  {roomTypes.map((row) => (
+                    <option key={row.roomTypeId} value={row.roomTypeId}>
+                      {row.name} · {row.availableUnits} available
+                    </option>
+                  ))}
+                </select>
+              </label>
               {quote ? (
                 <p className="text-base font-medium">
-                  {formatMinorUnits(quote.totalMinor, quote.currency as SupportedCurrency)} · Pay at property
+                  Estimated total: {formatMinorUnits(quote.totalMinor, quote.currency as SupportedCurrency)} · Pay at property
                 </p>
               ) : null}
-              <select
-                multiple
-                className="min-h-24 w-full rounded-xl border border-line px-3 py-2"
-                value={physicalRoomIds}
-                onChange={(e) => setPhysicalRoomIds(Array.from(e.target.selectedOptions).map((o) => o.value))}
-              >
-                {assignable.map((room) => (
-                  <option key={room.id} value={room.id}>
-                    {room.code} · HK {room.housekeepingStatus}
+              <label className="grid gap-2">
+                <span>
+                  Physical room <span className="text-muted">(required to confirm reservation)</span>
+                </span>
+                <select
+                  className="w-full rounded-xl border border-line bg-white px-3 py-2"
+                  value={physicalRoomIds[0] ?? ""}
+                  disabled={!roomTypeId || assignable.length === 0}
+                  onChange={(e) => setPhysicalRoomIds(e.target.value ? [e.target.value] : [])}
+                >
+                  <option value="">
+                    {!roomTypeId
+                      ? "Select a room type first"
+                      : assignable.length === 0
+                        ? "No assignable rooms available for these dates"
+                        : "Select a physical room"}
                   </option>
-                ))}
-              </select>
+                  {assignable.map((room) => (
+                    <option key={room.id} value={room.id}>
+                      {room.code} · HK {room.housekeepingStatus}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <div className="flex flex-wrap gap-2">
-                <button type="button" className="btn btn-line" disabled={busy} onClick={() => void submitConversion(false)}>
+                <button type="button" className="btn btn-line" disabled={busy || !roomTypeId} onClick={() => void submitConversion(false)}>
                   Save pending
                 </button>
-                <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void submitConversion(true)}>
+                <button type="button" className="btn btn-forest" disabled={busy || !roomTypeId} onClick={() => void submitConversion(true)}>
                   Confirm reservation
                 </button>
               </div>

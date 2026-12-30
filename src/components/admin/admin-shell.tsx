@@ -51,7 +51,7 @@ export function AdminShell({ user, children }: { user: SessionUser; children: Re
                       key={item.href}
                       href={item.href}
                       aria-current={pathname === item.href || pathname.startsWith(`${item.href}/`) ? "page" : undefined}
-                      className={`rounded-xl px-3 py-2 text-sm ${pathname === item.href || pathname.startsWith(`${item.href}/`) ? "bg-white/15" : "opacity-80 hover:bg-white/10"}`}
+                      className={`rounded-xl px-3 py-2 text-sm ${pathname === item.href || pathname.startsWith(`${item.href}/`) ? "bg-[rgba(255,255,255,0.15)]" : "opacity-80 hover:bg-[rgba(255,255,255,0.1)]"}`}
                       onClick={() => setOpen(false)}
                     >
                       {item.label}

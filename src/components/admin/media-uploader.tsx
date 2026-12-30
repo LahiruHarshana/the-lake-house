@@ -25,6 +25,7 @@ export function MediaUploader({ onRegistered }: { onRegistered?: () => void }) {
         apiKey: string;
         timestamp: number;
         folder: string;
+        allowedFormats: string;
         signature: string;
       };
       const body = new FormData();
@@ -33,12 +34,17 @@ export function MediaUploader({ onRegistered }: { onRegistered?: () => void }) {
       body.append("timestamp", String(sign.timestamp));
       body.append("signature", sign.signature);
       body.append("folder", sign.folder);
+      body.append("allowed_formats", sign.allowedFormats);
       const upload = await fetch(`https://api.cloudinary.com/v1_1/${sign.cloudName}/auto/upload`, {
         method: "POST",
         body,
       });
-      const uploaded = await upload.json();
-      if (!upload.ok || !uploaded.public_id) throw new Error("Cloudinary upload failed.");
+      const uploaded = (await upload.json().catch(() => null)) as
+        | { public_id?: string; error?: { message?: string } }
+        | null;
+      if (!upload.ok || !uploaded?.public_id) {
+        throw new Error(uploaded?.error?.message ?? "Cloudinary upload failed.");
+      }
       const register = await fetch("/api/v1/admin/media", {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -73,7 +79,18 @@ export function MediaUploader({ onRegistered }: { onRegistered?: () => void }) {
         </select>
       </label>
       <label className="mt-4 inline-flex cursor-pointer items-center gap-2 text-sm">
-        <input type="file" className="sr-only" accept="image/*,video/mp4,video/webm" disabled={busy} onChange={(e) => void onSelect(e.target.files)} />
+        <input
+          type="file"
+          className="sr-only"
+          accept="image/*,video/mp4,video/webm"
+          disabled={busy}
+          onChange={(e) => {
+            const selected = e.target.files;
+            void onSelect(selected).finally(() => {
+              e.target.value = "";
+            });
+          }}
+        />
         <span className="btn btn-line">{busy ? "Uploading…" : "Choose file"}</span>
       </label>
     </div>

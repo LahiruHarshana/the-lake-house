@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { PropertyPhotograph } from "@/content/property";
 import { PropertyImage } from "@/components/public/home/sections/creative-02/property-image";
 import { useScopedGsap } from "@/components/public/home/cinematic-sections/motion/use-scoped-gsap";
@@ -35,6 +35,18 @@ export function GalleryMosaicGroup({
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const reduced = usePublicReducedMotion();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 900px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const useTwoCols = entries.length <= 4;
+  const colCount = isDesktop && !useTwoCols ? 3 : 2;
 
   useScopedGsap(
     rootRef,
@@ -113,14 +125,11 @@ export function GalleryMosaicGroup({
         }
       });
     },
-    [groupKey, entries.length],
+    [groupKey, entries.length, colCount],
   );
 
   if (entries.length === 0) return null;
 
-  // Adapt column count cleanly for small collections (2-4 images -> 2 columns; 5+ -> 3 columns on desktop)
-  const useTwoCols = entries.length <= 4;
-  const colCount = useTwoCols ? 2 : 3;
   const columns = Array.from({ length: colCount }, (_, colIdx) =>
     entries.filter((_, idx) => idx % colCount === colIdx),
   );
@@ -128,7 +137,7 @@ export function GalleryMosaicGroup({
   return (
     <div
       ref={rootRef}
-      className={useTwoCols ? styles.mosaicGrid2 : styles.mosaicGrid3}
+      className={colCount === 2 ? styles.mosaicGrid2 : styles.mosaicGrid3}
     >
       {columns.map((column, colIdx) => (
         <div
@@ -136,8 +145,8 @@ export function GalleryMosaicGroup({
           data-gal-col=""
           className={cn(
             styles.mosaicCol,
-            !useTwoCols && colIdx === 1 && styles.mosaicColCenter,
-            !useTwoCols && colIdx === 2 && styles.mosaicColRight,
+            colCount === 3 && colIdx === 1 && styles.mosaicColCenter,
+            colCount === 3 && colIdx === 2 && styles.mosaicColRight,
           )}
         >
           {column.map((entry, rowIdx) => {

@@ -13,7 +13,6 @@ import {
 } from "@/components/public/home/sections/home-sections";
 import { listApprovedReviews, listPublicRooms } from "@/server/services/content-service";
 import { HomeBelowHeroShell } from "@/components/public/creative-05/home-below-hero-shell";
-import { ReviewsSkeleton } from "@/components/public/section-skeletons";
 import { getHomeSectionsContent } from "@/server/services/public-content-service";
 import { isDatabaseConfigured } from "@/config/env";
 import { listPublicAmenitiesState } from "@/server/services/amenity-service";
@@ -86,7 +85,7 @@ export async function HomePageBelowHero() {
         home={home}
         amenitiesList={amenityState.totalCount > 0 ? amenityState.items : undefined}
       />
-      {reviews.length > 0 ? <HomeReviewsSection reviews={reviews} /> : <ReviewsSkeleton />}
+      {reviews.length > 0 ? <HomeReviewsSection reviews={reviews} /> : null}
       <HomeGalleryPreviewSection
         home={home}
         photographs={galleryState.totalCount > 0 ? galleryState.items : undefined}

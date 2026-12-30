@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { propertyProfile } from "@/content/property";
-import { enquirySchema, type EnquiryInput } from "@/features/enquiries/schema";
+import { enquirySchema, MAX_ENQUIRY_GUESTS, type EnquiryInput } from "@/features/enquiries/schema";
 
 export function EnquiryForm({ type }: { type: "GENERAL" | "BOOKING_REQUEST" }) {
   const [submitting, setSubmitting] = useState(false);
@@ -63,21 +63,29 @@ export function EnquiryForm({ type }: { type: "GENERAL" | "BOOKING_REQUEST" }) {
       </label>
       <label className="grid gap-2 text-sm">
         Phone
-        <input className="rounded-2xl border border-line bg-white px-4 py-3" autoComplete="tel" {...form.register("phone")} />
+        <input className="rounded-2xl border border-line bg-white px-4 py-3" type="tel" autoComplete="tel" {...form.register("phone")} />
+        <FieldError message={form.formState.errors.phone?.message} />
       </label>
       {type === "BOOKING_REQUEST" ? (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="grid gap-2 text-sm">
+        <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+          <label className="grid min-w-0 gap-2 text-sm">
             Arrival
-            <input className="rounded-2xl border border-line bg-white px-4 py-3" type="date" {...form.register("checkIn")} />
+            <input className="w-full min-w-0 rounded-2xl border border-line bg-white px-4 py-3" type="date" {...form.register("checkIn")} />
           </label>
-          <label className="grid gap-2 text-sm">
+          <label className="grid min-w-0 gap-2 text-sm">
             Departure
-            <input className="rounded-2xl border border-line bg-white px-4 py-3" type="date" {...form.register("checkOut")} />
+            <input className="w-full min-w-0 rounded-2xl border border-line bg-white px-4 py-3" type="date" {...form.register("checkOut")} />
           </label>
           <label className="grid gap-2 text-sm sm:col-span-2">
             Guests
-            <input className="rounded-2xl border border-line bg-white px-4 py-3" type="number" min={1} max={20} {...form.register("guests")} />
+            <input
+              className="rounded-2xl border border-line bg-white px-4 py-3"
+              type="number"
+              min={1}
+              max={MAX_ENQUIRY_GUESTS}
+              {...form.register("guests")}
+            />
+            <FieldError message={form.formState.errors.guests?.message} />
           </label>
         </div>
       ) : null}
@@ -91,8 +99,8 @@ export function EnquiryForm({ type }: { type: "GENERAL" | "BOOKING_REQUEST" }) {
         <input tabIndex={-1} autoComplete="off" {...form.register("website")} />
       </label>
       <label className="flex items-start gap-3 text-sm">
-        <input type="checkbox" className="mt-1" {...form.register("consent")} />
-        <span>I agree to the villa using these details to reply to this request, as described in the privacy policy.</span>
+        <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0" {...form.register("consent")} />
+        <span className="min-w-0 leading-relaxed">I agree to the villa using these details to reply to this request, as described in the privacy policy.</span>
       </label>
       <FieldError message={form.formState.errors.consent?.message} />
       <button

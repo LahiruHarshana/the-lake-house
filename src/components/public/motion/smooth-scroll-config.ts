@@ -39,6 +39,7 @@ export const smoothScrollConfig: LenisOptions = {
   gestureOrientation: "vertical",
   autoRaf: false,
   autoResize: true,
+  stopInertiaOnNavigate: true,
 };
 
 /** Offset for fixed floating pill header when scrolling to in-page anchors. */

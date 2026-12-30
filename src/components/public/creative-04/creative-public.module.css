@@ -217,7 +217,7 @@
   padding: clamp(1.5rem, 3.5vw, 2.5rem);
 }
 
-.formPanel input,
+.formPanel input:not([type="checkbox"]):not([type="radio"]),
 .formPanel textarea,
 .formPanel select {
   background: var(--lh-background, #F4F3EE);
@@ -226,10 +226,28 @@
   font-family: var(--font-public-body), sans-serif;
   padding: 0.85rem 1rem;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   transition: border-color 180ms ease, background-color 180ms ease;
 }
 
-.formPanel input:focus-visible,
+.formPanel input[type="date"] {
+  display: block;
+  min-height: 3.125rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.formPanel input[type="checkbox"],
+.formPanel input[type="radio"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  accent-color: var(--c-forest);
+}
+
+.formPanel input:not([type="checkbox"]):not([type="radio"]):focus-visible,
 .formPanel textarea:focus-visible,
 .formPanel select:focus-visible {
   outline: 2px solid var(--c-forest);
