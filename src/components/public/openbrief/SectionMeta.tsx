@@ -48,23 +48,14 @@ export function SectionNumber({
   );
 }
 
-export function MediaBadge({
-  children,
-  dot = true,
-  tone = "dark",
-  className,
-}: {
+export function MediaBadge(props: {
   children: ReactNode;
   dot?: boolean;
   tone?: "dark" | "light";
   className?: string;
 }) {
-  return (
-    <span className={cn(styles.mediaBadge, tone === "light" && styles.mediaBadgeLight, className)}>
-      {dot ? <span className={styles.dot} aria-hidden="true" /> : null}
-      <span>{children}</span>
-    </span>
-  );
+  void props;
+  return null;
 }
 
 export function MetricRow({

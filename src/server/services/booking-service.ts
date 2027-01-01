@@ -5,7 +5,7 @@ import { assertBookingTransition } from "@/lib/booking-state-machine";
 import { createBookingReference } from "@/lib/booking-reference";
 import { hashPublicBookingToken, verifyPublicBookingToken } from "@/lib/booking-token";
 import type { SupportedCurrency } from "@/lib/money";
-import { eachStayNight } from "@/lib/stay-dates";
+import { eachStayNight, propertyDateStamp } from "@/lib/stay-dates";
 import { InventoryConflictError, withMongoTransaction } from "@/server/db/with-transaction";
 import { connectToDatabase } from "@/server/db/mongoose";
 import {
@@ -389,11 +389,23 @@ export async function cancelBooking(input: { bookingId: string; reason: string; 
 export async function checkInBooking(
   bookingId: string,
   actorId: string,
-  options?: { housekeepingOverride?: boolean; overrideNote?: string },
+  options?: {
+    housekeepingOverride?: boolean;
+    overrideNote?: string;
+    earlyArrivalConfirmed?: boolean;
+    today?: string;
+  },
 ) {
   const booking = await BookingModel.findById(bookingId);
   if (!booking) throw new Error("Booking not found.");
   assertBookingTransition(booking.status, "CHECKED_IN");
+  const today = options?.today ?? propertyDateStamp();
+  const isBeforeArrival = booking.checkIn > today;
+  if (isBeforeArrival && !options?.earlyArrivalConfirmed) {
+    throw new Error(
+      `Check-in is blocked before the arrival date (${booking.checkIn}). Confirm early arrival to proceed.`,
+    );
+  }
   if (!booking.roomIds?.length) throw new Error("Assign rooms before check-in.");
   const rooms = await RoomModel.find({ _id: { $in: booking.roomIds } });
   const notReady = rooms.filter((room) => room.housekeepingStatus !== "CLEAN");
@@ -410,11 +422,24 @@ export async function checkInBooking(
   const from = booking.status;
   booking.status = "CHECKED_IN";
   booking.checkedInAt = new Date();
+  const notes: string[] = [];
+  if (isBeforeArrival && options?.earlyArrivalConfirmed) {
+    notes.push(`Early arrival confirmed (scheduled ${booking.checkIn}, checked in ${today}).`);
+  }
   if (options?.housekeepingOverride && options.overrideNote) {
-    booking.internalNotes = `${booking.internalNotes}\nCheck-in HK override: ${options.overrideNote}`.trim();
+    notes.push(`Check-in HK override: ${options.overrideNote}`);
+  }
+  if (notes.length > 0) {
+    booking.internalNotes = [booking.internalNotes, ...notes].filter(Boolean).join("\n").trim();
   }
   await booking.save();
-  await recordStatus(String(booking._id), from, "CHECKED_IN", actorId, options?.overrideNote ?? "");
+  await recordStatus(
+    String(booking._id),
+    from,
+    "CHECKED_IN",
+    actorId,
+    options?.overrideNote ?? (isBeforeArrival ? `Early arrival confirmed (${today})` : ""),
+  );
   return booking.toObject();
 }
 

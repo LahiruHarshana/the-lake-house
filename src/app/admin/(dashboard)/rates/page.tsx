@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { RateAdminPanel } from "@/components/admin/rate-admin-panel";
@@ -6,7 +7,15 @@ import { connectToDatabase } from "@/server/db/mongoose";
 import { RoomTypeModel } from "@/server/models/hospitality";
 import { listRateOverrides, listRatePlans, listSeasonalRates } from "@/server/services/rate-admin-service";
 
-export default async function RatesPage() {
+export default function RatesPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+      <RatesPageContent />
+    </Suspense>
+  );
+}
+
+async function RatesPageContent() {
   await connection();
   if (!isDatabaseConfigured()) {
     return (
@@ -29,9 +38,34 @@ export default async function RatesPage() {
       />
       <RateAdminPanel
         roomTypes={roomTypes.map((row) => ({ id: String(row._id), name: row.name }))}
-        initialPlans={plans as never[]}
-        initialSeasonal={seasonal as never[]}
-        initialOverrides={overrides as never[]}
+        initialPlans={plans.map((plan) => ({
+          id: String(plan._id),
+          name: plan.name,
+          code: plan.code,
+          roomTypeId: plan.roomTypeId ? String(plan.roomTypeId) : "",
+          nightlyAmountMinor: plan.nightlyAmountMinor,
+          currency: plan.currency,
+          active: Boolean(plan.active),
+          archivedAt: plan.archivedAt ? new Date(plan.archivedAt).toISOString() : null,
+        }))}
+        initialSeasonal={seasonal.map((row) => ({
+          id: String(row._id),
+          name: row.name,
+          ratePlanId: String(row.ratePlanId),
+          startsOn: row.startsOn,
+          endsOn: row.endsOn,
+          nightlyAmountMinor: row.nightlyAmountMinor,
+          priority: row.priority,
+          active: Boolean(row.active),
+        }))}
+        initialOverrides={overrides.map((row) => ({
+          id: String(row._id),
+          roomTypeId: String(row.roomTypeId),
+          night: row.night,
+          nightlyAmountMinor: row.nightlyAmountMinor,
+          reason: row.reason ?? "",
+          active: Boolean(row.active),
+        }))}
       />
     </div>
   );

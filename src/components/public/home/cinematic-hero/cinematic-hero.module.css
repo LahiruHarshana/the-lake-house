@@ -219,8 +219,8 @@
 
 .italicInline {
   font-family: var(--font-public-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: inherit;
   letter-spacing: -0.02em;
 }
 
@@ -639,8 +639,8 @@
 
 .exitHeading em {
   font-family: var(--font-public-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: inherit;
 }
 
 .staticTrack {

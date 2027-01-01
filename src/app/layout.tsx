@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans, Instrument_Serif, Inter, Manrope } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, Inter, Manrope } from "next/font/google";
 import { Toaster } from "sonner";
 import { propertyProfile } from "@/content/property";
 import { isIndexingEnabled } from "@/config/env";
@@ -10,32 +10,15 @@ const heading = Manrope({ variable: "--font-manrope", subsets: ["latin"], displa
 const editorial = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
-  adjustFontFallback: true,
-});
-
-const publicDisplay = Inter({
-  variable: "--font-public-display",
-  subsets: ["latin"],
-  display: "swap",
-  axes: ["opsz"],
   adjustFontFallback: true,
 });
 
 const publicBody = Inter({
   variable: "--font-public-body",
   subsets: ["latin"],
-  display: "swap",
-  adjustFontFallback: true,
-});
-
-const publicSerif = Instrument_Serif({
-  variable: "--font-public-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
   display: "swap",
   adjustFontFallback: true,
 });
@@ -67,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${heading.variable} ${editorial.variable} ${publicDisplay.variable} ${publicBody.variable} ${publicSerif.variable} h-full`}
+      className={`${sans.variable} ${heading.variable} ${editorial.variable} ${publicBody.variable} h-full`}
     >
       <head>
         <link rel="preconnect" href="https://thelakehousekoggala.com" crossOrigin="" />

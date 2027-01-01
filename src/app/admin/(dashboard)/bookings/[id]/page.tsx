@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { AdminHeading } from "@/components/admin/admin-heading";
@@ -6,6 +7,7 @@ import { StatusBadge } from "@/components/admin/status-badge";
 import { isDatabaseConfigured } from "@/config/env";
 import { formatMinorUnits } from "@/lib/money";
 import type { SupportedCurrency } from "@/lib/money";
+import { propertyDateStamp } from "@/lib/stay-dates";
 import { hasPermission } from "@/server/permissions/matrix";
 import { connectToDatabase } from "@/server/db/mongoose";
 import { EmailCommunicationList } from "@/components/admin/email-communication-list";
@@ -15,7 +17,15 @@ import { getCurrentUser } from "@/server/services/auth-service";
 
 type Props = { params: Promise<{ id: string }> };
 
-export default async function BookingDetailPage({ params }: Props) {
+export default function BookingDetailPage(props: Parameters<typeof BookingDetailPageContent>[0]) {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+      <BookingDetailPageContent {...props} />
+    </Suspense>
+  );
+}
+
+async function BookingDetailPageContent({ params }: Props) {
   await connection();
   if (!isDatabaseConfigured()) notFound();
   const { id } = await params;
@@ -90,6 +100,8 @@ export default async function BookingDetailPage({ params }: Props) {
         <BookingDetailActions
           bookingId={id}
           status={booking.status}
+          checkInDate={booking.checkIn}
+          propertyToday={propertyDateStamp()}
           roomOptions={roomOptions}
           assignedRooms={assignedRooms}
           roomCount={booking.roomCount}

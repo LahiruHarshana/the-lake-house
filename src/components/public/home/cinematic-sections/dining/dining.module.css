@@ -1,12 +1,15 @@
 .dining {
-  background: var(--lh-background, #F4F3EE);
-  padding-block: clamp(1.5rem, 3.5vw, 3rem);
+  position: relative;
+  background: var(--lh-background, #E7F1EC);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  overflow-x: clip;
 }
 
 .forestCard {
   border-radius: var(--lh-radius-media, 32px);
-  background: var(--lh-forest-dark, #0F1E17);
-  color: var(--lh-white, #FFFFFF);
+  background: rgba(159, 195, 178, 0.28);
+  border: 1px solid var(--lh-border, #9FC3B2);
+  color: var(--lh-text, #022E24);
   padding: clamp(1.5rem, 4vw, 4rem);
 }
 

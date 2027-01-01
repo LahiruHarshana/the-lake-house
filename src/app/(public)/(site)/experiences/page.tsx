@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { ExperiencesView } from "@/components/public/experiences/experiences-view";
 import { isDatabaseConfigured } from "@/config/env";
-import { nearbyNotes, onPropertyExperiences } from "@/content/property";
+import { localPhotographs, nearbyNotes, onPropertyExperiences } from "@/content/property";
+import { partitionPublishedExperiences } from "@/lib/experiences";
 import { createPublicMetadata } from "@/lib/public-metadata";
 import { listPublishedExperiencesState } from "@/server/services/experience-admin-service";
 import { resolvePublicPage, sectionByKey } from "@/server/services/public-page-service";
@@ -13,6 +15,7 @@ export const metadata: Metadata = createPublicMetadata({
 });
 
 export default async function ExperiencesPage() {
+  await connection();
   const [experienceState, pageResolution] = await Promise.all([
     isDatabaseConfigured()
       ? listPublishedExperiencesState().catch(() => ({ totalCount: 0, items: [] }))
@@ -21,15 +24,25 @@ export default async function ExperiencesPage() {
   ]);
 
   const hero = pageResolution.kind === "published" ? sectionByKey(pageResolution.sections, "hero") : null;
-  const propertyPublished = experienceState.items.filter((item) => item.providedByProperty !== false && item.image);
+  const { propertyOperated: propertyPublished, nearbyAttractions: nearbyPublished } =
+    partitionPublishedExperiences(experienceState.items);
+
   const experiences =
-    experienceState.totalCount > 0
-      ? propertyPublished.map((item) => ({
+    propertyPublished.length > 0
+      ? propertyPublished.map((item, idx) => ({
           title: item.title,
-          text: item.text,
-          image: item.image!,
+          text: item.text || item.summary || "",
+          image: item.image ?? onPropertyExperiences[idx % onPropertyExperiences.length]?.image ?? localPhotographs.lakeBoat,
         }))
       : onPropertyExperiences;
+
+  const resolvedNearbyNotes =
+    nearbyPublished.length > 0
+      ? nearbyPublished.map((item) => {
+          const detail = (item.text || item.summary || "").trim();
+          return detail ? `${item.title} — ${detail}` : item.title;
+        })
+      : nearbyNotes;
 
   return (
     <ExperiencesView
@@ -40,7 +53,7 @@ export default async function ExperiencesPage() {
         "Only experiences described by the villa are presented as part of a stay. Nearby sights are not operated by the property."
       }
       experiences={experiences}
-      nearbyNotes={nearbyNotes}
+      nearbyNotes={resolvedNearbyNotes}
     />
   );
 }

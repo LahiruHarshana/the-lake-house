@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import { hashPassword } from "../src/server/auth/password";
 import { UserModel } from "../src/server/models";
+import { loadProjectEnvFiles } from "../tests/load-project-env";
 
 function required(name: string) {
   const value = process.env[name]?.trim();
@@ -9,6 +10,7 @@ function required(name: string) {
 }
 
 async function main() {
+  loadProjectEnvFiles();
   const uri = required("MONGODB_URI");
   const dbName = process.env.MONGODB_DB_NAME?.trim() || "lake_house_koggala";
   const email = required("INITIAL_ADMIN_EMAIL").toLowerCase();
@@ -31,6 +33,8 @@ async function main() {
     existing.passwordHash = passwordHash;
     existing.role = "SUPER_ADMIN";
     existing.disabled = false;
+    existing.failedLoginCount = 0;
+    existing.lockUntil = null;
     await existing.save();
     console.info(`Password updated for ${email}.`);
   } else {

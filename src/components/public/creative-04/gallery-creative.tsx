@@ -114,7 +114,7 @@ export function GalleryCreative({ photographs }: { photographs: Photo[] }) {
       </div>
       {lightbox && active ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1E17]/92 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#022E24]/92 p-4 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}

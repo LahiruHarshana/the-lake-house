@@ -1,5 +1,6 @@
 import "server-only";
 import { connection } from "next/server";
+import { buildDefaultCmsPageDefinitions } from "@/config/cms-default-pages";
 import { cmsSectionsSchema, type CmsSectionInput } from "@/features/cms/sections";
 import { connectToDatabase } from "@/server/db/mongoose";
 import { PageModel } from "@/server/models";
@@ -7,8 +8,18 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { PUBLIC_CONTENT_TAG } from "@/server/services/public-content-service";
 import { syncPageMediaReferences } from "@/server/services/media-reference-service";
 
+export async function ensureDefaultCmsPages() {
+  await connectToDatabase();
+  const count = await PageModel.countDocuments({});
+  if (count > 0) return;
+  for (const definition of buildDefaultCmsPageDefinitions()) {
+    await ensurePageRecord(definition);
+  }
+}
+
 export async function listPages() {
   await connectToDatabase();
+  await ensureDefaultCmsPages();
   const pages = await PageModel.find({}).sort({ title: 1 }).lean();
   return pages.map((page) => ({
     id: String(page._id),

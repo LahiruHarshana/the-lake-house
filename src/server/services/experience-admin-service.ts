@@ -35,6 +35,10 @@ export async function createExperience(input: ExperienceInput) {
     publicationStatus: input.publicationStatus ?? "DRAFT",
   });
   if (input.coverImageId) await addMediaReference(input.coverImageId, experienceCoverRef(String(created._id)));
+  if (created.publicationStatus === "PUBLISHED") {
+    revalidatePublicContent("experiences");
+    revalidatePublicContent("home");
+  }
   return serializeExperience(created.toObject());
 }
 
@@ -51,14 +55,31 @@ export async function updateExperience(id: string, input: Partial<ExperienceInpu
   const rest = { ...input };
   delete rest.coverImageId;
   Object.assign(existing, rest);
+  if (input.providerType !== undefined && input.providedByProperty === undefined) {
+    existing.providedByProperty = input.providerType === "PROPERTY_OPERATED";
+  }
   if (input.slug) existing.slug = slugify(input.slug);
   await existing.save();
   if (input.coverImageId && String(input.coverImageId) !== prevCover) {
     if (prevCover) await removeMediaReference(prevCover, experienceCoverRef(id));
     await addMediaReference(String(input.coverImageId), experienceCoverRef(id));
   }
-  if (input.publicationStatus === "PUBLISHED") revalidatePublicContent("experiences");
+  revalidatePublicContent("experiences");
+  revalidatePublicContent("home");
   return serializeExperience(existing.toObject());
+}
+
+export async function deleteExperience(id: string) {
+  await connectToDatabase();
+  if (!mongoose.Types.ObjectId.isValid(id)) return false;
+  const existing = await ExperienceModel.findByIdAndDelete(id);
+  if (!existing) return false;
+  if (existing.coverImageId) {
+    await removeMediaReference(String(existing.coverImageId), experienceCoverRef(id));
+  }
+  revalidatePublicContent("experiences");
+  revalidatePublicContent("home");
+  return true;
 }
 
 export async function listPublishedExperiencesState() {
@@ -70,12 +91,13 @@ export async function listPublishedExperiencesState() {
     .lean();
   const items = rows.map((row) => {
     const cover = row.coverImageId as { secureUrl?: string; alt?: string; altText?: string; caption?: string } | null;
+    const descriptionText = row.description?.trim() || row.summary?.trim() || "";
     return {
       title: row.title,
       slug: row.slug,
-      text: row.description ?? row.summary ?? "",
-      summary: row.summary,
-      description: row.description ?? row.summary,
+      text: descriptionText,
+      summary: row.summary ?? "",
+      description: descriptionText,
       providerType: row.providerType,
       providedByProperty: row.providedByProperty,
       locationDescription: row.locationDescription ?? "",

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { SiteSettingsPanel } from "@/components/admin/site-settings-panel";
@@ -6,7 +7,15 @@ import { integrationSnapshot, isDatabaseConfigured } from "@/config/env";
 import { getSiteSettings } from "@/server/services/settings-service";
 import { propertyProfile } from "@/content/property";
 
-export default async function SettingsPage() {
+export default function SettingsPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+      <SettingsPageContent />
+    </Suspense>
+  );
+}
+
+async function SettingsPageContent() {
   await connection();
   const integrations = integrationSnapshot();
   const smtp = emailStatus();

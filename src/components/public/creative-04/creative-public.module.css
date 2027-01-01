@@ -104,8 +104,9 @@
 
 .sectionDark .shell {
   border-radius: var(--lh-radius-media, 32px);
-  background: var(--c-forest);
-  color: #ffffff;
+  background: var(--lh-surface-soft);
+  border: 1px solid var(--c-border);
+  color: var(--c-forest-dark);
   padding: clamp(1.75rem, 4.5vw, 4.5rem);
 }
 
@@ -130,8 +131,8 @@
 }
 
 .sectionDark .ctaLine {
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #ffffff;
+  border-color: var(--c-border);
+  color: var(--c-forest-dark);
 }
 
 .sectionDark .ctaLine:hover {
@@ -182,7 +183,7 @@
 }
 
 .sectionDark .body {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--c-muted);
 }
 
 .facts {

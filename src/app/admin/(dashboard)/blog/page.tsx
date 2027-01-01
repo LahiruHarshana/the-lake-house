@@ -1,9 +1,18 @@
 import { connection } from "next/server";
 import Link from "next/link";
+import { Suspense } from "react";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { listAdminBlogPosts } from "@/server/services/blog-admin-service";
 
-export default async function AdminBlogPage() {
+export default function AdminBlogPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading journal articles…</p>}>
+      <AdminBlogContent />
+    </Suspense>
+  );
+}
+
+async function AdminBlogContent() {
   await connection();
   const posts = await listAdminBlogPosts();
 

@@ -11,7 +11,11 @@ import {
   propertyProfile,
 } from "@/content/property";
 import { buildPublicSiteSettingsDto, type PublicSiteSettingsDto } from "@/lib/public-site-settings";
-import { loadGsapScroll, prefersReducedMotion, scheduleScrollTriggerRefresh } from "@/components/public/home/sections/creative-02/gsap";
+import {
+  loadGsapScroll,
+  prefersReducedMotion,
+  scheduleScrollTriggerRefresh,
+} from "@/components/public/home/sections/creative-02/gsap";
 import styles from "./footer.module.css";
 
 type NavItem = { href: string; label: string };
@@ -25,20 +29,15 @@ export type SiteFooterProps = {
 
 const defaultSettings = buildPublicSiteSettingsDto(null, null);
 
-function splitHeadingAccent(text: string) {
-  const trimmed = text.trim();
-  const lastSpace = trimmed.lastIndexOf(" ");
-  if (lastSpace <= 0) return { before: trimmed, accent: "" };
-  return { before: trimmed.slice(0, lastSpace + 1), accent: trimmed.slice(lastSpace + 1) };
-}
-
+/**
+ * Nakula-inspired 5-column light architectural footer using Pale Lichen & Sage Mist.
+ */
 export function SiteFooter({
   navigationItems = defaultNavigation,
   roomItems = officialRooms,
   settings = defaultSettings,
 }: SiteFooterProps) {
   const rootRef = useRef<HTMLElement>(null);
-  const headingParts = splitHeadingAccent(settings.footerHeading);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -50,101 +49,22 @@ export function SiteFooter({
     void loadGsapScroll().then(({ gsap }) => {
       if (cancelled) return;
       const ctx = gsap.context(() => {
-        const bg = root.querySelector<HTMLElement>("[data-footer-bg]");
-        const badge = root.querySelector<HTMLElement>("[data-footer-badge]");
-        const heading = root.querySelector<HTMLElement>("[data-footer-heading]");
-        const copy = root.querySelector<HTMLElement>("[data-footer-copy]");
-        const actions = root.querySelector<HTMLElement>("[data-footer-actions]");
-        const glass = root.querySelector<HTMLElement>("[data-footer-glass]");
-        const divider = root.querySelector<HTMLElement>("[data-footer-divider]");
         const cols = root.querySelectorAll<HTMLElement>("[data-footer-col]");
-        const wordmark = root.querySelector<HTMLElement>("[data-footer-wordmark]");
-
-        if (bg) {
-          gsap.fromTo(
-            bg,
-            { scale: 1.055, y: -16 },
-            {
-              scale: 1,
-              y: 16,
-              ease: "none",
-              scrollTrigger: {
-                trigger: root,
-                start: "top bottom",
-                end: "bottom bottom",
-                scrub: true,
-              },
-            },
-          );
-        }
-
-        const inviteTargets = [badge, heading, copy, actions].filter(Boolean) as HTMLElement[];
-        if (inviteTargets.length) {
-          gsap.fromTo(
-            inviteTargets,
-            { y: 20, autoAlpha: 0.45 },
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.75,
-              stagger: 0.08,
-              ease: "power3.out",
-              scrollTrigger: { trigger: root, start: "top 82%", once: true },
-            },
-          );
-        }
-
-        if (glass) {
-          gsap.fromTo(
-            glass,
-            { y: 28 },
-            {
-              y: 0,
-              duration: 0.85,
-              ease: "power3.out",
-              scrollTrigger: { trigger: glass, start: "top 92%", once: true },
-            },
-          );
-        }
-
-        if (divider) {
-          gsap.fromTo(
-            divider,
-            { scaleX: 0 },
-            {
-              scaleX: 1,
-              duration: 0.85,
-              ease: "power3.out",
-              scrollTrigger: { trigger: glass ?? root, start: "top 88%", once: true },
-            },
-          );
-        }
-
         if (cols.length) {
           gsap.fromTo(
             cols,
-            { y: 14, autoAlpha: 0.4 },
+            { y: 20, autoAlpha: 0 },
             {
               y: 0,
               autoAlpha: 1,
-              duration: 0.7,
-              stagger: 0.07,
+              stagger: 0.08,
+              duration: 0.65,
               ease: "power3.out",
-              scrollTrigger: { trigger: glass ?? root, start: "top 85%", once: true },
-            },
-          );
-        }
-
-        if (wordmark) {
-          gsap.fromTo(
-            wordmark,
-            { yPercent: 24, autoAlpha: 0.4 },
-            {
-              yPercent: 0,
-              autoAlpha: 1,
-              duration: 1.05,
-              ease: "power3.out",
-              scrollTrigger: { trigger: glass ?? root, start: "top 85%", once: true },
+              scrollTrigger: {
+                trigger: root,
+                start: "top 86%",
+                once: true,
+              },
             },
           );
         }
@@ -161,152 +81,201 @@ export function SiteFooter({
   }, []);
 
   return (
-    <footer ref={rootRef} className={styles.footerShell}>
-      <div className={styles.footerScene}>
-        {/* Single continuous photograph covering Invitation + Glass Panel */}
-        <div className={styles.backgroundMedia} data-footer-bg="" aria-hidden="true">
-          <Image
-            src={settings.footerBackgroundUrl}
-            alt=""
-            fill
-            sizes="(min-width: 1280px) 1640px, 100vw"
-            loading="lazy"
-          />
-        </div>
-        <div className={styles.backgroundOverlay} aria-hidden="true" />
-
-        {/* Part A: Centered Closing Invitation */}
-        <div className={styles.invitation}>
-          <div className={styles.invitationBadge} data-footer-badge="">
-            <span className={styles.limeDot} aria-hidden="true" />
-            <span>Koggala Lake · Sri Lanka</span>
+    <>
+      <section className={styles.footerShell} aria-label="Closing invitation">
+        <div className={styles.footerScene}>
+          <div className={styles.backgroundMedia} aria-hidden="true">
+            <Image
+              src={settings.footerBackgroundUrl}
+              alt=""
+              fill
+              sizes="(max-width: 1640px) 100vw, 1640px"
+              className="object-cover"
+            />
           </div>
+          <div className={styles.backgroundOverlay} aria-hidden="true" />
 
-          <h2 className={styles.invitationHeading} data-footer-heading="">
-            {headingParts.before}
-            {headingParts.accent ? (
-              <em className={styles.invitationItalic}>{headingParts.accent}</em>
-            ) : null}
-          </h2>
+          <div className={styles.invitation}>
+            <span className={styles.invitationBadge}>
+              <span className={styles.limeDot} aria-hidden="true" />
+              Enquiry-first · Manual confirmation
+            </span>
+            <h2 className={styles.invitationHeading}>{settings.footerHeading}</h2>
+            <p className={styles.invitationBody}>{settings.footerDescription}</p>
+            <div className={styles.invitationActions}>
+              <Link href={settings.footerCtaHref} className={styles.primaryCta}>
+                <span>{settings.footerCtaLabel}</span>
+                <span className={styles.primaryCtaArrow} aria-hidden="true">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </Link>
+              <a href={`mailto:${settings.contactEmail}`} className={styles.secondaryCta}>
+                {settings.contactEmail}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <p className={styles.invitationBody} data-footer-copy="">
-            {settings.footerDescription}
-          </p>
-
-          <div className={styles.invitationActions} data-footer-actions="">
-            <Link href={settings.footerCtaHref} className={styles.primaryCta}>
-              <span>{settings.footerCtaLabel}</span>
-              <span className={styles.primaryCtaArrow} aria-hidden="true">
-                <ArrowUpRight size={16} />
+      <footer
+        ref={rootRef}
+        className="w-full border-t border-[#9FC3B2] bg-[#9FC3B2]/35 text-[#022E24]"
+        aria-label="Site footer"
+      >
+      <div className="mx-auto max-w-[1440px] px-[clamp(16px,3vw,48px)] pb-10 pt-16 md:pt-20">
+        {/* 5-Column Nakula Architectural Grid */}
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1fr_1.35fr_1.35fr]">
+          {/* Column 1: Brand Mark & Tagline */}
+          <div data-footer-col="">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <Image
+                src="/brand/mark.svg"
+                alt={settings.propertyName}
+                width={44}
+                height={22}
+                className="brightness-0 saturate-100"
+              />
+              <span className="font-[family-name:var(--font-public-display)] text-xl font-medium tracking-[-0.02em] text-[#022E24]">
+                The Lake House
               </span>
             </Link>
-            <a href={`mailto:${settings.contactEmail}`} className={styles.secondaryCta}>
-              {settings.contactEmail}
-            </a>
-          </div>
-        </div>
-
-        {/* Part B: Single Floating Frosted-Glass Footer Panel */}
-        <div className={styles.glassPanel} data-footer-glass="">
-          {/* Copyright + Horizontal Divider + Legal */}
-          <div className={styles.legalRow}>
-            <p className={styles.copyright}>
-              ©{" "}
-              <Suspense fallback="2026">
-                <CopyrightYear />
-              </Suspense>{" "}
-              {settings.propertyName}
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#1F4D3A]">
+              {settings.tagline}
             </p>
-            <span className={styles.legalDivider} data-footer-divider="" aria-hidden="true" />
-            <div className={styles.legalRight}>
-              <Link href="/privacy-policy">Privacy</Link>
-              <Link href="/terms-and-conditions">Terms</Link>
-              <Link href="/cancellation-policy">Cancellation</Link>
-              <span className={styles.rights}>All rights reserved</span>
-            </div>
           </div>
 
-          {/* 4-Column Navigation Grid */}
-          <div className={styles.navigationGrid}>
-            <div className={styles.introCol} data-footer-col="">
-              <p className={styles.introStatement}>
-                {settings.tagline}
+          {/* Column 2: Explore */}
+          <nav aria-label="Footer explore" data-footer-col="">
+            <p className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[#4F8F75]">
+              The Villa
+            </p>
+            <ul className="mt-4 grid gap-2.5 text-sm text-[#022E24]">
+              {navigationItems.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="transition-colors hover:text-[#4F8F75]">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/privacy-policy" className="transition-colors hover:text-[#4F8F75]">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/terms-and-conditions"
+                  className="transition-colors hover:text-[#4F8F75]"
+                >
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/cancellation-policy"
+                  className="transition-colors hover:text-[#4F8F75]"
+                >
+                  Cancellation Policy
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          {/* Column 3: Rooms & Suites */}
+          <nav aria-label="Footer rooms" data-footer-col="">
+            <p className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[#4F8F75]">
+              Rooms &amp; Suites
+            </p>
+            <ul className="mt-4 grid gap-2.5 text-sm text-[#022E24]">
+              {roomItems.map((room) => (
+                <li key={room.slug}>
+                  <Link
+                    href={`/rooms/${room.slug}`}
+                    className="transition-colors hover:text-[#4F8F75]"
+                  >
+                    {room.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Column 4: Reservations & Contact */}
+          <div data-footer-col="" className="grid content-start gap-5 text-sm">
+            <div>
+              <p className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[#4F8F75]">
+                Reservations
               </p>
-              <p className={styles.introLocation}>
-                {propertyProfile.address.locality} · {propertyProfile.address.region} · {propertyProfile.address.country}
-              </p>
-            </div>
-
-            <nav aria-label="Footer explore" data-footer-col="">
-              <p className={styles.colHeading}>Explore</p>
-              <ul className={styles.linkList}>
-                {navigationItems.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href}>{item.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <nav aria-label="Footer stay" data-footer-col="">
-              <p className={styles.colHeading}>Stay</p>
-              <ul className={styles.linkList}>
-                {roomItems.map((room) => (
-                  <li key={room.slug}>
-                    <Link href={`/rooms/${room.slug}`}>{room.name}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div data-footer-col="">
-              <p className={styles.colHeading}>Connect</p>
-              <ul className={styles.linkList}>
-                {settings.socialLinks.map((item) => (
-                  <li key={item.href}>
-                    <a href={item.href} target="_blank" rel="noreferrer">
-                      {item.label}
+              <ul className="mt-2 grid gap-1.5 text-[#022E24]">
+                <li>
+                  <a
+                    href={`mailto:${settings.contactEmail}`}
+                    className="transition-colors hover:text-[#4F8F75]"
+                  >
+                    {settings.contactEmail}
+                  </a>
+                </li>
+                {settings.phones.map((phone) => (
+                  <li key={phone.href}>
+                    <a href={phone.href} className="transition-colors hover:text-[#4F8F75]">
+                      {phone.display}
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a href={`mailto:${settings.contactEmail}`}>Email us</a>
-                </li>
-                {settings.phones[0] ? (
-                  <li>
-                    <a href={settings.phones[0].href}>{settings.phones[0].display}</a>
-                  </li>
-                ) : null}
               </ul>
+            </div>
+
+            <div>
+              <p className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[#4F8F75]">
+                Guest Assistance
+              </p>
+              <p className="mt-2 text-[#1F4D3A]">Direct enquiry &amp; bespoke stays</p>
             </div>
           </div>
 
-          {/* Full-Width Fitted Oversized Wordmark */}
-          <div className={styles.wordmarkWrap}>
-            <span className={styles.srOnly}>{propertyProfile.shortName}</span>
-            <div data-footer-wordmark="" aria-hidden="true">
-              <svg
-                className={styles.wordmarkSvg}
-                viewBox="0 0 1200 132"
-                preserveAspectRatio="xMidYMax meet"
-                role="presentation"
-              >
-                <text
-                  x="600"
-                  y="118"
-                  textAnchor="middle"
-                  textLength="1180"
-                  lengthAdjust="spacing"
-                  fontSize="148"
-                  className={styles.wordmarkText}
-                >
-                  The Lake House
-                </text>
-              </svg>
+          {/* Column 5: Location & Connect */}
+          <div data-footer-col="" className="grid content-start gap-5 text-sm">
+            <div>
+              <p className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[#4F8F75]">
+                Location
+              </p>
+              <p className="mt-2 leading-relaxed text-[#022E24]">
+                {propertyProfile.address.locality}, {propertyProfile.address.region},{" "}
+                {propertyProfile.address.country}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[#4F8F75]">
+                Connect With Us
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2.5">
+                {settings.socialLinks.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-[#4F8F75] bg-[#E7F1EC] px-4 text-xs font-medium text-[#022E24] transition-colors hover:bg-[#1F4D3A] hover:text-[#E7F1EC]"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
+
+        {/* Bottom Hairline & Centered Copyright */}
+        <div className="mt-14 border-t border-[#9FC3B2] pt-6 text-center text-xs text-[#1F4D3A]">
+          ©{" "}
+          <Suspense fallback="2026">
+            <CopyrightYear />
+          </Suspense>{" "}
+          {settings.propertyName}. All Rights Reserved.
+        </div>
       </div>
     </footer>
+    </>
   );
 }

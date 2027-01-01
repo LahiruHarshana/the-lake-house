@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,7 +8,15 @@ import { resolveMediaAssetsMap } from "@/server/services/public-content-service"
 
 type Params = { params: Promise<{ id: string }> };
 
-export default async function PreviewOfferPage({ params }: Params) {
+export default function PreviewOfferPage(props: Parameters<typeof PreviewOfferPageContent>[0]) {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+      <PreviewOfferPageContent {...props} />
+    </Suspense>
+  );
+}
+
+async function PreviewOfferPageContent({ params }: Params) {
   await connection();
   const { id } = await params;
   const offer = await getAdminOfferById(id);

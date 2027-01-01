@@ -1,10 +1,19 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { isDatabaseConfigured } from "@/config/env";
 import { listGuests } from "@/server/services/guest-admin-service";
 
-export default async function GuestsPage() {
+export default function GuestsPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+      <GuestsPageContent />
+    </Suspense>
+  );
+}
+
+async function GuestsPageContent() {
   await connection();
   const data = isDatabaseConfigured() ? await listGuests({ limit: 50 }) : { items: [] };
   return (

@@ -11,8 +11,7 @@
 
 /* Editorial Heading */
 .heading {
-  font-family: var(--font-public-display), -apple-system, BlinkMacSystemFont, sans-serif;
-  font-variation-settings: "opsz" 32;
+  font-family: var(--font-public-display), Georgia, serif;
   font-weight: 500;
   margin: 0;
   text-wrap: balance;
@@ -44,8 +43,8 @@
 
 .accent {
   font-family: var(--font-public-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: inherit;
   letter-spacing: -0.02em;
   padding-inline-end: 0.06em;
 }
@@ -71,7 +70,7 @@
   height: 1.75rem;
   padding-inline: 0.4rem;
   border-radius: 999px;
-  font-family: var(--font-public-display), sans-serif;
+  font-family: var(--font-public-body), sans-serif;
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -339,7 +338,7 @@
   height: 2.25rem;
   border-radius: 999px;
   border: 1px solid var(--lh-border, #DDE0D5);
-  font-family: var(--font-public-display), sans-serif;
+  font-family: var(--font-public-body), sans-serif;
   font-size: 0.8125rem;
   font-weight: 500;
   flex-shrink: 0;

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { AdminHeading } from "@/components/admin/admin-heading";
@@ -6,7 +7,15 @@ import { getAdminBlogPostById } from "@/server/services/blog-admin-service";
 
 type Params = { params: Promise<{ id: string }> };
 
-export default async function EditBlogPostPage({ params }: Params) {
+export default function EditBlogPostPage(props: Parameters<typeof EditBlogPostPageContent>[0]) {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+      <EditBlogPostPageContent {...props} />
+    </Suspense>
+  );
+}
+
+async function EditBlogPostPageContent({ params }: Params) {
   await connection();
   const { id } = await params;
   const post = await getAdminBlogPostById(id);

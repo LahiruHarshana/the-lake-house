@@ -9,5 +9,7 @@ export { AmenitiesSection as HomeAmenitiesSection } from "./amenities/amenities-
 export { GallerySection as HomeGalleryPreviewSection } from "./gallery/gallery-section";
 export { LocationSection as HomeLocationSection } from "./location/location-section";
 export { InvitationSection as HomeBookingInviteSection } from "./invitation/invitation-section";
+export { ReviewsSection as HomeReviewsSection } from "./reviews/reviews-section";
+export type { PublicReviewItem } from "./reviews/reviews-section";
 export type { HomeExperience } from "./experiences/experiences-section";
 export type { HomeSectionsContent } from "@/server/services/public-content-service";

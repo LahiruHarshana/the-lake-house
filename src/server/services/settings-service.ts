@@ -27,6 +27,7 @@ export async function updateSiteSettings(input: Record<string, unknown>) {
     { new: true, upsert: true },
   );
   revalidatePublicContent();
+  revalidatePath("/", "layout");
   revalidatePath("/contact");
   revalidatePath("/booking");
   revalidatePath("/privacy-policy");

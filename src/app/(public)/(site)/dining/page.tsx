@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import {
   EditorialHeading,
   ImageMaskReveal,
@@ -27,6 +28,7 @@ export const metadata: Metadata = createPublicMetadata({
 });
 
 export default async function DiningPage() {
+  await connection();
   const [pageResolution, diningState] = await Promise.all([
     resolvePublicPage("dining-intro"),
     isDatabaseConfigured()
@@ -135,7 +137,7 @@ export default async function DiningPage() {
                   className="mt-5 max-w-[14ch] text-white"
                 />
               </div>
-              <p className="max-w-md text-base leading-relaxed text-[rgba(255,255,255,0.85)] md:text-lg">
+              <p className="max-w-md whitespace-pre-line text-base leading-relaxed text-[rgba(255,255,255,0.85)] md:text-lg">
                 {heroBody}
               </p>
             </div>
@@ -163,10 +165,10 @@ export default async function DiningPage() {
       <section className="py-8 md:py-14">
         <PublicContainer>
           <div
-            className="rounded-[var(--lh-radius-media)] p-6 text-white md:p-12 lg:p-16"
+            className="rounded-[var(--lh-radius-media)] border border-[#9FC3B2] p-6 text-[#022E24] md:p-12 lg:p-16"
             style={{
               background:
-                "radial-gradient(ellipse 52% 80% at 92% 8%, rgba(154,196,94,0.18), transparent 76%), linear-gradient(135deg, #1D3D30 0%, #10291F 100%)",
+                "linear-gradient(135deg, #E7F1EC 0%, rgba(159, 195, 178, 0.42) 100%)",
             }}
           >
             <div className="grid gap-10 lg:grid-cols-[5.5fr_6.5fr] lg:items-center">
@@ -183,27 +185,27 @@ export default async function DiningPage() {
               </ImageMaskReveal>
 
               <div>
-                <SectionLabel number="02" dot className="text-[rgba(255,255,255,0.72)]">
+                <SectionLabel number="02" dot className="text-[#1F4D3A]">
                   Culinary Details
                 </SectionLabel>
                 <EditorialHeading
                   as="h2"
                   size="h2"
                   text="Fresh local produce, cooked to order."
-                  className="mt-4 text-white"
+                  className="mt-4 text-[#022E24]"
                 />
                 <div className="mt-8">
                   {culinaryPoints.map((pt) => (
                     <div
                       key={pt.num}
-                      className="border-t border-[rgba(255,255,255,0.14)] py-5 last:border-b"
+                      className="border-t border-[#9FC3B2] py-5 last:border-b"
                     >
                       <p className="flex items-center gap-2 text-xs font-medium tracking-[0.08em] text-[var(--lh-lime)]">
                         <span className="h-1.5 w-1.5 rounded-full bg-[var(--lh-lime)]" aria-hidden="true" />
                         <span>{pt.num}</span>
                       </p>
                       <h3 className="mt-2 text-xl font-medium tracking-[-0.02em] text-white">{pt.title}</h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[rgba(255,255,255,0.78)]">{pt.detail}</p>
+                      <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-[rgba(255,255,255,0.78)]">{pt.detail}</p>
                     </div>
                   ))}
                 </div>

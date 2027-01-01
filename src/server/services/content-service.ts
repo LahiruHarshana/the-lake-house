@@ -4,6 +4,7 @@ import { officialRooms, type PublicRoom } from "@/content/property";
 import { isDatabaseConfigured } from "@/config/env";
 import { connectToDatabase } from "@/server/db/mongoose";
 import { ReviewModel, RoomTypeModel } from "@/server/models";
+import { AmenityModel } from "@/server/models/hospitality";
 import { logger } from "@/lib/logger";
 import { getMoodFallbackPhoto, resolvePublishedRoomMedia } from "@/server/services/public-room-media";
 import type { PublishedRoom } from "@/types/published-room";
@@ -23,12 +24,36 @@ export const listPublicRooms = cache(async (): Promise<{ rooms: PublishedRoom[];
     if (total > 0) {
       const records = await RoomTypeModel.find({ publicationStatus: "PUBLISHED" }).sort({ sortOrder: 1 }).lean();
       const { serializePublishedRoomType } = await import("@/server/services/room-type-service");
+      const serialized = records
+        .map((doc) => ({
+          doc,
+          base: serializePublishedRoomType(doc as Parameters<typeof serializePublishedRoomType>[0]),
+        }))
+        .filter((entry): entry is { doc: (typeof records)[number]; base: NonNullable<ReturnType<typeof serializePublishedRoomType>> } => Boolean(entry.base));
+
+      const allAmenityIds = [
+        ...new Set(serialized.flatMap((entry) => entry.base.amenityIds ?? [])),
+      ];
+      const amenityDocs =
+        allAmenityIds.length > 0
+          ? await AmenityModel.find({
+              _id: { $in: allAmenityIds },
+              active: true,
+              publicationStatus: { $ne: "ARCHIVED" },
+            })
+              .select("_id name")
+              .lean()
+          : [];
+      const amenityNameById = new Map(amenityDocs.map((a) => [String(a._id), a.name]));
+
       const rooms: PublishedRoom[] = [];
-      for (let index = 0; index < records.length; index++) {
-        const doc = records[index]!;
-        const base = serializePublishedRoomType(doc as Parameters<typeof serializePublishedRoomType>[0]);
-        if (!base) continue;
+      for (let index = 0; index < serialized.length; index++) {
+        const { doc, base } = serialized[index]!;
         const media = await resolvePublishedRoomMedia(doc, index);
+        const amenityNames = (base.amenityIds ?? [])
+          .map((id) => amenityNameById.get(id))
+          .filter((name): name is string => Boolean(name));
+        const mergedFacilities = [...new Set([...amenityNames, ...base.facilities])];
         rooms.push({
           ...base,
           source: "official-website",
@@ -38,7 +63,10 @@ export const listPublicRooms = cache(async (): Promise<{ rooms: PublishedRoom[];
           gallery: media.gallery,
           moodFallback: media.moodFallback,
           listIndex: index,
-          facilities: base.facilities.length ? base.facilities : officialRooms.find((r) => r.slug === base.slug)?.facilities ?? [],
+          facilities:
+            mergedFacilities.length > 0
+              ? mergedFacilities
+              : officialRooms.find((r) => r.slug === base.slug)?.facilities ?? [],
         });
       }
       return { origin: "database", rooms };

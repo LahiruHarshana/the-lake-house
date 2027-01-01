@@ -2,7 +2,7 @@ import { connection } from "next/server";
 import { z } from "zod";
 import { apiError, apiSuccess } from "@/lib/api";
 import { auditAdminAction, withAdminMutation } from "@/lib/admin-route";
-import { archiveRatePlan, updateRatePlan } from "@/server/services/rate-admin-service";
+import { archiveRatePlan, RatePlanConflictError, updateRatePlan } from "@/server/services/rate-admin-service";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -30,8 +30,15 @@ export async function PATCH(request: Request, { params }: Params) {
     }
     const patch = { ...parsed.data };
     delete patch.archive;
-    const plan = await updateRatePlan(id, patch, user.id);
-    await auditAdminAction({ actorId: user.id, action: "rate_plan.updated", entityType: "RatePlan", entityId: id, ip });
-    return apiSuccess(plan);
+    try {
+      const plan = await updateRatePlan(id, patch, user.id);
+      await auditAdminAction({ actorId: user.id, action: "rate_plan.updated", entityType: "RatePlan", entityId: id, ip });
+      return apiSuccess(plan);
+    } catch (error) {
+      if (error instanceof RatePlanConflictError) {
+        return apiError(409, "conflict", error.message);
+      }
+      throw error;
+    }
   });
 }

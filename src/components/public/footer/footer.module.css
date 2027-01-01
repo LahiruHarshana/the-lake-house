@@ -15,7 +15,8 @@
   margin-inline: auto;
   overflow: hidden;
   border-radius: clamp(20px, 2.3vw, 36px);
-  background: #10291F;
+  background: #E7F1EC;
+  border: 1px solid #9FC3B2;
   padding: clamp(12px, 1.8vw, 32px);
 }
 
@@ -37,8 +38,8 @@
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 65% 70% at 75% 15%, rgba(118, 161, 78, 0.12), transparent 75%),
-    linear-gradient(180deg, rgba(8, 25, 16, 0.24) 0%, rgba(8, 25, 16, 0.34) 45%, rgba(8, 25, 16, 0.46) 100%);
+    radial-gradient(ellipse 65% 70% at 75% 15%, rgba(159, 195, 178, 0.35), transparent 75%),
+    linear-gradient(180deg, rgba(231, 241, 236, 0.82) 0%, rgba(231, 241, 236, 0.88) 45%, rgba(159, 195, 178, 0.92) 100%);
 }
 
 /* Part A: Upper Closing Invitation */
@@ -61,11 +62,11 @@
   min-height: 34px;
   padding: 0.35rem 0.95rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(231, 241, 236, 0.78);
+  border: 1px solid #9FC3B2;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: rgba(255, 255, 255, 0.92);
+  color: #022E24;
   font-family: var(--font-public-body), sans-serif;
   font-size: 0.8125rem;
   font-weight: 500;
@@ -75,26 +76,25 @@
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 999px;
-  background: var(--lh-lime, #C8F169);
+  background: #4F8F75;
   flex-shrink: 0;
 }
 
 .invitationHeading {
   margin: 1.5rem 0 0;
-  font-family: var(--font-public-display), sans-serif;
-  font-variation-settings: "opsz" 32;
+  font-family: var(--font-public-display), Georgia, serif;
   font-size: clamp(2.35rem, 6.2vw, 5.75rem);
   font-weight: 500;
   line-height: 1.02;
-  letter-spacing: -0.045em;
-  color: var(--lh-white, #FFFFFF);
+  letter-spacing: -0.025em;
+  color: #022E24;
   text-wrap: balance;
 }
 
 .invitationItalic {
   font-family: var(--font-public-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: inherit;
   letter-spacing: -0.02em;
   padding-inline-end: 0.06em;
 }
@@ -105,7 +105,7 @@
   font-family: var(--font-public-body), sans-serif;
   font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.15rem);
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.86);
+  color: #1F4D3A;
 }
 
 .invitationActions {
@@ -160,11 +160,11 @@
   min-height: 48px;
   padding: 0.75rem 1.35rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(231, 241, 236, 0.8);
+  border: 1px solid #9FC3B2;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  color: var(--lh-white, #FFFFFF);
+  color: #022E24;
   font-family: var(--font-public-body), sans-serif;
   font-size: 0.9375rem;
   font-weight: 500;
@@ -175,8 +175,8 @@
 }
 
 .secondaryCta:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.42);
+  background: #E7F1EC;
+  border-color: #4F8F75;
 }
 
 /* Part B: Complete Floating Frosted-Glass Footer Panel */
@@ -186,13 +186,13 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(145deg, rgba(58, 79, 61, 0.52) 0%, rgba(29, 48, 37, 0.58) 100%);
+  background: linear-gradient(145deg, rgba(231, 241, 236, 0.85) 0%, rgba(159, 195, 178, 0.48) 100%);
   backdrop-filter: blur(14px) saturate(115%);
   -webkit-backdrop-filter: blur(14px) saturate(115%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(159, 195, 178, 0.85);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 12px 32px rgba(5, 20, 12, 0.08);
+    inset 0 1px 0 rgba(231, 241, 236, 0.6),
+    0 12px 32px rgba(2, 46, 36, 0.06);
   border-radius: clamp(16px, 1.8vw, 28px);
   padding: clamp(20px, 2.3vw, 40px) clamp(18px, 2.5vw, 44px) 0;
   overflow: hidden;
@@ -216,9 +216,19 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.5rem;
+  gap: 0.5rem 1.25rem;
   font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: #1F4D3A;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(159, 195, 178, 0.65);
+}
+
+@media (min-width: 768px) {
+  .legalRow {
+    gap: 0.75rem 1.5rem;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
 }
 
 .copyright {
@@ -248,30 +258,32 @@
 }
 
 .legalRight a {
-  color: rgba(255, 255, 255, 0.82);
+  color: #022E24;
   text-decoration: none;
   transition: color 220ms ease;
 }
 
 .legalRight a:hover {
-  color: var(--lh-lime, #C8F169);
+  color: #4F8F75;
 }
 
 .rights {
-  color: rgba(255, 255, 255, 0.62);
+  color: #1F4D3A;
 }
 
 /* 4-Column Navigation Grid */
 .navigationGrid {
   display: grid;
-  gap: clamp(1.75rem, 3vw, 3.25rem);
-  margin-top: clamp(2rem, 4vw, 3.75rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+  margin-top: 1.35rem;
   align-items: start;
 }
 
 @media (min-width: 768px) {
   .navigationGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.75rem, 3vw, 3.25rem);
+    margin-top: clamp(2rem, 4vw, 3.75rem);
   }
 }
 
@@ -286,7 +298,20 @@
 }
 
 .introCol {
-  max-width: 22rem;
+  grid-column: 1 / -1;
+  max-width: 24rem;
+}
+
+.connectCol {
+  grid-column: 1 / -1;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.connectCol .linkList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -294,22 +319,44 @@
     grid-column: 1 / -1;
     max-width: 30rem;
   }
+
+  .connectCol {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .introCol {
+    grid-column: auto;
+    max-width: 22rem;
+  }
+
+  .connectCol {
+    grid-column: auto;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .connectCol .linkList {
+    display: grid;
+    gap: 0.45rem;
+  }
 }
 
 .introStatement {
   margin: 0;
-  font-family: var(--font-public-display), sans-serif;
+  font-family: var(--font-public-display), Georgia, serif;
   font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.9rem);
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   line-height: 1.18;
-  color: var(--lh-white, #FFFFFF);
+  color: #022E24;
 }
 
 .introLocation {
   margin: 0.75rem 0 0;
   font-size: 0.9375rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: #1F4D3A;
 }
 
 .colHeading {
@@ -319,28 +366,41 @@
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.56);
+  color: #4F8F75;
 }
 
 .linkList {
   display: grid;
-  gap: 0.45rem;
+  gap: 0.25rem;
   list-style: none;
-  margin: 0.85rem 0 0;
+  margin: 0.7rem 0 0;
   padding: 0;
 }
 
 .linkList a {
   display: inline-block;
+  padding-block: 0.2rem;
   font-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1.02rem);
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.45;
+  color: #022E24;
   text-decoration: none;
   transition: color 220ms ease;
 }
 
+@media (min-width: 768px) {
+  .linkList {
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+  }
+
+  .linkList a {
+    padding-block: 0;
+    line-height: 1.55;
+  }
+}
+
 .linkList a:hover {
-  color: var(--lh-lime, #C8F169);
+  color: #4F8F75;
 }
 
 /* Signature Oversized Wordmark */
@@ -360,11 +420,10 @@
 }
 
 .wordmarkText {
-  font-family: var(--font-public-display), sans-serif;
-  font-variation-settings: "opsz" 32;
+  font-family: var(--font-public-display), Georgia, serif;
   font-weight: 500;
-  letter-spacing: -0.048em;
-  fill: rgba(255, 255, 255, 0.94);
+  letter-spacing: -0.03em;
+  fill: rgba(2, 46, 36, 0.9);
 }
 
 .srOnly {

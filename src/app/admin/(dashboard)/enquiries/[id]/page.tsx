@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { AdminHeading } from "@/components/admin/admin-heading";
@@ -6,7 +7,15 @@ import { getEnquiry } from "@/server/services/enquiry-admin-service";
 
 type Params = { params: Promise<{ id: string }> };
 
-export default async function EnquiryDetailPage({ params }: Params) {
+export default function EnquiryDetailPage(props: Parameters<typeof EnquiryDetailPageContent>[0]) {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+      <EnquiryDetailPageContent {...props} />
+    </Suspense>
+  );
+}
+
+async function EnquiryDetailPageContent({ params }: Params) {
   await connection();
   const { id } = await params;
   const enquiry = await getEnquiry(id);

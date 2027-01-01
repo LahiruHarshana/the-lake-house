@@ -99,6 +99,7 @@ export function RateAdminPanel({
       return;
     }
     setPlans((rows) => [...rows, payload.data]);
+    setPlanForm((prev) => ({ ...prev, name: "", nightlyAmountMinor: "" }));
     toast.success("Rate plan created.");
   }
 
@@ -325,7 +326,10 @@ function RatePlanList({
         <li key={plan.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-3">
           <span>
             {plan.name} · {typeName.get(plan.roomTypeId) ?? "Room"} ·{" "}
-            {formatMinorUnits(plan.nightlyAmountMinor, plan.currency as SupportedCurrency)}
+            {formatMinorUnits(plan.nightlyAmountMinor, plan.currency as SupportedCurrency)} ·{" "}
+            <span className={plan.active ? "font-medium text-forest" : "text-muted"}>
+              {plan.active ? "Active" : "Inactive"}
+            </span>
           </span>
           <div className="flex gap-2">
             <button type="button" className="btn btn-line" onClick={() => void onToggle(plan, !plan.active)}>

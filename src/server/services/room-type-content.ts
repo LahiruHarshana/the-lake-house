@@ -239,6 +239,7 @@ export function serializePublishedRoomMarketing(slug: string, marketing: RoomMar
     rateLabel,
     viewType: marketing.viewType,
     facilities: marketing.features?.length ? marketing.features : [],
+    amenityIds: marketing.amenityIds ?? [],
     maxGuests: marketing.maxGuests,
     featured: marketing.featured,
     sortOrder: marketing.sortOrder,

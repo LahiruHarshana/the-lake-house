@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/admin-heading";
@@ -5,7 +6,15 @@ import { StatusBadge } from "@/components/admin/status-badge";
 import { isDatabaseConfigured } from "@/config/env";
 import { listPages } from "@/server/services/page-cms-service";
 
-export default async function WebsitePagesPage() {
+export default function WebsitePagesPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+      <WebsitePagesPageContent />
+    </Suspense>
+  );
+}
+
+async function WebsitePagesPageContent() {
   await connection();
   const pages = isDatabaseConfigured() ? await listPages() : [];
   return (
@@ -29,7 +38,7 @@ export default async function WebsitePagesPage() {
         ))}
         {pages.length === 0 ? (
           <p className="rounded-3xl bg-white p-5 text-sm text-muted">
-            No CMS pages yet. Run <code className="text-xs">pnpm content:migrate</code> to import verified Phase 02 copy.
+            No CMS pages are available yet.
           </p>
         ) : null}
       </div>

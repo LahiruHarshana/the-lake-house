@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { getCurrentUser } from "@/server/services/auth-service";
@@ -15,6 +16,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 }
 
 async function Gate({ children }: { children: React.ReactNode }) {
+  await connection();
   const user = await getCurrentUser();
   if (!user) redirect("/admin/login");
   return <AdminShell user={user}>{children}</AdminShell>;

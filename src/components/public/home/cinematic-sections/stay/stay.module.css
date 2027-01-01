@@ -1,6 +1,7 @@
 .stay {
-  background: var(--lh-background, #F4F3EE);
-  padding-block: clamp(1.5rem, 3.5vw, 3rem);
+  background: var(--lh-background, #E7F1EC);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  overflow-x: clip;
 }
 
 .forestCard {
@@ -36,7 +37,7 @@
   align-items: end;
   gap: 2rem;
   padding-bottom: clamp(1.25rem, 2.2vw, 2rem);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(2, 46, 36, 0.14);
 }
 
 .headerRight {
@@ -47,7 +48,7 @@
   margin: 0;
   font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--lh-text-muted, #1F4D3A);
 }
 
 .progressWrap {
@@ -57,11 +58,11 @@
 }
 
 .progressCount {
-  font-family: var(--font-public-display), sans-serif;
+  font-family: var(--font-public-body), sans-serif;
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.06em;
-  color: var(--lh-lime, #C8F169);
+  color: var(--lh-forest, #1F4D3A);
   white-space: nowrap;
 }
 
@@ -69,7 +70,7 @@
   width: 5.5rem;
   height: 2px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(2, 46, 36, 0.18);
   overflow: hidden;
 }
 
@@ -77,7 +78,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--lh-lime, #C8F169);
+  background: var(--lh-forest, #1F4D3A);
   transform-origin: left center;
   transform: scaleX(0.06);
 }
@@ -99,10 +100,10 @@
   max-height: calc(100dvh - 17.5rem);
   width: 100%;
   border-radius: var(--lh-radius-card, 26px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(2, 46, 36, 0.12);
   overflow: hidden;
-  background: var(--lh-forest-dark, #0F1E17);
-  box-shadow: 0 24px 48px rgba(11, 17, 14, 0.28);
+  background: var(--lh-background, #E7F1EC);
+  box-shadow: 0 24px 48px rgba(2, 46, 36, 0.14);
 }
 
 .photoLayer {
@@ -158,7 +159,7 @@
 }
 
 .roomRow {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(2, 46, 36, 0.12);
   padding: 0.85rem 1.15rem;
   border-radius: 20px;
   border: 1px solid transparent;
@@ -169,13 +170,13 @@
 }
 
 .roomRow:not(.roomRowActive) {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(2, 46, 36, 0.12);
   border-radius: 0;
 }
 
 .roomRowActive {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(200, 241, 105, 0.28);
+  background: rgba(231, 241, 236, 0.72);
+  border-color: #9FC3B2;
   padding: 1.2rem 1.35rem;
 }
 
@@ -201,30 +202,30 @@
 }
 
 .roomNum {
-  font-family: var(--font-public-display), sans-serif;
-  font-size: 1rem;
+  font-family: var(--font-public-body), sans-serif;
+  font-size: 0.9rem;
   font-weight: 500;
-  letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.02em;
+  color: #4F8F75;
   transition: color 220ms ease;
 }
 
 .roomRowActive .roomNum {
-  color: var(--lh-lime, #C8F169);
+  color: #1F4D3A;
 }
 
 .roomTitle {
-  font-family: var(--font-public-display), sans-serif;
+  font-family: var(--font-public-display), Georgia, serif;
   font-size: clamp(1.2rem, 1rem + 0.75vw, 1.65rem);
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   line-height: 1.15;
-  color: rgba(255, 255, 255, 0.55);
+  color: #1F4D3A;
   transition: color 220ms ease, transform 220ms ease;
 }
 
 .roomRowActive .roomTitle {
-  color: var(--lh-white, #FFFFFF);
+  color: #022E24;
 }
 
 .roomArrowSmall {
@@ -234,15 +235,15 @@
   width: 2rem;
   height: 2rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.55);
+  border: 1px solid #9FC3B2;
+  color: #1F4D3A;
   transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
 }
 
 .roomRowActive .roomArrowSmall {
-  background: var(--lh-lime, #C8F169);
-  border-color: var(--lh-lime, #C8F169);
-  color: var(--lh-forest-dark, #0F1E17);
+  background: #1F4D3A;
+  border-color: #1F4D3A;
+  color: #E7F1EC;
 }
 
 .roomExpand {
@@ -269,7 +270,7 @@
   margin: 0.65rem 0 0;
   font-size: 0.92rem;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.85);
+  color: #1F4D3A;
   max-width: 36rem;
 }
 
@@ -291,16 +292,16 @@
 .roomTags span {
   padding: 0.28rem 0.75rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(231, 241, 236, 0.8);
+  border: 1px solid #9FC3B2;
   font-size: 0.74rem;
-  color: rgba(255, 255, 255, 0.86);
+  color: #022E24;
 }
 
 .roomTextLink {
   font-size: 0.84rem;
   font-weight: 500;
-  color: var(--lh-lime, #C8F169);
+  color: #1F4D3A;
   text-decoration: none;
   white-space: nowrap;
   transition: opacity 180ms ease;
@@ -387,24 +388,24 @@
 
 .mobileCardTitle {
   margin: 0;
-  font-family: var(--font-public-display), sans-serif;
+  font-family: var(--font-public-display), Georgia, serif;
   font-size: 1.35rem;
   font-weight: 500;
   letter-spacing: -0.025em;
-  color: var(--lh-white, #FFFFFF);
+  color: #022E24;
 }
 
 .emptyState {
   padding-block: 3rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: #1F4D3A;
 }
 
 .originNote {
   margin: 1.75rem 0 0;
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(2, 46, 36, 0.14);
   font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.62);
+  color: #4F8F75;
 }
 
 @media (prefers-reduced-motion: reduce) {

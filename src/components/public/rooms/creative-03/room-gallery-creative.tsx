@@ -90,7 +90,7 @@ export function RoomGalleryCreative({ images }: { images: PublicRoomImage[] }) {
       </p>
       {lightbox ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#10271f]/88 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#022E24]/90 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}

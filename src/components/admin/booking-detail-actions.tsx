@@ -6,6 +6,8 @@ import { useState } from "react";
 type Props = {
   bookingId: string;
   status: string;
+  checkInDate?: string;
+  propertyToday?: string;
   roomOptions: { id: string; label: string; housekeepingStatus?: string }[];
   assignedRooms: { code: string; housekeepingStatus: string }[];
   roomCount: number;
@@ -15,6 +17,8 @@ type Props = {
 export function BookingDetailActions({
   bookingId,
   status,
+  checkInDate,
+  propertyToday,
   roomOptions,
   assignedRooms,
   roomCount,
@@ -27,8 +31,10 @@ export function BookingDetailActions({
   const [busy, setBusy] = useState(false);
   const [hkOverride, setHkOverride] = useState(false);
   const [overrideNote, setOverrideNote] = useState("");
+  const [earlyArrivalConfirmed, setEarlyArrivalConfirmed] = useState(false);
 
   const roomsNotClean = assignedRooms.some((room) => room.housekeepingStatus !== "CLEAN");
+  const isBeforeArrival = Boolean(checkInDate && propertyToday && checkInDate > propertyToday);
 
   async function post(path: string, body: unknown) {
     setBusy(true);
@@ -131,14 +137,34 @@ export function BookingDetailActions({
             onChange={(e) => setOverrideNote(e.target.value)}
           />
         ) : null}
+        {isBeforeArrival ? (
+          <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-amber-900">
+            <p>
+              Scheduled arrival is {checkInDate} (today is {propertyToday}). Check-in is blocked before arrival unless you confirm an early arrival.
+            </p>
+            <label className="flex items-center gap-2 font-medium">
+              <input
+                type="checkbox"
+                checked={earlyArrivalConfirmed}
+                onChange={(e) => setEarlyArrivalConfirmed(e.target.checked)}
+              />
+              Confirm early arrival
+            </label>
+          </div>
+        ) : null}
         <button
           type="button"
           className="btn btn-primary w-full"
-          disabled={busy || (hkOverride && overrideNote.trim().length < 3)}
+          disabled={
+            busy ||
+            (hkOverride && overrideNote.trim().length < 3) ||
+            (isBeforeArrival && !earlyArrivalConfirmed)
+          }
           onClick={() =>
             post(`/api/v1/admin/bookings/${bookingId}/check-in`, {
               housekeepingOverride: hkOverride || undefined,
               overrideNote: hkOverride ? overrideNote : undefined,
+              earlyArrivalConfirmed: isBeforeArrival ? earlyArrivalConfirmed : undefined,
             })
           }
         >

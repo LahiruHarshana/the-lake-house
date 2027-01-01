@@ -10,6 +10,7 @@ type Params = { params: Promise<{ id: string }> };
 const bodySchema = z.object({
   housekeepingOverride: z.boolean().optional(),
   overrideNote: z.string().max(500).optional(),
+  earlyArrivalConfirmed: z.boolean().optional(),
 });
 
 export async function POST(request: Request, { params }: Params) {

@@ -1,9 +1,18 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { DiningAdminPanel } from "@/components/admin/dining-admin-panel";
 import { ensureDefaultDining } from "@/server/services/dining-admin-service";
 
-export default async function DiningAdminPage() {
+export default function DiningAdminPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+      <DiningAdminPageContent />
+    </Suspense>
+  );
+}
+
+async function DiningAdminPageContent() {
   await connection();
   const record = await ensureDefaultDining().catch(() => null);
   return (

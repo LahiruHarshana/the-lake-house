@@ -9,8 +9,47 @@ import {
 } from "@/server/models/hospitality";
 import { buildQuotation } from "@/server/services/pricing-service";
 
+export class RatePlanConflictError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "RatePlanConflictError";
+  }
+}
+
 function serialize<T extends { _id: unknown }>(doc: T) {
   return { ...doc, id: String(doc._id) };
+}
+
+async function assertNoRatePlanConflict(params: {
+  roomTypeId: string;
+  currency: string;
+  name: string;
+  active: boolean;
+  excludeId?: string;
+}) {
+  const existingPlans = await RatePlanModel.find({
+    roomTypeId: params.roomTypeId,
+    archivedAt: null,
+  })
+    .select("_id name active currency")
+    .lean();
+
+  const normalizedName = params.name.trim().toLowerCase();
+  for (const existing of existingPlans) {
+    if (params.excludeId && String(existing._id) === params.excludeId) continue;
+
+    if (String(existing.name ?? "").trim().toLowerCase() === normalizedName) {
+      throw new RatePlanConflictError(
+        "A rate plan with this name already exists for the selected room type.",
+      );
+    }
+
+    if (params.active && existing.active && existing.currency === params.currency) {
+      throw new RatePlanConflictError(
+        `This room type already has an active rate plan ("${existing.name}"). Deactivate it before activating another plan.`,
+      );
+    }
+  }
 }
 
 export async function listRatePlans(includeArchived = false) {
@@ -35,8 +74,16 @@ export async function createRatePlan(input: {
   await connectToDatabase();
   const roomType = await RoomTypeModel.findById(input.roomTypeId);
   if (!roomType) throw new Error("Room type not found.");
+  const trimmedName = input.name.trim();
+  await assertNoRatePlanConflict({
+    roomTypeId: input.roomTypeId,
+    currency: input.currency,
+    name: trimmedName,
+    active: Boolean(input.active),
+  });
   const plan = await RatePlanModel.create({
     ...input,
+    name: trimmedName,
     code: input.code?.toUpperCase() ?? "",
     updatedBy: input.updatedBy ?? null,
   });
@@ -59,8 +106,19 @@ export async function updateRatePlan(
   await connectToDatabase();
   const plan = await RatePlanModel.findById(id);
   if (!plan || plan.archivedAt) throw new Error("Rate plan not found.");
+  const nextName = patch.name !== undefined ? patch.name.trim() : plan.name;
+  const nextActive = patch.active !== undefined ? patch.active : plan.active;
+  if (patch.name !== undefined || patch.active === true) {
+    await assertNoRatePlanConflict({
+      roomTypeId: String(plan.roomTypeId),
+      currency: plan.currency,
+      name: nextName,
+      active: Boolean(nextActive),
+      excludeId: id,
+    });
+  }
   if (patch.code) plan.code = patch.code.toUpperCase();
-  if (patch.name) plan.name = patch.name;
+  if (patch.name !== undefined) plan.name = nextName;
   if (patch.description !== undefined) plan.description = patch.description;
   if (patch.nightlyAmountMinor !== undefined) plan.nightlyAmountMinor = patch.nightlyAmountMinor;
   if (patch.effectiveFrom !== undefined) plan.effectiveFrom = patch.effectiveFrom;

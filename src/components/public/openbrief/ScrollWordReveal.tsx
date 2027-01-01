@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/cn";
+import { splitParagraphs } from "@/lib/text";
 import { loadGsapScroll, prefersReducedMotion, scheduleScrollTriggerRefresh } from "@/components/public/home/sections/creative-02/gsap";
 import styles from "./openbrief.module.css";
 
@@ -14,10 +15,10 @@ export function ScrollWordReveal({
   tone?: "dark" | "light";
   className?: string;
 }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const words = text.trim().split(/\s+/).filter(Boolean);
-  const mutedColor = tone === "light" ? "rgba(255, 255, 255, 0.34)" : "rgba(15, 30, 23, 0.28)";
-  const activeColor = tone === "light" ? "#FFFFFF" : "#0F1E17";
+  const ref = useRef<HTMLDivElement>(null);
+  const paragraphs = splitParagraphs(text);
+  const mutedColor = tone === "light" ? "rgba(231, 241, 236, 0.34)" : "rgba(2, 46, 36, 0.28)";
+  const activeColor = tone === "light" ? "#E7F1EC" : "#022E24";
 
   useEffect(() => {
     const node = ref.current;
@@ -52,15 +53,26 @@ export function ScrollWordReveal({
   }, [activeColor, mutedColor]);
 
   return (
-    <p ref={ref} className={cn(styles.wordReveal, className)} style={{ color: activeColor }}>
-      {words.map((word, index) => (
-        <span key={`${index}-${word}`}>
-          <span className={styles.wordToken} data-word-token="">
-            {word}
-          </span>
-          {index < words.length - 1 ? " " : ""}
-        </span>
-      ))}
-    </p>
+    <div
+      ref={ref}
+      className={cn("space-y-6", styles.wordReveal, className)}
+      style={{ color: activeColor }}
+    >
+      {paragraphs.map((paragraph, pIndex) => {
+        const words = paragraph.split(/\s+/).filter(Boolean);
+        return (
+          <p key={pIndex}>
+            {words.map((word, wIndex) => (
+              <span key={`${pIndex}-${wIndex}-${word}`}>
+                <span className={styles.wordToken} data-word-token="">
+                  {word}
+                </span>
+                {wIndex < words.length - 1 ? " " : ""}
+              </span>
+            ))}
+          </p>
+        );
+      })}
+    </div>
   );
 }

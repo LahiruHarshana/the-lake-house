@@ -2,8 +2,8 @@ import { connection } from "next/server";
 import { z } from "zod";
 import { experienceProviderTypes, publicationStatuses } from "@/server/models/enums";
 import { apiError, apiSuccess } from "@/lib/api";
-import { withAdminMutation, withAdminRead } from "@/lib/admin-route";
-import { getExperience, updateExperience } from "@/server/services/experience-admin-service";
+import { auditAdminAction, withAdminMutation, withAdminRead } from "@/lib/admin-route";
+import { deleteExperience, getExperience, updateExperience } from "@/server/services/experience-admin-service";
 
 const schema = z.object({
   title: z.string().min(2).max(160).optional(),
@@ -44,5 +44,22 @@ export async function PATCH(request: Request, { params }: Params) {
     const row = await updateExperience(id, parsed.data);
     if (!row) return apiError(404, "not_found", "Experience not found.");
     return apiSuccess(row);
+  });
+}
+
+export async function DELETE(request: Request, { params }: Params) {
+  await connection();
+  const { id } = await params;
+  return withAdminMutation(request, "content.write", async ({ user, ip }) => {
+    const deleted = await deleteExperience(id);
+    if (!deleted) return apiError(404, "not_found", "Experience not found.");
+    await auditAdminAction({
+      actorId: user.id,
+      action: "experience.deleted",
+      entityType: "experience",
+      entityId: id,
+      ip,
+    });
+    return apiSuccess({ deleted: true, id });
   });
 }

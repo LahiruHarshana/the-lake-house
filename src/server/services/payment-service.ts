@@ -1,20 +1,56 @@
 import "server-only";
 
 import { randomBytes } from "node:crypto";
+import mongoose from "mongoose";
 import { connectToDatabase } from "@/server/db/mongoose";
 import { BookingModel, PaymentModel } from "@/server/models/hospitality";
 import type { paymentStatuses } from "@/server/models/enums";
 
 type PaymentStatus = (typeof paymentStatuses)[number];
 
+export class PaymentUserError extends Error {
+  status: number;
+  code: string;
+
+  constructor(message: string, status = 400, code = "invalid_payment") {
+    super(message);
+    this.name = "PaymentUserError";
+    this.status = status;
+    this.code = code;
+  }
+}
+
 function paymentRef() {
   return `PAY-${randomBytes(4).toString("hex").toUpperCase()}`;
+}
+
+export async function resolveBookingForPayment(bookingIdOrRef: string) {
+  const trimmed = bookingIdOrRef.trim();
+  if (!trimmed) {
+    throw new PaymentUserError("Please enter a booking reference or ID.", 400, "invalid_booking_ref");
+  }
+  const booking = mongoose.Types.ObjectId.isValid(trimmed)
+    ? await BookingModel.findById(trimmed)
+    : await BookingModel.findOne({ reference: trimmed.toUpperCase() });
+  if (!booking) {
+    throw new PaymentUserError("No booking was found for that reference or ID.", 404, "booking_not_found");
+  }
+  return booking;
 }
 
 export async function listPayments(query?: { bookingId?: string; limit?: number }) {
   await connectToDatabase();
   const filter: Record<string, unknown> = { recordStatus: "ACTIVE" };
-  if (query?.bookingId) filter.bookingId = query.bookingId;
+  if (query?.bookingId) {
+    const trimmed = query.bookingId.trim();
+    if (mongoose.Types.ObjectId.isValid(trimmed)) {
+      filter.bookingId = trimmed;
+    } else {
+      const booking = await BookingModel.findOne({ reference: trimmed.toUpperCase() }).select("_id").lean();
+      if (!booking) return [];
+      filter.bookingId = booking._id;
+    }
+  }
   const limit = Math.min(query?.limit ?? 100, 200);
   return PaymentModel.find(filter).sort({ createdAt: -1 }).limit(limit).lean();
 }
@@ -51,10 +87,14 @@ export async function recordPayment(input: {
   status?: PaymentStatus;
 }) {
   await connectToDatabase();
-  if (input.amountMinor <= 0) throw new Error("Amount must be positive.");
+  if (!Number.isInteger(input.amountMinor) || input.amountMinor <= 0) {
+    throw new PaymentUserError("Payment amount must be a positive whole number.");
+  }
+  const booking = await resolveBookingForPayment(input.bookingId);
+  const resolvedBookingId = String(booking._id);
   const row = await PaymentModel.create({
     reference: paymentRef(),
-    bookingId: input.bookingId,
+    bookingId: resolvedBookingId,
     amountMinor: input.amountMinor,
     currency: input.currency,
     method: input.method,
@@ -65,7 +105,7 @@ export async function recordPayment(input: {
     status: input.status ?? "PAID",
     recordStatus: "ACTIVE",
   });
-  await recalculateBookingPaymentStatus(input.bookingId);
+  await recalculateBookingPaymentStatus(resolvedBookingId);
   return row.toObject();
 }
 
@@ -76,8 +116,13 @@ export async function reversePayment(input: {
   receivedBy: string;
 }) {
   await connectToDatabase();
+  if (!mongoose.Types.ObjectId.isValid(input.paymentId)) {
+    throw new PaymentUserError("Invalid payment ID.", 400, "invalid_payment_id");
+  }
   const original = await PaymentModel.findById(input.paymentId);
-  if (!original || original.recordStatus !== "ACTIVE") throw new Error("Payment not found.");
+  if (!original || original.recordStatus !== "ACTIVE") {
+    throw new PaymentUserError("Payment not found.", 404, "payment_not_found");
+  }
   const reversal = await PaymentModel.create({
     reference: paymentRef(),
     bookingId: original.bookingId,

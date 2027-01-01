@@ -1,9 +1,9 @@
 .journey {
-  --j-ivory: var(--lh-ivory, #f7f4ed);
-  --j-forest: var(--lh-forest, #10271f);
-  --j-sand: var(--lh-sand, #d8c9ad);
-  --j-gold: var(--lh-gold, #ad9163);
-  --j-muted: #6c716c;
+  --j-ivory: var(--lh-ivory, #E7F1EC);
+  --j-forest: var(--lh-forest, #1F4D3A);
+  --j-sand: var(--lh-sand, #9FC3B2);
+  --j-gold: var(--lh-sage, #4F8F75);
+  --j-muted: var(--lh-text-muted, #1F4D3A);
   --j-display: clamp(2.65rem, 6.8vw, 5.4rem);
   --j-editorial: clamp(2.2rem, 5vw, 4.25rem);
   color: var(--j-forest);

@@ -34,9 +34,9 @@ type Readiness = {
 
 function ReadinessRow({ label, ok, detail }: { label: string; ok: boolean; detail?: string }) {
   return (
-    <li className="flex justify-between gap-4 border-b border-line py-2 last:border-0">
-      <span>{label}</span>
-      <span className={ok ? "text-emerald-700" : "text-amber-800"}>
+    <li className="flex min-w-0 items-start justify-between gap-4 border-b border-line py-2 last:border-0">
+      <span className="min-w-0">{label}</span>
+      <span className={`min-w-0 break-words text-right ${ok ? "text-emerald-700" : "text-amber-800"}`}>
         {ok ? "OK" : detail ?? "Pending"}
       </span>
     </li>
@@ -116,7 +116,7 @@ export function BookingSettingsPanel({
       {message ? <p className="text-muted">{message}</p> : null}
     </div>
     {readiness ? (
-      <div className="rounded-2xl border border-line bg-white p-5 text-sm">
+      <div className="min-w-0 rounded-2xl border border-line bg-white p-5 text-sm">
         <p className="font-medium">Release readiness</p>
         <ul className="mt-3">
           <ReadinessRow label="Database configured" ok={readiness.databaseConfigured} />
@@ -136,7 +136,7 @@ export function BookingSettingsPanel({
             ok={readiness.integrationTestEnvConfigured}
             detail={readiness.integrationTestEnvMessage || undefined}
           />
-          <ReadinessRow label="Concurrency tests verified" ok={readiness.mongoConcurrencyTestsVerified} detail="Set BOOKING_INTEGRATION_TESTS_VERIFIED=true after live run" />
+          <ReadinessRow label="Concurrency tests verified" ok={readiness.mongoConcurrencyTestsVerified} detail="Pending verification after live run" />
           <ReadinessRow label="Owner activation" ok={readiness.ownerActivationApproved} detail="Manual owner sign-off required" />
         </ul>
         <p className="mt-4 text-xs text-muted">

@@ -1,10 +1,19 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { MediaLibraryPanel } from "@/components/admin/media-library-panel";
 import { isCloudinaryConfigured, isDatabaseConfigured } from "@/config/env";
 import { listMediaAssets } from "@/server/services/media-asset-service";
 
-export default async function MediaLibraryPage() {
+export default function MediaLibraryPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+      <MediaLibraryPageContent />
+    </Suspense>
+  );
+}
+
+async function MediaLibraryPageContent() {
   await connection();
   const initialAssets =
     isDatabaseConfigured()

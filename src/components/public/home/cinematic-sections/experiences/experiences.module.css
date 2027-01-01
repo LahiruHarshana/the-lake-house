@@ -1,6 +1,8 @@
 .experiences {
-  background: var(--lh-background, #F4F3EE);
-  padding-block: clamp(2.5rem, 6vw, 6rem);
+  position: relative;
+  background: var(--lh-background, #E7F1EC);
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  overflow-x: clip;
 }
 
 .header {

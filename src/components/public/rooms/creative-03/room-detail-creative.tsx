@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { policies } from "@/content/property";
+import { splitParagraphs } from "@/lib/text";
 import type { PublishedRoom } from "@/types/published-room";
 import { roomDisplayImage, verifiedGalleryImages } from "@/lib/public-room-display";
 import { PropertyImage } from "@/components/public/home/sections/creative-02/property-image";
@@ -148,12 +149,25 @@ export function RoomDetailCreative({
 }
 
 function RoomDetailBody({ room }: { room: PublishedRoom }) {
+  const paragraphs = splitParagraphs(room.description);
+
   return (
     <div>
       <SectionLabel number="01" dot className="text-[var(--lh-text-muted)]">
         Room Overview
       </SectionLabel>
-      <p className="mt-5 text-[1.125rem] leading-[1.7] text-[var(--r-muted)]">{room.description}</p>
+      {paragraphs.length > 0 ? (
+        <div className="mt-5 space-y-4">
+          {paragraphs.map((paragraph, index) => (
+            <p
+              key={index}
+              className="whitespace-pre-line text-[1.125rem] leading-[1.7] text-[var(--r-muted)]"
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      ) : null}
       {room.facilities.length ? (
         <ul className="mt-8 grid gap-2.5 border-t border-[var(--r-border)] pt-8 text-sm sm:grid-cols-2">
           {room.facilities.map((facility) => (
@@ -174,13 +188,13 @@ function RoomDetailBody({ room }: { room: PublishedRoom }) {
 function RoomBookingAside({ room, bookingEngineActive }: { room: PublishedRoom; bookingEngineActive: boolean }) {
   return (
     <aside
-      className="rounded-[var(--lh-radius-card)] p-6 text-white md:p-8"
+      className="rounded-[var(--lh-radius-card)] border border-[#9FC3B2] p-6 text-[#022E24] md:p-8"
       style={{
         background:
-          "radial-gradient(ellipse 65% 75% at 92% 8%, rgba(154, 196, 94, 0.18), transparent 72%), linear-gradient(145deg, #1F3D2E 0%, #10291F 100%)",
+          "linear-gradient(145deg, #E7F1EC 0%, rgba(159, 195, 178, 0.42) 100%)",
       }}
     >
-      <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--lh-lime)]">
+      <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#4F8F75]">
         Stay Details
       </p>
       <dl className="mt-5 grid gap-4 text-sm">
@@ -193,12 +207,12 @@ function RoomBookingAside({ room, bookingEngineActive }: { room: PublishedRoom; 
         <PrimaryButton href={`/booking?room=${encodeURIComponent(room.slug)}`} variant="lime" className="w-full">
           {bookingEngineActive ? "Check availability" : "Request this stay"}
         </PrimaryButton>
-        <SecondaryButton href="/contact" variant="glass" className="w-full">
+        <SecondaryButton href="/contact" variant="outline" className="w-full">
           Contact the villa
         </SecondaryButton>
       </div>
       {!bookingEngineActive ? (
-        <p className="mt-4 text-xs leading-6 text-[rgba(255,255,255,0.72)]">
+        <p className="mt-4 text-xs leading-6 text-[#1F4D3A]">
           This form does not reserve a room or take payment. The villa confirms availability manually.
         </p>
       ) : null}

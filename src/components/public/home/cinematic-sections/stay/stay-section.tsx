@@ -1,19 +1,26 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { homeSections as defaultHomeSections } from "@/content/public-pages";
 import type { HomeSectionsContent } from "@/server/services/public-content-service";
 import type { PublishedRoom } from "@/types/published-room";
 import { roomDisplayImage } from "@/lib/public-room-display";
 import { PropertyImage } from "@/components/public/home/sections/creative-02/property-image";
 import type { PropertyPhotograph } from "@/content/property";
-import { EditorialHeading, MediaBadge, PrimaryButton, PublicContainer, SectionLabel } from "@/components/public/openbrief";
+import { EditorialHeading, PublicContainer } from "@/components/public/openbrief";
 import { cn } from "@/lib/cn";
-import { useReducedMotion } from "../motion/use-reduced-motion";
-import { useScopedGsap } from "../motion/use-scoped-gsap";
+import {
+  CinematicReveal,
+  CinematicSheen,
+  EASE_CINEMATIC,
+  useCinematicReducedMotion,
+} from "../motion/cinematic-motion";
 import styles from "./stay.module.css";
+
+const AUTOPLAY_INTERVAL_MS = 3800;
 
 const roomsOriginLabel =
   "Room names follow the official Lake House website. Atmosphere photographs are used until verified room images are assigned in the CMS.";
@@ -28,334 +35,319 @@ function asPhoto(image: ReturnType<typeof roomDisplayImage>): PropertyPhotograph
   return { src: image.src, alt: image.alt, caption: image.caption, category: "Rooms" };
 }
 
+/**
+ * "Beautiful Spaces. Peaceful Moments." — Auto-cycling architectural
+ * accordion showcase with Ken Burns camera motion & ambient light sweep.
+ */
 export function StaySection({ home = defaultHomeSections, rooms = [], roomsOrigin }: StayProps) {
   const rootRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useCinematicReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
-  const triggerBoundsRef = useRef<{ start: number; end: number } | null>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
 
-  useScopedGsap(
-    rootRef,
-    !reduced && rooms.length > 0,
-    ({ gsap, root }) => {
-      const card = root.querySelector<HTMLElement>("[data-stay-card]");
-      if (card) {
-        gsap.fromTo(
-          card,
-          { scale: 0.97, y: 24 },
-          {
-            scale: 1,
-            y: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: root,
-              start: "top 90%",
-              end: "top 35%",
-              scrub: 0.45,
-            },
-          },
-        );
-      }
+  const isPaused = isHovered || userPaused;
+  const safeIndex = rooms.length > 0 ? activeIndex % rooms.length : 0;
 
-      if (rooms.length <= 1) return;
-
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px) and (min-height: 640px)", () => {
-        const track = trackRef.current;
-        const layers = Array.from(root.querySelectorAll<HTMLElement>("[data-stay-layer]"));
-        const imgs = Array.from(root.querySelectorAll<HTMLElement>("[data-stay-img]"));
-        const progressBar = root.querySelector<HTMLElement>("[data-stay-progress]");
-        if (!track || layers.length < 2) return;
-
-        // Initial state: layer 0 visible, layers 1..n-1 clipped from bottom
-        layers.forEach((layer, i) => {
-          gsap.set(layer, {
-            clipPath: i === 0 ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)",
-            zIndex: i + 1,
-          });
-        });
-        imgs.forEach((img, i) => {
-          gsap.set(img, { scale: i === 0 ? 1 : 1.1 });
-        });
-
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: track,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 0.45,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              triggerBoundsRef.current = { start: self.start, end: self.end };
-              const nextIdx = Math.min(
-                rooms.length - 1,
-                Math.max(0, Math.round(self.progress * (rooms.length - 1))),
-              );
-              setActiveIndex(nextIdx);
-              if (progressBar) {
-                progressBar.style.transform = `scaleX(${Math.max(0.06, self.progress)})`;
-              }
-            },
-          },
-        });
-
-        const segment = 1 / (rooms.length - 1);
-        for (let i = 1; i < rooms.length; i++) {
-          const startAt = (i - 1) * segment;
-          const prevImg = imgs[i - 1];
-          const nextLayer = layers[i];
-          const nextImg = imgs[i];
-          if (prevImg) {
-            tl.to(prevImg, { scale: 1.06, yPercent: -4, duration: segment }, startAt);
-          }
-          if (nextLayer) {
-            tl.to(nextLayer, { clipPath: "inset(0% 0% 0% 0%)", duration: segment }, startAt);
-          }
-          if (nextImg) {
-            tl.to(nextImg, { scale: 1, duration: segment }, startAt);
-          }
-        }
-      });
-    },
-    [rooms.length],
-  );
-
-  const jumpToRoom = (index: number) => {
-    setActiveIndex(index);
-    const bounds = triggerBoundsRef.current;
-    if (!bounds || rooms.length <= 1 || reduced) return;
-    const progress = index / (rooms.length - 1);
-    const targetY = bounds.start + (bounds.end - bounds.start) * progress;
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-  };
-
-  const safeIndex = Math.min(activeIndex, Math.max(0, rooms.length - 1));
-  const activeRoom = rooms[safeIndex];
-  const activeImage = activeRoom ? roomDisplayImage(activeRoom) : null;
-  const usingMood = rooms.some((room) => !roomDisplayImage(room).verifiedRoomMedia);
+  // Continuous smooth auto-cycling across all rooms
+  useEffect(() => {
+    if (reduced || isPaused || rooms.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % rooms.length);
+    }, AUTOPLAY_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [reduced, isPaused, rooms.length]);
 
   return (
     <section
-      id="stay"
       ref={rootRef}
       className={styles.stay}
       data-journey-section="stay"
       aria-labelledby="stay-heading"
     >
       <PublicContainer>
-        <div className={styles.forestCard} data-stay-card="">
-          {/* Desktop Pinned/Sticky Scroll Track */}
+        <div className="mx-auto max-w-[1380px]">
+          {/* Centered Editorial Heading — Top-Down Reveal */}
+          <CinematicReveal
+            direction="down"
+            reduced={reduced}
+            amount={0.35}
+            className="flex flex-col items-center text-center"
+          >
+            <span className="mb-3 font-[family-name:var(--font-public-body)] text-[0.68rem] font-medium uppercase tracking-[0.24em] text-[#4F8F75]">
+              Suites &amp; Sanctuaries
+            </span>
+            <EditorialHeading
+              as="h2"
+              id="stay-heading"
+              size="h2"
+              text={home.stay.heading}
+              className="uppercase tracking-[0.04em] text-[#022E24]"
+            />
+            <motion.span
+              initial={reduced ? false : { scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.9, delay: 0.2, ease: EASE_CINEMATIC }}
+              className="mt-4 block h-px w-14 origin-center bg-[#4F8F75]"
+              aria-hidden="true"
+            />
+          </CinematicReveal>
+
           {rooms.length > 0 ? (
-            <div
-              ref={trackRef}
-              className={styles.desktopTrack}
-              style={{
-                minHeight: rooms.length > 1 && !reduced ? `${rooms.length * 64}vh` : "auto",
-              }}
-            >
-              <div className={styles.stickyStage}>
-                <div className={styles.header}>
-                  <div>
-                    <SectionLabel number="03" dot className="text-[rgba(255,255,255,0.72)]">
-                      {home.stay.eyebrow}
-                    </SectionLabel>
-                    <EditorialHeading
-                      as="h2"
-                      id="stay-heading"
-                      size="h2"
-                      text={home.stay.heading}
-                      className="mt-3 text-white"
-                    />
-                  </div>
-                  <div className={styles.headerRight}>
-                    <p className={styles.headerLead}>
-                      En-suite double rooms and a twin room overlooking the lake and courtyard.
-                    </p>
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                      <PrimaryButton href={home.stay.cta.href} variant="lime">
-                        {home.stay.cta.label}
-                      </PrimaryButton>
-                      {rooms.length > 1 ? (
-                        <div className={styles.progressWrap} aria-hidden="true">
-                          <span className={styles.progressCount}>
-                            {String(safeIndex + 1).padStart(2, "0")} / {String(rooms.length).padStart(2, "0")}
-                          </span>
-                          <div className={styles.progressTrack}>
-                            <span className={styles.progressFill} data-stay-progress="" />
-                          </div>
-                        </div>
-                      ) : null}
-                    </div>
-                  </div>
-                </div>
+            <>
+              {/* Desktop: Auto-Cycling Horizontal Architectural Accordion */}
+              <motion.div
+                data-stay-accordion=""
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+                onFocusCapture={() => setIsHovered(true)}
+                onBlurCapture={() => setIsHovered(false)}
+                initial={reduced ? false : { opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.85, ease: EASE_CINEMATIC }}
+                className="mt-11 hidden h-[560px] gap-3.5 lg:flex"
+              >
+                {rooms.map((room, index) => {
+                  const isActive = index === safeIndex;
+                  const img = roomDisplayImage(room);
+                  const numLabel = String(index + 1).padStart(2, "0");
 
-                <div className={styles.splitLayout}>
-                  {/* Left: Scrubbed Curtain-Wipe Photo Stage */}
-                  <div className={styles.mediaCol}>
-                    <div className={styles.mediaFrame}>
-                      {rooms.map((room, index) => {
-                        const img = roomDisplayImage(room);
-                        const isActive = index === safeIndex;
-                        return (
-                          <div
-                            key={room.slug}
-                            data-stay-layer=""
-                            className={cn(
-                              styles.photoLayer,
-                              reduced && isActive && styles.photoLayerStaticActive,
-                            )}
-                            aria-hidden={!isActive}
-                          >
-                            <div data-stay-img="" className={styles.photoInner}>
-                              <PropertyImage
-                                photo={asPhoto(img)}
-                                sizes="(min-width: 1024px) 44vw, 100vw"
-                                className="object-cover"
-                              />
-                            </div>
-                          </div>
-                        );
-                      })}
-                      <div className={styles.photoShade} />
-                      {activeRoom && activeImage ? (
-                        <div className={styles.photoFooter}>
-                          <MediaBadge>
-                            {String(safeIndex + 1).padStart(2, "0")} · {activeRoom.name}
-                          </MediaBadge>
-                          {!activeImage.verifiedRoomMedia ? (
-                            <p className={styles.moodNote}>Atmosphere photograph</p>
-                          ) : null}
-                        </div>
-                      ) : null}
-                    </div>
-                  </div>
-
-                  {/* Right: Interactive Numbered Room Index */}
-                  <div className={styles.listCol}>
-                    {rooms.map((room, index) => {
-                      const isActive = index === safeIndex;
-                      const num = String(index + 1).padStart(2, "0");
-                      return (
-                        <article
-                          key={room.slug}
-                          className={cn(styles.roomRow, isActive && styles.roomRowActive)}
+                  return (
+                    <div
+                      key={room.slug}
+                      onMouseEnter={() => setActiveIndex(index)}
+                      style={{
+                        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+                      }}
+                      className={cn(
+                        "group relative flex flex-col overflow-hidden rounded-[22px] ring-1 transition-[flex-grow,box-shadow,ring-color] duration-700",
+                        isActive
+                          ? "flex-[2.85] ring-[#4F8F75]/50 shadow-[0_28px_64px_-18px_rgba(2,46,36,0.28)]"
+                          : "flex-[0.8] cursor-pointer ring-[#022E24]/10 shadow-[0_12px_30px_-14px_rgba(2,46,36,0.12)]",
+                      )}
+                    >
+                      <div className="relative h-full w-full overflow-hidden bg-[#022E24]/10">
+                        {/* Image with Ken Burns Zoom when Active */}
+                        <motion.div
+                          animate={
+                            reduced
+                              ? undefined
+                              : isActive
+                                ? { scale: 1.07 }
+                                : { scale: 1 }
+                          }
+                          transition={{
+                            duration: isActive ? AUTOPLAY_INTERVAL_MS / 1000 + 0.5 : 0.8,
+                            ease: isActive ? "linear" : EASE_CINEMATIC,
+                          }}
+                          className="relative h-full w-full will-change-transform"
                         >
-                          <div className={styles.roomRowHeader}>
-                            <button
-                              type="button"
-                              className={styles.roomSelectBtn}
-                              onClick={() => jumpToRoom(index)}
-                              aria-pressed={isActive}
-                            >
-                              <span className={styles.roomNum}>{num}</span>
-                              <span className={styles.roomTitle}>{room.name}</span>
-                            </button>
-                            <Link
-                              href={`/rooms/${room.slug}`}
-                              className={styles.roomArrowSmall}
-                              aria-label={`View ${room.name}`}
-                            >
-                              <ArrowUpRight size={15} />
-                            </Link>
-                          </div>
-
-                          <div
+                          <PropertyImage
+                            photo={asPhoto(img)}
+                            sizes={isActive ? "48vw" : "18vw"}
                             className={cn(
-                              styles.roomExpand,
-                              isActive ? styles.roomExpandOpen : styles.roomExpandClosed,
+                              "object-cover transition-[filter] duration-700",
+                              isActive
+                                ? "saturate-100 brightness-100"
+                                : "saturate-[0.45] brightness-[0.92] group-hover:saturate-90 group-hover:brightness-100",
+                            )}
+                            loading="lazy"
+                          />
+                        </motion.div>
+
+                        {/* Ambient Light Sweep when Panel Expands */}
+                        {isActive && (
+                          <CinematicSheen
+                            triggerKey={`${room.slug}-${safeIndex}`}
+                            reduced={reduced}
+                          />
+                        )}
+
+                        {/* Top-Left Number Pill */}
+                        <div className="pointer-events-none absolute left-4 top-4 z-20">
+                          <span
+                            className={cn(
+                              "inline-flex items-center rounded-full border px-3 py-1 font-[family-name:var(--font-public-body)] text-[0.65rem] font-medium uppercase tracking-[0.16em] backdrop-blur-md transition-all duration-500",
+                              isActive
+                                ? "border-[#E7F1EC]/40 bg-[#E7F1EC] text-[#022E24]"
+                                : "border-[#E7F1EC]/25 bg-[#022E24]/45 text-[#E7F1EC]",
                             )}
                           >
-                            <div className={styles.roomExpandInner}>
-                              <p className={styles.roomSummary}>{room.summary}</p>
-                              <div className={styles.roomBottomBar}>
-                                <div className={styles.roomTags}>
-                                  <span>{room.bedConfiguration}</span>
-                                  <span>{room.bathroom}</span>
-                                  {room.viewType && room.viewType !== "Not published" ? (
-                                    <span>{room.viewType}</span>
-                                  ) : null}
-                                </div>
-                                <Link href={`/rooms/${room.slug}`} className={styles.roomTextLink}>
-                                  View room details →
+                            {numLabel}
+                          </span>
+                        </div>
+
+                        {/* Active Panel: Rich Gradient Scrim + Animated Editorial Content */}
+                        <AnimatePresence mode="wait">
+                          {isActive ? (
+                            <motion.div
+                              key={`content-${room.slug}`}
+                              initial={reduced ? false : { opacity: 0, y: 16 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                              transition={{ duration: 0.45, ease: EASE_CINEMATIC }}
+                              className="absolute inset-0 z-10 flex flex-col justify-end p-7 xl:p-9"
+                              style={{
+                                background:
+                                  "linear-gradient(to top, rgba(2, 46, 36, 0.92) 0%, rgba(2, 46, 36, 0.48) 48%, transparent 100%)",
+                              }}
+                            >
+                              <h3 className="font-[family-name:var(--font-public-display)] text-2xl font-medium uppercase tracking-[0.04em] text-[#E7F1EC] xl:text-[1.75rem]">
+                                {room.name}
+                              </h3>
+                              <p className="mt-2 line-clamp-2 max-w-md font-[family-name:var(--font-public-body)] text-sm leading-relaxed text-[#E7F1EC]/90">
+                                {room.summary}
+                              </p>
+
+                              <div className="mt-5 flex items-center justify-between gap-4">
+                                <Link
+                                  href={`/rooms/${room.slug}`}
+                                  className="group/btn inline-flex items-center gap-2 rounded-full bg-[#E7F1EC] px-5 py-2.5 font-[family-name:var(--font-public-body)] text-[0.7rem] font-medium uppercase tracking-[0.14em] !text-[#022E24] shadow-[0_8px_24px_rgba(2,46,36,0.25)] transition-all duration-300 hover:bg-[#9FC3B2]"
+                                >
+                                  <span>Explore More</span>
+                                  <ArrowUpRight
+                                    size={14}
+                                    aria-hidden="true"
+                                    className="transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                                  />
                                 </Link>
                               </div>
-                            </div>
-                          </div>
-                        </article>
+
+                              {/* Bottom Auto-Advance Progress Line */}
+                              <div className="mt-5 h-[2px] w-full overflow-hidden rounded-full bg-[#E7F1EC]/20">
+                                <motion.div
+                                  key={`stay-bar-${safeIndex}-${isPaused}`}
+                                  initial={{ scaleX: 0 }}
+                                  animate={{ scaleX: 1 }}
+                                  transition={{
+                                    duration:
+                                      isPaused || reduced ? 0.25 : AUTOPLAY_INTERVAL_MS / 1000,
+                                    ease: "linear",
+                                  }}
+                                  style={{ transformOrigin: "left" }}
+                                  className="h-full w-full rounded-full bg-[#E7F1EC]"
+                                />
+                              </div>
+                            </motion.div>
+                          ) : (
+                            /* Inactive Panel: Frosted Bottom Label + Click Trigger */
+                            <button
+                              type="button"
+                              onClick={() => setActiveIndex(index)}
+                              aria-label={`Inspect ${room.name}`}
+                              className="absolute inset-0 z-10 flex flex-col justify-end p-4 text-left"
+                              style={{
+                                background:
+                                  "linear-gradient(to top, rgba(2, 46, 36, 0.78) 0%, rgba(2, 46, 36, 0.15) 40%, transparent 100%)",
+                              }}
+                            >
+                              <span className="line-clamp-2 font-[family-name:var(--font-public-display)] text-sm font-medium uppercase tracking-[0.04em] text-[#E7F1EC]/95">
+                                {room.name}
+                              </span>
+                            </button>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </div>
+                  );
+                })}
+              </motion.div>
+
+              {/* Desktop Cycle Controls */}
+              {rooms.length > 1 && (
+                <div className="mt-6 hidden items-center justify-center gap-3 lg:flex">
+                  {!reduced && (
+                    <button
+                      type="button"
+                      onClick={() => setUserPaused((p) => !p)}
+                      aria-label={userPaused ? "Resume room showcase" : "Pause room showcase"}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#022E24]/20 text-[#022E24] transition-colors hover:bg-[#022E24] hover:text-[#E7F1EC]"
+                    >
+                      {userPaused ? (
+                        <Play size={12} aria-hidden="true" className="translate-x-[0.5px]" />
+                      ) : (
+                        <Pause size={12} aria-hidden="true" />
+                      )}
+                    </button>
+                  )}
+                  <div className="flex items-center gap-1.5" aria-label="Room showcase slides">
+                    {rooms.map((room, idx) => {
+                      const isActive = idx === safeIndex;
+                      return (
+                        <button
+                          key={room.slug}
+                          type="button"
+                          aria-label={`Show ${room.name}`}
+                          onClick={() => setActiveIndex(idx)}
+                          className={`h-1.5 rounded-full transition-all duration-500 ${
+                            isActive
+                              ? "w-8 bg-[#022E24]"
+                              : "w-1.5 bg-[#4F8F75]/40 hover:bg-[#022E24]/60"
+                          }`}
+                        />
                       );
                     })}
                   </div>
                 </div>
-              </div>
-            </div>
-          ) : (
-            <div className={styles.emptyState}>
-              <p>Published room types will appear here once configured in the villa CMS.</p>
-              <PrimaryButton href="/contact" variant="lime" className="mt-4">
-                Enquire Directly
-              </PrimaryButton>
-            </div>
-          )}
+              )}
 
-          {/* Mobile Horizontal Snap Carousel */}
-          {rooms.length > 0 ? (
-            <div className={styles.mobileSection}>
-              <div className={styles.mobileHeader}>
-                <SectionLabel number="03" dot className="text-[rgba(255,255,255,0.72)]">
-                  {home.stay.eyebrow}
-                </SectionLabel>
-                <EditorialHeading
-                  as="h2"
-                  size="h2"
-                  text={home.stay.heading}
-                  className="mt-3 text-white"
-                />
-                <p className={`${styles.headerLead} mt-3`}>
-                  En-suite double rooms and a twin room overlooking the lake and courtyard.
-                </p>
-                <PrimaryButton href={home.stay.cta.href} variant="lime" className="mt-5">
-                  {home.stay.cta.label}
-                </PrimaryButton>
-              </div>
-
-              <div className={styles.mobileRail}>
-                {rooms.map((room, index) => {
+              {/* Mobile / Tablet: Modern Rounded Cards */}
+              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:hidden">
+                {rooms.map((room, idx) => {
                   const img = roomDisplayImage(room);
-                  const num = String(index + 1).padStart(2, "0");
                   return (
-                    <article key={room.slug} className={styles.mobileCard}>
-                      <div className={styles.mobileCardMedia}>
+                    <motion.article
+                      key={room.slug}
+                      initial={reduced ? false : { opacity: 0, y: 24 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{
+                        duration: 0.7,
+                        delay: reduced ? 0 : idx * 0.08,
+                        ease: EASE_CINEMATIC,
+                      }}
+                      className="flex flex-col overflow-hidden rounded-2xl border border-[#9FC3B2]/60 bg-[#E7F1EC] shadow-[0_14px_34px_-16px_rgba(2,46,36,0.14)]"
+                    >
+                      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#9FC3B2]/25">
                         <PropertyImage
                           photo={asPhoto(img)}
-                          sizes="84vw"
+                          sizes="(min-width: 640px) 48vw, 100vw"
                           className="object-cover"
+                          loading="lazy"
                         />
-                        <div className={styles.photoShade} />
-                        <div className={styles.photoFooter}>
-                          <MediaBadge>{num}</MediaBadge>
-                        </div>
                       </div>
-                      <div className={styles.mobileCardBody}>
-                        <h3 className={styles.mobileCardTitle}>{room.name}</h3>
-                        <p className={styles.roomSummary}>{room.summary}</p>
-                        <Link href={`/rooms/${room.slug}`} className={styles.roomLink}>
-                          <span>View Room</span>
-                          <span className={styles.roomLinkArrow} aria-hidden="true">
-                            <ArrowUpRight size={14} />
-                          </span>
+                      <div className="flex flex-1 flex-col justify-between p-5">
+                        <div>
+                          <h3 className="font-[family-name:var(--font-public-display)] text-xl font-medium uppercase tracking-[0.03em] text-[#022E24]">
+                            {room.name}
+                          </h3>
+                          <p className="mt-2 text-sm leading-relaxed text-[#1F4D3A]">
+                            {room.summary}
+                          </p>
+                        </div>
+                        <Link
+                          href={`/rooms/${room.slug}`}
+                          className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[#022E24] px-4 py-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] !text-[#E7F1EC] transition-colors hover:bg-[#1F4D3A]"
+                        >
+                          <span>Explore More</span>
+                          <ArrowUpRight size={13} aria-hidden="true" />
                         </Link>
                       </div>
-                    </article>
+                    </motion.article>
                   );
                 })}
               </div>
-            </div>
-          ) : null}
+            </>
+          ) : (
+            <p className="mt-8 text-center text-sm text-[#1F4D3A]">
+              Room descriptions and availability are confirmed directly with the villa.
+            </p>
+          )}
 
-          {usingMood || roomsOrigin === "official-website" ? (
-            <p className={styles.originNote}>{roomsOriginLabel}</p>
+          {roomsOrigin === "official-website" ? (
+            <p className="mt-6 text-center text-xs text-[#4F8F75]">{roomsOriginLabel}</p>
           ) : null}
         </div>
       </PublicContainer>

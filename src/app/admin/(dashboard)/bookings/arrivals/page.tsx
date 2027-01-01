@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/admin-heading";
@@ -7,7 +8,15 @@ import { connectToDatabase } from "@/server/db/mongoose";
 import { BookingModel } from "@/server/models/hospitality";
 import { propertyDateStamp } from "@/lib/stay-dates";
 
-export default async function ArrivalsPage() {
+export default function ArrivalsPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+      <ArrivalsPageContent />
+    </Suspense>
+  );
+}
+
+async function ArrivalsPageContent() {
   await connection();
   const today = propertyDateStamp();
   if (!isDatabaseConfigured()) {

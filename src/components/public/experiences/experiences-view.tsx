@@ -232,22 +232,22 @@ export function ExperiencesView({
       <section className="py-12 md:py-20">
         <PublicContainer>
           <div
-            className="rounded-[var(--lh-radius-media)] p-6 text-white md:p-12 lg:p-16"
+            className="rounded-[var(--lh-radius-media)] border border-[#9FC3B2] p-6 text-[#022E24] md:p-12 lg:p-16"
             style={{
               background:
-                "radial-gradient(ellipse 52% 80% at 92% 8%, rgba(154,196,94,0.18), transparent 76%), linear-gradient(135deg, #1D3D30 0%, #10291F 100%)",
+                "linear-gradient(135deg, #E7F1EC 0%, rgba(159, 195, 178, 0.42) 100%)",
             }}
           >
             <div className="grid gap-10 lg:grid-cols-[5fr_7fr]">
               <div>
-                <SectionLabel number="03" dot className="text-[rgba(255,255,255,0.72)]">
+                <SectionLabel number="03" dot className="text-[#1F4D3A]">
                   Nearby · Not Operated by Villa
                 </SectionLabel>
                 <EditorialHeading
                   as="h2"
                   size="h2"
                   text="Southern Sri Lanka around Koggala."
-                  className="mt-4 text-white"
+                  className="mt-4 text-[#022E24]"
                 />
                 <div className="mt-8">
                   <PrimaryButton href="/contact" variant="lime">
@@ -259,13 +259,13 @@ export function ExperiencesView({
               <div className="flex flex-col justify-center">
                 {nearbyNotes.map((note, idx) => (
                   <div
-                    key={note}
-                    className="border-t border-[rgba(255,255,255,0.14)] py-6 first:border-t-0 first:pt-0"
+                    key={`${note}-${idx}`}
+                    className="border-t border-[#9FC3B2] py-6 first:border-t-0 first:pt-0"
                   >
-                    <p className="text-xs font-medium tracking-[0.08em] text-[var(--lh-lime)]">
+                    <p className="text-xs font-medium tracking-[0.08em] text-[#4F8F75]">
                       {String(idx + 1).padStart(2, "0")}
                     </p>
-                    <p className="mt-2 text-base leading-relaxed text-[rgba(255,255,255,0.84)] md:text-lg">
+                    <p className="mt-2 text-base leading-relaxed text-[#1F4D3A] md:text-lg">
                       {note}
                     </p>
                   </div>

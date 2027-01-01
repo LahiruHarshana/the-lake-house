@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,7 +9,15 @@ import { resolveMediaAssetsMap } from "@/server/services/public-content-service"
 
 type Params = { params: Promise<{ id: string }> };
 
-export default async function PreviewBlogPostPage({ params }: Params) {
+export default function PreviewBlogPostPage(props: Parameters<typeof PreviewBlogPostPageContent>[0]) {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+      <PreviewBlogPostPageContent {...props} />
+    </Suspense>
+  );
+}
+
+async function PreviewBlogPostPageContent({ params }: Params) {
   await connection();
   const { id } = await params;
   const post = await getAdminBlogPostById(id);

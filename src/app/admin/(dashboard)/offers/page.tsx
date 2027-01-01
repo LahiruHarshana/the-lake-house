@@ -1,9 +1,18 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { listAdminOffers } from "@/server/services/offer-admin-service";
 
-export default async function AdminOffersPage() {
+export default function AdminOffersPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+      <AdminOffersPageContent />
+    </Suspense>
+  );
+}
+
+async function AdminOffersPageContent() {
   await connection();
   const offers = await listAdminOffers();
 

@@ -23,7 +23,7 @@ export function GalleryGridFallback() {
 function MotionlessTile({ aspectWide }: { aspectWide: boolean }) {
   return (
     <div className={`${styles.galleryTile} ${aspectWide ? styles.galleryTileAspectWide : styles.galleryTileAspectTall}`}>
-      <div className="h-full w-full bg-gradient-to-br from-[#ebe6da] to-[#f4f0e7]" />
+      <div className="h-full w-full bg-gradient-to-br from-[#9FC3B2]/30 to-[#E7F1EC]" />
     </div>
   );
 }

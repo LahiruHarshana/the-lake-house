@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import Link from "next/link";
+import { Suspense } from "react";
 import { AdminHeading } from "@/components/admin/admin-heading";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { isDatabaseConfigured } from "@/config/env";
@@ -7,7 +8,15 @@ import { formatMinorUnits } from "@/lib/money";
 import type { SupportedCurrency } from "@/lib/money";
 import { listBookings } from "@/server/services/booking-service";
 
-export default async function BookingsPage() {
+export default function BookingsPage() {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading bookings…</p>}>
+      <BookingsContent />
+    </Suspense>
+  );
+}
+
+async function BookingsContent() {
   await connection();
   const data = isDatabaseConfigured()
     ? await listBookings({ limit: 40 })
@@ -19,7 +28,7 @@ export default async function BookingsPage() {
         title="Bookings"
         description="Pending requests and confirmed reservations. Pending items do not hold inventory."
         actions={
-          <Link href="/admin/bookings/new" className="btn btn-primary">
+          <Link href="/admin/bookings/new" className="btn btn-forest">
             New booking
           </Link>
         }

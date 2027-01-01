@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { AdminHeading } from "@/components/admin/admin-heading";
@@ -6,7 +7,15 @@ import { getPageById } from "@/server/services/page-cms-service";
 
 type Params = { params: Promise<{ id: string }> };
 
-export default async function WebsitePageEditor({ params }: Params) {
+export default function WebsitePageEditor(props: Parameters<typeof WebsitePageEditorContent>[0]) {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Loading…</p>}>
+      <WebsitePageEditorContent {...props} />
+    </Suspense>
+  );
+}
+
+async function WebsitePageEditorContent({ params }: Params) {
   await connection();
   const { id } = await params;
   const page = await getPageById(id);

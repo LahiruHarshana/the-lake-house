@@ -11,6 +11,7 @@ import {
   HomeStorySection,
   HomeWelcomeSection,
 } from "@/components/public/home/sections/home-sections";
+import { HomeReviewsSection } from "@/components/public/home/cinematic-sections";
 import { listApprovedReviews, listPublicRooms } from "@/server/services/content-service";
 import { HomeBelowHeroShell } from "@/components/public/creative-05/home-below-hero-shell";
 import { getHomeSectionsContent } from "@/server/services/public-content-service";
@@ -19,7 +20,8 @@ import { listPublicAmenitiesState } from "@/server/services/amenity-service";
 import { getPublishedDiningState } from "@/server/services/dining-admin-service";
 import { listPublishedExperiencesState } from "@/server/services/experience-admin-service";
 import { listPublicGalleryPhotographsState } from "@/server/services/gallery-admin-service";
-import { onPropertyExperiences } from "@/content/property";
+import { localPhotographs, nearbyNotes, onPropertyExperiences } from "@/content/property";
+import { partitionPublishedExperiences } from "@/lib/experiences";
 import type { HomeExperience } from "@/components/public/home/cinematic-sections";
 
 export async function HomePageBelowHero() {
@@ -52,16 +54,15 @@ export async function HomePageBelowHero() {
       : Promise.resolve({ totalCount: 0, items: [] }),
   ]);
 
-  const propertyPublished = experienceState.items.filter(
-    (item) => item.providedByProperty !== false && item.image,
-  );
+  const { propertyOperated: propertyPublished, nearbyAttractions: nearbyPublished } =
+    partitionPublishedExperiences(experienceState.items);
   const experiences: HomeExperience[] =
-    experienceState.totalCount > 0
-      ? propertyPublished.map((item) => ({
+    propertyPublished.length > 0
+      ? propertyPublished.map((item, idx) => ({
           title: item.title,
-          text: item.text,
+          text: item.text || item.summary || "",
           href: item.externalUrl || "/experiences",
-          image: item.image!,
+          image: item.image ?? onPropertyExperiences[idx % onPropertyExperiences.length]?.image ?? localPhotographs.lakeBoat,
         }))
       : onPropertyExperiences.map((item) => ({
           title: item.title,
@@ -69,6 +70,10 @@ export async function HomePageBelowHero() {
           href: "/experiences",
           image: item.image,
         }));
+  const resolvedNearbyNotes =
+    nearbyPublished.length > 0
+      ? nearbyPublished.map((item) => item.title)
+      : nearbyNotes;
 
   const showDining = diningState.totalCount === 0 || Boolean(diningState.dining);
 
@@ -90,39 +95,7 @@ export async function HomePageBelowHero() {
         home={home}
         photographs={galleryState.totalCount > 0 ? galleryState.items : undefined}
       />
-      <HomeLocationSection home={home} />
+      <HomeLocationSection home={home} nearbyNotes={resolvedNearbyNotes} />
     </HomeBelowHeroShell>
-  );
-}
-
-type ReviewRow = Awaited<ReturnType<typeof listApprovedReviews>>[number];
-
-function HomeReviewsSection({ reviews }: { reviews: ReviewRow[] }) {
-  return (
-    <section className="public-section bg-[var(--lh-background)] py-16 text-[var(--lh-text)] md:py-24">
-      <div className="mx-auto max-w-[var(--lh-max-w)] px-[var(--lh-gutter)]">
-        <p className="text-[0.75rem] font-medium uppercase tracking-[0.08em] text-[var(--lh-text-muted)]">
-          Guest notes
-        </p>
-        <h2 className="mt-3 text-[clamp(2.125rem,1.4rem+2.4vw,3.5rem)] font-medium leading-[1.04] tracking-[-0.04em]">
-          From the <em className="font-[family-name:var(--font-public-serif)] font-normal italic">house.</em>
-        </h2>
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          {reviews.map((review) => (
-            <article
-              key={review.id}
-              className="rounded-[var(--lh-radius-card)] bg-[var(--lh-surface-soft)] p-6 md:p-8"
-            >
-              <p className="text-[1.05rem] leading-[1.6] text-[var(--lh-text)]">{review.body}</p>
-              <p className="mt-5 border-t border-[var(--lh-border)] pt-4 text-sm text-[var(--lh-text-muted)]">
-                {review.guestName} · {review.source}
-                {review.publishedOn ? ` · ${review.publishedOn}` : ""}
-                {review.rating ? ` · ${review.rating}/5` : ""}
-              </p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
   );
 }

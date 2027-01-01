@@ -13,6 +13,13 @@ export const bookingStatuses = [
 ] as const;
 export const bookingConfirmationModes = ["MANUAL", "AUTOMATIC"] as const;
 export const bookingPaymentMethods = ["PAY_AT_PROPERTY"] as const;
+export const recordedPaymentMethods = [
+  "CASH",
+  "BANK_TRANSFER",
+  "CARD_AT_PROPERTY",
+  "ONLINE_TRANSFER",
+  "OTHER",
+] as const;
 export const bookingRoomAllocationStatuses = ["REQUESTED", "ASSIGNED", "RELEASED"] as const;
 export const paymentStatuses = [
   "UNPAID",
