@@ -75,6 +75,10 @@ describe("CMS default pages auto-seeding", () => {
 
     const pages = await listPages();
     expect(createMock).toHaveBeenCalledTimes(buildDefaultCmsPageDefinitions().length);
+    const firstCallDoc = createMock.mock.calls[0]?.[0] as {
+      draftSections: Array<{ type: string; content?: { key?: string } }>;
+    };
+    expect(firstCallDoc.draftSections[0]?.content?.key).toBe("hero");
     expect(pages.map((p) => p.slug)).toContain("home");
   });
 });

@@ -65,11 +65,14 @@ export async function ensurePageRecord(input: {
   await connectToDatabase();
   const existing = await PageModel.findOne({ slug: input.slug });
   if (existing) return serializePage(existing.toObject());
+  const storedSections = input.draftSections.map((section) =>
+    "content" in section && section.content ? section : toStoredSection(section),
+  );
   const created = await PageModel.create({
     title: input.title,
     slug: input.slug,
-    draftSections: input.draftSections,
-    sections: input.draftSections,
+    draftSections: storedSections,
+    sections: storedSections,
     seoTitle: input.seoTitle ?? "",
     seoDescription: input.seoDescription ?? "",
     publicationStatus: "DRAFT",
