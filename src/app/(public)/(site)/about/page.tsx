@@ -6,6 +6,7 @@ import { propertyProfile } from "@/content/property";
 import { createPublicMetadata } from "@/lib/public-metadata";
 import { resolveMediaAssetsMap } from "@/server/services/public-content-service";
 import { resolvePublicPage } from "@/server/services/public-page-service";
+import { getPublicSiteSettings } from "@/server/services/settings-service";
 
 export const metadata: Metadata = createPublicMetadata({
   title: "About",
@@ -14,7 +15,7 @@ export const metadata: Metadata = createPublicMetadata({
 });
 
 async function AboutCmsContent() {
-  const resolution = await resolvePublicPage("about");
+  const [resolution, settings] = await Promise.all([resolvePublicPage("about"), getPublicSiteSettings()]);
 
   if (resolution.kind === "unpublished") {
     return (
@@ -38,10 +39,10 @@ async function AboutCmsContent() {
     const mediaMap = await resolveMediaAssetsMap(mediaIds);
     const mediaById = Object.fromEntries(mediaMap.entries());
 
-    return <AboutPageView sections={resolution.sections} mediaById={mediaById} />;
+    return <AboutPageView sections={resolution.sections} mediaById={mediaById} settings={settings} />;
   }
 
-  return <AboutPageView />;
+  return <AboutPageView settings={settings} />;
 }
 
 export default function AboutPage() {

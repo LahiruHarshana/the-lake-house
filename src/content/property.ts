@@ -348,5 +348,7 @@ export const navigation = [
   { href: "/experiences", label: "Experiences" },
   { href: "/dining", label: "Dining" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/offers", label: "Offers" },
+  { href: "/blog", label: "Journal" },
   { href: "/contact", label: "Contact" },
 ] as const;

@@ -14,6 +14,7 @@ import { homeSections as defaultHomeSections } from "@/content/public-pages";
 import type { HomeSectionsContent } from "@/server/services/public-content-service";
 import { PropertyImage } from "@/components/public/home/sections/creative-02/property-image";
 import { EditorialHeading, PublicContainer } from "@/components/public/openbrief";
+import { splitParagraphs } from "@/lib/text";
 import type { PublishedDiningContent } from "@/server/services/dining-admin-service";
 import { cinematicPhotos } from "../shared/media-plan";
 import {
@@ -97,6 +98,7 @@ export function DiningSection({
 
   const heading = dining?.title || home.dining.heading;
   const body = dining?.description || home.dining.body;
+  const paragraphs = splitParagraphs(body);
   const ctaLabel = dining?.enquiryCtaLabel || "Explore Dining";
   const ctaHref = dining?.enquiryCtaHref || "/dining";
 
@@ -134,9 +136,18 @@ export function DiningSection({
               className="uppercase tracking-[0.03em] text-[#022E24]"
             />
 
-            <p className="mt-6 font-[family-name:var(--font-public-body)] text-base leading-[1.72] text-[#1F4D3A] md:text-[1.0625rem]">
-              {body}
-            </p>
+            {paragraphs.length > 0 ? (
+              <div className="mt-6 space-y-3">
+                {paragraphs.map((paragraph, index) => (
+                  <p
+                    key={index}
+                    className="whitespace-pre-line font-[family-name:var(--font-public-body)] text-base leading-[1.72] text-[#1F4D3A] md:text-[1.0625rem]"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            ) : null}
 
             {/* Staggered Culinary Highlight Pills */}
             <div className="mt-6 flex flex-wrap gap-2">

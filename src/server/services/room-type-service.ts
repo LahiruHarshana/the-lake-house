@@ -118,6 +118,9 @@ export async function updateRoomType(id: string, input: RoomTypeInput, actorId: 
   existing.revision = (existing.revision ?? 1) + 1;
   await existing.save();
   await syncRoomTypeMediaReferences(id, mediaPayload(beforeDraft), mediaPayload(nextDraft));
+  if (existing.publicationStatus === "PUBLISHED") {
+    return publishRoomType(id, actorId);
+  }
   const units = await RoomModel.countDocuments({ roomTypeId: existing._id, archivedAt: null });
   return serializeRoomTypeFull(existing.toObject(), units);
 }
@@ -272,7 +275,7 @@ function serializeRoomTypeList(item: RoomLean, physicalUnits: number) {
     physicalUnits,
     revision: item.revision ?? 1,
     hasUnpublishedChanges: Boolean(item.hasUnpublishedChanges),
-    updatedAt: item.updatedAt,
+    updatedAt: item.updatedAt ? new Date(item.updatedAt).toISOString() : null,
   };
 }
 

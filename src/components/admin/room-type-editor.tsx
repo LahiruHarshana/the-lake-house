@@ -132,12 +132,18 @@ export function RoomTypeEditor({ room, amenities }: { room?: RoomDetail; ameniti
       toast.error(data?.error?.message ?? "Room could not be saved.");
       return false;
     }
-    toast.success("Room saved.");
+    toast.success(form.publicationStatus === "PUBLISHED" ? "Room saved and published." : "Room saved.");
     setDirty(false);
     if (!form.id) {
       router.push(`/admin/rooms/${data.data.id}/edit`);
     } else {
-      setForm((current) => ({ ...current, bedConfigurations, revision: data.data.revision }));
+      setForm((current) => ({
+        ...current,
+        bedConfigurations,
+        revision: data.data.revision,
+        publicationStatus: data.data.publicationStatus ?? current.publicationStatus,
+        hasUnpublishedChanges: Boolean(data.data.hasUnpublishedChanges),
+      }));
       router.refresh();
     }
     return true;
@@ -253,6 +259,11 @@ export function RoomTypeEditor({ room, amenities }: { room?: RoomDetail; ameniti
         <button type="button" className="btn btn-forest" disabled={busy} onClick={() => void save()}>
           Save changes
         </button>
+        {form.id ? (
+          <button type="button" className="btn btn-line" disabled={busy} onClick={() => void setStatus("PUBLISHED")}>
+            Publish
+          </button>
+        ) : null}
         {form.id ? (
           <a className="btn btn-line" href={`/admin/rooms/${form.id}/preview`} target="_blank" rel="noreferrer">
             Preview draft

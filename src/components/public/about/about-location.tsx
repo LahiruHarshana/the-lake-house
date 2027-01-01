@@ -2,11 +2,14 @@
 
 import { useRef } from "react";
 import { localPhotographs, propertyProfile } from "@/content/property";
+import { buildPublicSiteSettingsDto, type PublicSiteSettingsDto } from "@/lib/public-site-settings";
 import { PropertyImage } from "@/components/public/home/sections/creative-02/property-image";
 import { useScopedGsap } from "@/components/public/home/cinematic-sections/motion/use-scoped-gsap";
 import { EditorialHeading, PrimaryButton } from "@/components/public/openbrief";
 import { useAboutReducedMotion } from "./about-motion";
 import styles from "./about.module.css";
+
+const defaultSettings = buildPublicSiteSettingsDto(null, null);
 
 export function AboutLocation({
   eyebrow = "(06) The Location",
@@ -14,8 +17,9 @@ export function AboutLocation({
   emphasis,
   description = propertyProfile.support,
   ctaLabel = "Get Directions",
-  ctaHref = propertyProfile.mapHref,
+  ctaHref,
   photoOverride,
+  settings = defaultSettings,
 }: {
   eyebrow?: string;
   heading?: string;
@@ -24,7 +28,9 @@ export function AboutLocation({
   ctaLabel?: string;
   ctaHref?: string;
   photoOverride?: { url: string; alt: string };
+  settings?: PublicSiteSettingsDto;
 } = {}) {
+  const directionsHref = ctaHref || settings.mapsUrl || propertyProfile.mapHref;
   const rootRef = useRef<HTMLElement>(null);
   const reduced = useAboutReducedMotion();
   const photo = photoOverride
@@ -102,23 +108,21 @@ export function AboutLocation({
             </div>
 
             <div className="border-t border-[var(--lh-border)] pt-5">
-              <p className="text-sm font-medium text-[var(--lh-ink)]">
-                {propertyProfile.address.streetAddress}
-                <br />
-                {propertyProfile.address.locality}, {propertyProfile.address.region}, {propertyProfile.address.country}
+              <p className="whitespace-pre-line text-sm font-medium text-[var(--lh-ink)]">
+                {settings.address}
               </p>
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[var(--lh-text-muted)]">
-                {propertyProfile.phones.map((phone) => (
+                {settings.phones.map((phone) => (
                   <a key={phone.href} href={phone.href} className="hover:text-[var(--lh-ink)]">
                     {phone.display} ({phone.label})
                   </a>
                 ))}
-                <a href={`mailto:${propertyProfile.email}`} className="hover:text-[var(--lh-ink)]">
-                  {propertyProfile.email}
+                <a href={`mailto:${settings.contactEmail}`} className="hover:text-[var(--lh-ink)]">
+                  {settings.contactEmail}
                 </a>
               </div>
               <div className="mt-6">
-                <PrimaryButton href={ctaHref} variant="dark">
+                <PrimaryButton href={directionsHref} variant="dark">
                   {ctaLabel}
                 </PrimaryButton>
               </div>

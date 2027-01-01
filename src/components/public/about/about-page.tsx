@@ -1,5 +1,6 @@
 import type { CmsSectionInput } from "@/features/cms/sections";
 import { propertyProfile } from "@/content/property";
+import type { PublicSiteSettingsDto } from "@/lib/public-site-settings";
 import type { ResolvedMediaRef } from "@/server/services/public-content-service";
 import styles from "./about.module.css";
 import { AboutIntro } from "./about-intro";
@@ -19,6 +20,7 @@ export type AboutPageProps = {
   storyText?: string;
   sections?: CmsSectionInput[];
   mediaById?: Record<string, ResolvedMediaRef>;
+  settings?: PublicSiteSettingsDto;
 };
 
 export function AboutPageView({
@@ -29,6 +31,7 @@ export function AboutPageView({
   storyText = `${propertyProfile.positioning} ${propertyProfile.support}`,
   sections,
   mediaById = {},
+  settings,
 }: AboutPageProps) {
   if (!sections || sections.length === 0) {
     return (
@@ -40,7 +43,7 @@ export function AboutPageView({
         <AboutStickyDiscovery />
         <AboutPeople />
         <AboutPhilosophy />
-        <AboutLocation />
+        <AboutLocation settings={settings} />
       </div>
     );
   }
@@ -154,6 +157,7 @@ export function AboutPageView({
           ctaLabel={location?.primaryCta?.label}
           ctaHref={location?.primaryCta?.href}
           photoOverride={location?.mediaId ? mediaById[location.mediaId] : undefined}
+          settings={settings}
         />
       ) : null}
     </div>

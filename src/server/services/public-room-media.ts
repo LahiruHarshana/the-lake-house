@@ -22,8 +22,9 @@ function assetFromUnknown(value: unknown): PublicRoomImage | null {
 }
 
 async function loadAsset(id: string | null | undefined) {
-  if (!id || !mongoose.Types.ObjectId.isValid(id)) return null;
-  const asset = await MediaAssetModel.findById(id).lean();
+  const mediaId = id ? String(id) : "";
+  if (!mediaId || !mongoose.Types.ObjectId.isValid(mediaId)) return null;
+  const asset = await MediaAssetModel.findById(mediaId).lean();
   return assetFromUnknown(asset);
 }
 

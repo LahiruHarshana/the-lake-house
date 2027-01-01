@@ -4,6 +4,15 @@ import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import { isSafeHref } from "@/lib/slug";
 import { navigation as fallbackNavigation } from "@/content/property";
+import {
+  JOURNAL_NAV_HREF,
+  JOURNAL_NAV_LABEL,
+  OFFERS_NAV_HREF,
+  OFFERS_NAV_LABEL,
+  ensureRequiredPublicNavItems,
+  isJournalHref,
+  isOffersHref,
+} from "@/lib/public-navigation";
 import { isDatabaseConfigured } from "@/config/env";
 import { connectToDatabase } from "@/server/db/mongoose";
 import { NavigationModel } from "@/server/models";
@@ -28,22 +37,64 @@ function fallbackHeaderNav(): PublicNavItem[] {
   return fallbackNavigation.map((item) => ({ label: item.label, href: item.href }));
 }
 
-export async function getAdminNavigation() {
+function defaultNavigationItems() {
+  return fallbackNavigation.map((item, index) => ({
+    label: item.label,
+    href: item.href,
+    visible: true,
+    sortOrder: index,
+    placement: "HEADER" as const,
+    openInNewTab: false,
+  }));
+}
+
+function requiredNavDoc(label: string, href: string, sortOrder: number): NavigationItemDoc {
+  return {
+    label,
+    href,
+    visible: true,
+    sortOrder,
+    placement: "HEADER",
+    openInNewTab: false,
+  };
+}
+
+function withRequiredNavDocs(items: NavigationItemDoc[]): NavigationItemDoc[] {
+  return ensureRequiredPublicNavItems(
+    items,
+    () => requiredNavDoc(JOURNAL_NAV_LABEL, JOURNAL_NAV_HREF, items.length),
+    () => requiredNavDoc(OFFERS_NAV_LABEL, OFFERS_NAV_HREF, items.length),
+  ).map((item, index) => ({
+    ...item,
+    sortOrder: index,
+  }));
+}
+
+function missingRequiredNavItem(items: NavigationItemDoc[]) {
+  return !items.some((item) => isJournalHref(item.href)) || !items.some((item) => isOffersHref(item.href));
+}
+
+const loadPrimaryNavigation = cache(async () => {
   await connectToDatabase();
   let doc = await NavigationModel.findOne({ key: PRIMARY_KEY });
   if (!doc) {
     doc = await NavigationModel.create({
       key: PRIMARY_KEY,
-      items: fallbackNavigation.map((item, index) => ({
-        label: item.label,
-        href: item.href,
-        visible: true,
-        sortOrder: index,
-        placement: "HEADER",
-        openInNewTab: false,
-      })),
+      items: defaultNavigationItems(),
     });
+    return doc;
   }
+
+  const items = (doc.items as NavigationItemDoc[]) ?? [];
+  if (items.length > 0 && missingRequiredNavItem(items)) {
+    doc.items = withRequiredNavDocs(items);
+    await doc.save();
+  }
+  return doc;
+});
+
+export async function getAdminNavigation() {
+  const doc = await loadPrimaryNavigation();
   return {
     key: doc.key,
     items: (doc.items as NavigationItemDoc[])
@@ -98,10 +149,10 @@ export const getPublicHeaderNavigation = cache(async (): Promise<PublicNavItem[]
   if (!isDatabaseConfigured()) return fallbackHeaderNav();
   try {
     await connection();
-    await connectToDatabase();
-    const doc = await NavigationModel.findOne({ key: PRIMARY_KEY }).lean();
-    if (!doc?.items?.length) return fallbackHeaderNav();
-    const items = (doc.items as NavigationItemDoc[])
+    const doc = await loadPrimaryNavigation();
+    const storedItems = ((doc.items as NavigationItemDoc[]) ?? []).slice();
+    if (!storedItems.length) return fallbackHeaderNav();
+    const items = storedItems
       .filter((item) => item.visible !== false)
       .filter((item) => item.placement === "HEADER" || item.placement === "BOTH")
       .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
@@ -120,10 +171,10 @@ export const getPublicFooterNavigation = cache(async (): Promise<PublicNavItem[]
   if (!isDatabaseConfigured()) return fallbackHeaderNav();
   try {
     await connection();
-    await connectToDatabase();
-    const doc = await NavigationModel.findOne({ key: PRIMARY_KEY }).lean();
-    if (!doc?.items?.length) return fallbackHeaderNav();
-    const allItems = doc.items as NavigationItemDoc[];
+    const doc = await loadPrimaryNavigation();
+    const storedItems = ((doc.items as NavigationItemDoc[]) ?? []).slice();
+    if (!storedItems.length) return fallbackHeaderNav();
+    const allItems = storedItems;
     const hasExplicitFooterPlacement = allItems.some(
       (item) => item.placement === "FOOTER" || item.placement === "BOTH",
     );

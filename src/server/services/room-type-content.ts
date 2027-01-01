@@ -77,19 +77,46 @@ const emptyMarketing = (): RoomMarketingContent => ({
   sortOrder: 0,
 });
 
+function mediaIdString(value: unknown): string {
+  return value ? String(value) : "";
+}
+
+function optionalMediaId(value: unknown): string | null {
+  const id = mediaIdString(value);
+  return id || null;
+}
+
+function galleryItemId(item: RoomGalleryItem & { _id?: unknown }): string | undefined {
+  if (item.id) return String(item.id);
+  if (item._id) return String(item._id);
+  return undefined;
+}
+
 function normalizeGalleryItems(
-  galleryItems: RoomGalleryItem[] | undefined,
+  galleryItems: Array<RoomGalleryItem & { _id?: unknown }> | undefined,
   galleryImageIds: string[] | undefined,
 ): RoomGalleryItem[] {
   if (galleryItems?.length) {
-    return [...galleryItems].sort((a, b) => a.sortOrder - b.sortOrder);
+    return [...galleryItems]
+      .map((item, index) => {
+        const id = galleryItemId(item);
+        return {
+          ...(id ? { id } : {}),
+          mediaId: mediaIdString(item.mediaId),
+          caption: item.caption ?? "",
+          alt: item.alt ?? "",
+          sortOrder: item.sortOrder ?? index,
+        };
+      })
+      .filter((item) => item.mediaId)
+      .sort((a, b) => a.sortOrder - b.sortOrder);
   }
   return (galleryImageIds ?? []).map((mediaId, index) => ({
-    mediaId,
+    mediaId: mediaIdString(mediaId),
     caption: "",
     alt: "",
     sortOrder: index,
-  }));
+  })).filter((item) => item.mediaId);
 }
 
 export function galleryItemsToImageIds(items: RoomGalleryItem[]): string[] {
@@ -121,7 +148,7 @@ export function legacyMarketingFromDoc(doc: RoomTypeDocumentLike): RoomMarketing
     viewType: source.viewType ?? doc.viewType ?? "",
     features: source.features ?? doc.features ?? [],
     amenityIds: (source.amenityIds ?? doc.amenityIds ?? []).map(String),
-    coverImageId: source.coverImageId ? String(source.coverImageId) : doc.coverImageId ? String(doc.coverImageId) : null,
+    coverImageId: optionalMediaId(source.coverImageId) ?? optionalMediaId(doc.coverImageId),
     galleryImageIds: galleryItemsToImageIds(galleryItems),
     galleryItems,
     videoId: source.videoId ? String(source.videoId) : doc.videoId ? String(doc.videoId) : null,
@@ -135,11 +162,43 @@ export function legacyMarketingFromDoc(doc: RoomTypeDocumentLike): RoomMarketing
   };
 }
 
+function marketingFromSnapshot(snapshot: Partial<RoomMarketingContent>): RoomMarketingContent {
+  const galleryItems = normalizeGalleryItems(snapshot.galleryItems, snapshot.galleryImageIds);
+  return {
+    ...emptyMarketing(),
+    name: snapshot.name ?? "",
+    shortDescription: snapshot.shortDescription ?? "",
+    description: snapshot.description ?? "",
+    maxGuests: snapshot.maxGuests ?? null,
+    maxAdults: snapshot.maxAdults ?? null,
+    maxChildren: snapshot.maxChildren ?? null,
+    bedroomCount: snapshot.bedroomCount ?? null,
+    bedConfigurations: snapshot.bedConfigurations ?? [],
+    bathroom: snapshot.bathroom ?? "",
+    bathroomCount: snapshot.bathroomCount ?? null,
+    size: snapshot.size ?? "",
+    sizeUnit: snapshot.sizeUnit ?? "",
+    viewType: snapshot.viewType ?? "",
+    features: snapshot.features ?? [],
+    amenityIds: (snapshot.amenityIds ?? []).map(String),
+    coverImageId: optionalMediaId(snapshot.coverImageId),
+    galleryItems,
+    galleryImageIds: galleryItemsToImageIds(galleryItems),
+    videoId: optionalMediaId(snapshot.videoId),
+    baseRate: snapshot.baseRate ?? null,
+    priceVisible: Boolean(snapshot.priceVisible),
+    featured: Boolean(snapshot.featured),
+    seoTitle: snapshot.seoTitle ?? "",
+    seoDescription: snapshot.seoDescription ?? "",
+    seoImageId: optionalMediaId(snapshot.seoImageId),
+    sortOrder: snapshot.sortOrder ?? 0,
+  };
+}
+
 export function publishedMarketingFromDoc(doc: RoomTypeDocumentLike): RoomMarketingContent | null {
   if (doc.publicationStatus !== "PUBLISHED") return null;
   if (doc.published?.name) {
-    const items = normalizeGalleryItems(doc.published.galleryItems, doc.published.galleryImageIds);
-    return { ...emptyMarketing(), ...doc.published, amenityIds: (doc.published.amenityIds ?? []).map(String), galleryItems: items, galleryImageIds: galleryItemsToImageIds(items) } as RoomMarketingContent;
+    return marketingFromSnapshot(doc.published);
   }
   return legacyMarketingFromDoc(doc);
 }
@@ -147,16 +206,11 @@ export function publishedMarketingFromDoc(doc: RoomTypeDocumentLike): RoomMarket
 export function marketingFromInput(input: RoomTypeInput, current?: RoomMarketingContent): RoomMarketingContent {
   const base = current ?? emptyMarketing();
   const rawItems = input.galleryItems as RoomGalleryItem[] | undefined;
-  const galleryItems =
-    rawItems ??
-    (input.galleryImageIds
-      ? input.galleryImageIds.map((mediaId, index) => ({
-          mediaId,
-          caption: "",
-          alt: "",
-          sortOrder: index,
-        }))
-      : base.galleryItems);
+  const galleryItems = rawItems
+    ? normalizeGalleryItems(rawItems.length ? rawItems : undefined, [])
+    : input.galleryImageIds
+      ? normalizeGalleryItems(undefined, input.galleryImageIds)
+      : base.galleryItems;
   const sortedItems = [...galleryItems].sort((a, b) => a.sortOrder - b.sortOrder);
   return {
     ...base,
@@ -202,8 +256,7 @@ export function migrateLegacyRoomDocument(doc: RoomTypeDocumentLike): { draft: R
   const draft = legacyMarketingFromDoc(doc);
   let published: RoomMarketingContent | null = null;
   if (doc.published?.name) {
-    const items = normalizeGalleryItems(doc.published.galleryItems, doc.published.galleryImageIds);
-    published = { ...emptyMarketing(), ...doc.published, galleryItems: items, galleryImageIds: galleryItemsToImageIds(items) } as RoomMarketingContent;
+    published = marketingFromSnapshot(doc.published);
   } else if (doc.publicationStatus === "PUBLISHED" && doc.name) {
     published = cloneMarketing(draft);
   }

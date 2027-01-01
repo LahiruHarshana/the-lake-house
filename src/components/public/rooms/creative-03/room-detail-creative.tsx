@@ -222,11 +222,11 @@ function RoomBookingAside({ room, bookingEngineActive }: { room: PublishedRoom; 
 
 function Field({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border-b border-[rgba(255,255,255,0.14)] pb-3 last:border-b-0 last:pb-0">
-      <dt className="text-[0.72rem] font-medium uppercase tracking-[0.08em] text-[rgba(255,255,255,0.62)]">
+    <div className="border-b border-[#9FC3B2]/70 pb-3 last:border-b-0 last:pb-0">
+      <dt className="text-[0.72rem] font-medium uppercase tracking-[0.08em] text-[#4F8F75]">
         {label}
       </dt>
-      <dd className="mt-1 text-base font-medium text-white">{value}</dd>
+      <dd className="mt-1 text-base font-medium text-[#022E24]">{value}</dd>
     </div>
   );
 }

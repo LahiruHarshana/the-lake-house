@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CreativeIntro } from "@/components/public/creative-04/creative-intro";
 import { EditorialHeading, PublicContainer, SectionLabel } from "@/components/public/openbrief";
-import { propertyProfile } from "@/content/property";
 import { createPublicMetadata } from "@/lib/public-metadata";
 import { resolvePublicPage, sectionByKey } from "@/server/services/public-page-service";
-
-const OFFICIAL_EMAIL = "info@thelakehousekoggala.com";
+import { getPublicSiteSettings } from "@/server/services/settings-service";
 
 export const metadata: Metadata = createPublicMetadata({
   title: "Privacy policy",
@@ -15,7 +13,10 @@ export const metadata: Metadata = createPublicMetadata({
 });
 
 export default async function PrivacyPage() {
-  const resolution = await resolvePublicPage("privacy-policy");
+  const [resolution, settings] = await Promise.all([
+    resolvePublicPage("privacy-policy"),
+    getPublicSiteSettings(),
+  ]);
 
   if (resolution.kind === "unpublished") {
     return (
@@ -36,7 +37,7 @@ export default async function PrivacyPage() {
   const title = hero?.heading ?? "What this website stores.";
   const summary =
     hero?.description ??
-    `The existing policy, effective 30 November 2024, says the villa collects name, telephone number, and email to reply to enquiries and meet legal duties, and that it does not sell that information. Contact ${OFFICIAL_EMAIL} or write to ${propertyProfile.address.streetAddress}, ${propertyProfile.address.locality}.`;
+    `The existing policy, effective 30 November 2024, says the villa collects name, telephone number, and email to reply to enquiries and meet legal duties, and that it does not sell that information. Contact ${settings.contactEmail} or write to ${settings.address}.`;
   const clauses = (clausesSection?.items ?? [])
     .filter((item) => item.visible !== false && (item.title || item.description))
     .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
@@ -70,8 +71,8 @@ export default async function PrivacyPage() {
             ))}
             <p>
               For any change to data handling, contact{" "}
-              <a href={`mailto:${OFFICIAL_EMAIL}`} className="font-medium text-[var(--lh-ink)] underline underline-offset-4">
-                {OFFICIAL_EMAIL}
+              <a href={`mailto:${settings.contactEmail}`} className="font-medium text-[var(--lh-ink)] underline underline-offset-4">
+                {settings.contactEmail}
               </a>
               .
             </p>

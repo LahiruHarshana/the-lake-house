@@ -5,11 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense, useEffect, useRef } from "react";
 import { CopyrightYear } from "@/components/public/copyright-year";
-import {
-  navigation as defaultNavigation,
-  officialRooms,
-  propertyProfile,
-} from "@/content/property";
+import { navigation as defaultNavigation, officialRooms } from "@/content/property";
 import { buildPublicSiteSettingsDto, type PublicSiteSettingsDto } from "@/lib/public-site-settings";
 import {
   loadGsapScroll,
@@ -257,9 +253,8 @@ export function SiteFooter({
               <p className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[#4F8F75]">
                 Location
               </p>
-              <p className="mt-2 leading-relaxed text-[#022E24]">
-                {propertyProfile.address.locality}, {propertyProfile.address.region},{" "}
-                {propertyProfile.address.country}
+              <p className="mt-2 whitespace-pre-line leading-relaxed text-[#022E24]">
+                {settings.address}
               </p>
             </div>
 

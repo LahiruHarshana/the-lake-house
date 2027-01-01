@@ -23,7 +23,7 @@ async function EditRoomTypePageContent({ params }: Params) {
   if (!room) notFound();
   return (
     <div>
-      <AdminHeading eyebrow="Accommodation" title={room.name} description="Changes to published room types appear on the public website after publishing." />
+      <AdminHeading eyebrow="Accommodation" title={room.name} description="Saving a published room updates the public Stay pages, including cover and gallery images." />
       <RoomTypeEditor
         room={{ ...room, publicationStatus: room.publicationStatus as RoomDetailStatus }}
         amenities={amenities}

@@ -31,19 +31,19 @@ async function PublicFooter() {
   );
 }
 
-export default function PublicLayout({ children }: { children: React.ReactNode }) {
+export default async function PublicLayout({ children }: { children: React.ReactNode }) {
+  await connection();
+  const settings = await getPublicSiteSettings();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
-    name: propertyProfile.name,
+    name: settings.propertyName,
     url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-    email: propertyProfile.email,
-    telephone: "+94776197728",
+    email: settings.contactEmail,
+    telephone: settings.phones[0]?.display ?? propertyProfile.phones[0]?.display,
     address: {
       "@type": "PostalAddress",
-      streetAddress: propertyProfile.address.streetAddress,
-      addressLocality: propertyProfile.address.locality,
-      addressRegion: propertyProfile.address.region,
+      streetAddress: settings.address,
       addressCountry: propertyProfile.address.countryCode,
     },
   };

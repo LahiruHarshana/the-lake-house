@@ -11,6 +11,10 @@ describe("SiteFooter invitation settings", () => {
 
     expect(html).toContain("Your lakeside escape awaits.");
     expect(html.indexOf("Your lakeside escape awaits.")).toBeLessThan(html.indexOf("<footer"));
+    expect(html).toContain('href="/blog"');
+    expect(html).toContain("Journal");
+    expect(html).toContain('href="/offers"');
+    expect(html).toContain("Offers");
   });
 
   it("renders custom footer invitation heading, description, and CTA from site settings", () => {
@@ -30,5 +34,16 @@ describe("SiteFooter invitation settings", () => {
     expect(html).toContain("Plan Your Stay");
     expect(html).toContain('href="/contact"');
     expect(html.indexOf("QA TEST Your stay awaits.")).toBeLessThan(html.indexOf("<footer"));
+    expect(html).toContain("https%3A%2F%2Fres.cloudinary.com%2Fdemo%2Fimage%2Fupload%2Fsample.jpg");
+  });
+
+  it("renders the saved site settings address in the Location column", () => {
+    const settings = buildPublicSiteSettingsDto(
+      { address: "QA TEST Address, Temple Road, Habaraduwa, Galle, Sri Lanka" },
+      null,
+    );
+    const html = renderToStaticMarkup(createElement(SiteFooter, { settings }));
+
+    expect(html).toContain("QA TEST Address, Temple Road, Habaraduwa, Galle, Sri Lanka");
   });
 });

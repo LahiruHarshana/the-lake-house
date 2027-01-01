@@ -40,10 +40,46 @@ export function DiningAdminPanel({ record }: { record: Dining }) {
 
   return (
     <div className="grid gap-4 rounded-3xl border border-line bg-white p-6">
-      <input className="rounded-xl border border-line px-3 py-2 text-sm" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
-      <textarea className="min-h-24 rounded-xl border border-line px-3 py-2 text-sm" value={form.summary} onChange={(e) => setForm({ ...form, summary: e.target.value })} />
-      <textarea className="min-h-40 rounded-xl border border-line px-3 py-2 text-sm" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
-      <textarea className="min-h-24 rounded-xl border border-line px-3 py-2 text-sm" value={form.mealInformation} onChange={(e) => setForm({ ...form, mealInformation: e.target.value })} />
+      <label className="grid gap-2 text-sm" htmlFor="dining-title">
+        <span>Dining page title</span>
+        <span className="text-xs text-muted">Heading on the public Dining page and the Home dining section.</span>
+        <input
+          id="dining-title"
+          className="rounded-xl border border-line px-3 py-2 text-sm"
+          value={form.title}
+          onChange={(e) => setForm({ ...form, title: e.target.value })}
+        />
+      </label>
+      <label className="grid gap-2 text-sm" htmlFor="dining-summary">
+        <span>Hero summary</span>
+        <span className="text-xs text-muted">Introduction beside the Dining page heading.</span>
+        <textarea
+          id="dining-summary"
+          className="min-h-24 rounded-xl border border-line px-3 py-2 text-sm"
+          value={form.summary}
+          onChange={(e) => setForm({ ...form, summary: e.target.value })}
+        />
+      </label>
+      <label className="grid gap-2 text-sm" htmlFor="dining-description">
+        <span>Philosophy description</span>
+        <span className="text-xs text-muted">Philosophy section on the Dining page, and the Home dining section body.</span>
+        <textarea
+          id="dining-description"
+          className="min-h-40 rounded-xl border border-line px-3 py-2 text-sm"
+          value={form.description}
+          onChange={(e) => setForm({ ...form, description: e.target.value })}
+        />
+      </label>
+      <label className="grid gap-2 text-sm" htmlFor="dining-meal-information">
+        <span>Kitchen and meal information</span>
+        <span className="text-xs text-muted">Culinary Details copy on the Dining page.</span>
+        <textarea
+          id="dining-meal-information"
+          className="min-h-24 rounded-xl border border-line px-3 py-2 text-sm"
+          value={form.mealInformation}
+          onChange={(e) => setForm({ ...form, mealInformation: e.target.value })}
+        />
+      </label>
       <div className="flex gap-2">
         <button type="button" className="btn btn-forest" onClick={() => void save(false)}>
           Save draft

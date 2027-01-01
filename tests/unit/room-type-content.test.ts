@@ -78,6 +78,58 @@ describe("room draft and published isolation", () => {
     expect(published.rateLabel).toContain("/ night");
   });
 
+  it("keeps published cover and gallery media ids as strings", () => {
+    const coverImageId = { toString: () => "507f1f77bcf86cd799439011" };
+    const galleryMediaId = { toString: () => "507f1f77bcf86cd799439012" };
+    const marketing = publishedMarketingFromDoc({
+      slug: "test-room-01",
+      publicationStatus: "PUBLISHED",
+      published: {
+        name: "Test Room 01",
+        coverImageId: coverImageId as unknown as string,
+        galleryItems: [
+          {
+            mediaId: galleryMediaId as unknown as string,
+            caption: "Lake view",
+            alt: "Lake view",
+            sortOrder: 0,
+          },
+        ],
+      },
+    });
+    expect(marketing?.coverImageId).toBe("507f1f77bcf86cd799439011");
+    expect(marketing?.galleryItems[0]?.mediaId).toBe("507f1f77bcf86cd799439012");
+    expect(marketing?.galleryImageIds).toEqual(["507f1f77bcf86cd799439012"]);
+  });
+
+  it("strips mongoose gallery item ids before client serialization", () => {
+    const galleryItemId = { toString: () => "507f1f77bcf86cd799439099", toJSON: () => "bad" };
+    const draft = legacyMarketingFromDoc({
+      slug: "test-room-01",
+      publicationStatus: "PUBLISHED",
+      draft: {
+        name: "Test Room 01",
+        galleryItems: [
+          {
+            _id: galleryItemId,
+            mediaId: "507f1f77bcf86cd799439012",
+            caption: "Lake view",
+            alt: "Lake view",
+            sortOrder: 0,
+          } as never,
+        ],
+      },
+    });
+    expect(draft.galleryItems[0]).toEqual({
+      id: "507f1f77bcf86cd799439099",
+      mediaId: "507f1f77bcf86cd799439012",
+      caption: "Lake view",
+      alt: "Lake view",
+      sortOrder: 0,
+    });
+    expect(JSON.parse(JSON.stringify(draft.galleryItems[0]))).toEqual(draft.galleryItems[0]);
+  });
+
   it("hides rateLabel when priceVisible is false", () => {
     const marketing = publishedMarketingFromDoc({
       slug: "test-room-02",
